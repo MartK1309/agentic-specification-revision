@@ -1,0 +1,350 @@
+Generate and select 5 new scenarios for the next expert review from the current specification. Scenarios already judged by the expert cannot be selected again. Use the expert's earlier feedback to decide which behavior is still worth showing, such as activities, orders or repetitions the expert has not yet seen under the current specification. In your answer, write the explanation for the selected set before the scenario IDs. Do not revise the specification in this step. You have at most 5 generation requests.
+Also go through the current specification rule by rule. A stricter template may fit the process better than a rule in the specification. For example, Precedence(A, B) allows B to occur again without a new A, while AlternatePrecedence(A, B) forbids that. Response(A, B) allows other activities between A and B, while ChainResponse(A, B) forbids that. Show cases that the current specification allows but a stricter form of one of its rules would forbid, so that the expert's judgment shows which form holds. Prefer rules whose stricter forms no shown case has separated yet. In the purpose of each such generation request, name the rule and the stricter form it tests.
+{
+  "process_context": "This process follows the treatment of a fracture for one patient.",
+  "activities": [
+    "examine patient",
+    "check X ray risk",
+    "perform X ray",
+    "perform reposition",
+    "apply cast",
+    "remove cast",
+    "perform surgery",
+    "prescribe rehabilitation"
+  ],
+  "current_specification": [
+    {
+      "constraint": "RespondedExistence(apply cast, perform X ray)",
+      "meaning": "If apply cast occurs, then perform X ray also occurs."
+    },
+    {
+      "constraint": "Init(examine patient)",
+      "meaning": "Every case starts with activity examine patient."
+    },
+    {
+      "constraint": "AlternatePrecedence(check X ray risk, perform X ray)",
+      "meaning": "perform X ray can occur only if check X ray risk occurred before it, with no other perform X ray in between. check X ray risk may occur without perform X ray."
+    },
+    {
+      "constraint": "Response(apply cast, remove cast)",
+      "meaning": "Every apply cast is eventually followed by remove cast."
+    },
+    {
+      "constraint": "Response(perform surgery, prescribe rehabilitation)",
+      "meaning": "Every perform surgery is eventually followed by prescribe rehabilitation."
+    },
+    {
+      "constraint": "Precedence(perform X ray, perform surgery)",
+      "meaning": "perform surgery can occur only if perform X ray has already occurred before it. perform X ray may occur without perform surgery."
+    },
+    {
+      "constraint": "Precedence(perform X ray, perform reposition)",
+      "meaning": "perform reposition can occur only if perform X ray has already occurred before it. perform X ray may occur without perform reposition."
+    },
+    {
+      "constraint": "Precedence(perform X ray, apply cast)",
+      "meaning": "apply cast can occur only if perform X ray has already occurred before it. perform X ray may occur without apply cast."
+    },
+    {
+      "constraint": "AlternatePrecedence(apply cast, remove cast)",
+      "meaning": "remove cast can occur only if apply cast occurred before it, with no other remove cast in between. apply cast may occur without remove cast."
+    }
+  ],
+  "all_feedback": [
+    {
+      "feedback_id": "r1_scenario_23",
+      "round": 1,
+      "activities": [
+        "perform surgery",
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with surgery. Surgery also requires a prior X-ray, and the X-ray here comes only after the surgery."
+    },
+    {
+      "feedback_id": "r1_scenario_25",
+      "round": 1,
+      "activities": [
+        "check X ray risk"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case consists only of a risk check and never starts with the examination."
+    },
+    {
+      "feedback_id": "r1_scenario_26",
+      "round": 1,
+      "activities": [
+        "check X ray risk",
+        "perform X ray",
+        "check X ray risk",
+        "examine patient"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with a risk check and the examination appears only at the end."
+    },
+    {
+      "feedback_id": "r1_scenario_24",
+      "round": 1,
+      "activities": [
+        "check X ray risk",
+        "perform X ray",
+        "perform reposition",
+        "perform reposition"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with a risk check. The repositioning's prior X-ray is present, but the required opening examination is missing."
+    },
+    {
+      "feedback_id": "r1_scenario_22",
+      "round": 1,
+      "activities": [
+        "perform X ray",
+        "check X ray risk"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with an X-ray. It also performs the X-ray before the risk check rather than after it."
+    },
+    {
+      "feedback_id": "r1_scenario_16",
+      "round": 1,
+      "activities": [
+        "check X ray risk",
+        "perform X ray",
+        "remove cast",
+        "perform reposition"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with a risk check. It also removes a cast without any prior cast application."
+    },
+    {
+      "feedback_id": "r1_scenario_1",
+      "round": 1,
+      "activities": [
+        "check X ray risk",
+        "perform X ray",
+        "perform X ray"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with a risk check. The second X-ray also lacks a repeated risk check before it."
+    },
+    {
+      "feedback_id": "r1_scenario_21",
+      "round": 1,
+      "activities": [
+        "check X ray risk",
+        "examine patient",
+        "perform X ray"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with a risk check before the examination. The risk check before the X-ray is fine, but the required opening examination is missing."
+    },
+    {
+      "feedback_id": "r1_scenario_6",
+      "round": 1,
+      "activities": [
+        "check X ray risk",
+        "perform X ray",
+        "apply cast"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with a risk check. The cast application is also never followed by a cast removal."
+    },
+    {
+      "feedback_id": "r1_scenario_11",
+      "round": 1,
+      "activities": [
+        "check X ray risk",
+        "perform X ray",
+        "prescribe rehabilitation",
+        "perform surgery"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with a patient examination, but this case starts with a risk check. Rehabilitation is also prescribed before the surgery, so it does not follow the surgery as required."
+    },
+    {
+      "feedback_id": "r2_scenario_56",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform X ray"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process starts correctly with examination and includes a risk check before the first X-ray, but a second X-ray is taken with no repeated risk check before it. The check must be repeated before each additional X-ray."
+    },
+    {
+      "feedback_id": "r2_scenario_42",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "apply cast",
+        "remove cast",
+        "remove cast",
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A cast is applied without any prior X-ray, and cast removal appears twice even though only one cast was applied, so the second removal lacks a prior cast application. Both break stated requirements."
+    },
+    {
+      "feedback_id": "r2_scenario_53",
+      "round": 2,
+      "activities": [
+        "examine patient"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The case consists only of examining the patient, which is allowed since no further activities are required after the initial examination."
+    },
+    {
+      "feedback_id": "r2_scenario_59",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "prescribe rehabilitation",
+        "check X ray risk",
+        "perform X ray",
+        "perform surgery"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Surgery is performed, but the only rehabilitation prescription occurs before the surgery. Every surgery must be followed later by a rehabilitation prescription, and none follows it here."
+    },
+    {
+      "feedback_id": "r2_scenario_57",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "remove cast",
+        "check X ray risk",
+        "perform X ray",
+        "apply cast",
+        "remove cast"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A cast is removed at the start with no prior cast application. Cast removal requires a prior cast application, which is not satisfied for this first removal."
+    },
+    {
+      "feedback_id": "r2_scenario_54",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "prescribe rehabilitation",
+        "examine patient"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The risk check precedes the X-ray, rehabilitation is prescribed without surgery (allowed), and re-examining the patient during treatment is permitted. Nothing is violated."
+    },
+    {
+      "feedback_id": "r2_scenario_55",
+      "round": 2,
+      "activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process does not begin with examining the patient; it starts with the X-ray risk check. The first activity must be the patient examination."
+    },
+    {
+      "feedback_id": "r2_scenario_47",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform surgery",
+        "prescribe rehabilitation",
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The X-ray has a prior risk check, and both surgeries occur after that X-ray and are each followed by a rehabilitation prescription. The order and occurrences satisfy the requirements."
+    },
+    {
+      "feedback_id": "r2_scenario_37",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform surgery",
+        "apply cast",
+        "remove cast",
+        "prescribe rehabilitation"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The risk check precedes the X-ray; surgery, cast application, and cast removal all have a prior X-ray; removal follows application; and the surgery is later followed by a rehabilitation prescription."
+    },
+    {
+      "feedback_id": "r2_scenario_52",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform reposition",
+        "perform reposition"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The risk check precedes the X-ray, and both repositioning activities occur after that X-ray, satisfying the prior X-ray requirement for repositioning."
+    },
+    {
+      "feedback_id": "r2_scenario_58",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "apply cast",
+        "check X ray risk",
+        "perform X ray",
+        "remove cast",
+        "apply cast"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The first cast is applied before any X-ray, violating the requirement that cast application requires a prior X-ray. Additionally, the second cast application is not followed by a cast removal before the case ends."
+    },
+    {
+      "feedback_id": "r2_scenario_32",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform surgery",
+        "apply cast",
+        "prescribe rehabilitation",
+        "remove cast"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The X-ray has a preceding risk check; surgery and cast application both follow the X-ray; surgery is later followed by a rehabilitation prescription; and cast removal follows cast application. All requirements hold."
+    },
+    {
+      "feedback_id": "r2_scenario_27",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "apply cast",
+        "remove cast",
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A cast is applied without any prior X-ray. Cast application requires a prior X-ray, which is absent here."
+    },
+    {
+      "feedback_id": "r2_scenario_60",
+      "round": 2,
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform surgery",
+        "perform X ray",
+        "prescribe rehabilitation"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Surgery is performed before the X-ray and there is no prior X-ray before it. Surgery requires a prior X-ray, and taking the X-ray afterward does not satisfy that."
+    }
+  ],
+  "activities_never_shown_to_expert": []
+}

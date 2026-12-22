@@ -1,0 +1,34 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_68",
+        "r3_scenario_28",
+        "r3_scenario_84"
+      ],
+      "reason": "All three cases end with Process payment and the expert rejects them because no signed excerpt is produced afterwards: \"Every payment processing must be followed by production of a signed excerpt.\" The current spec only requires a prior process before an excerpt, so it still permits payment processing with no excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_82",
+        "r3_scenario_85",
+        "r3_scenario_84"
+      ],
+      "reason": "Each of these rejected cases is also criticized because payment information is filled in \"without any prior payment request\" (same point as round-2 r2_scenario_50). Payment information must only be provided after a payment request has been sent; this was never encoded, only the payment-processing dependency.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Each rule now has a shown case separating it from a stricter or weaker form. Init and Existence(Fill in e-form) are separated by r1_scenario_16 (Stop first) while r1_scenario_18 shows repeated e-form is allowed. Precedence(Determine administrative expenses, Send payment request) is separated by r2_scenario_51 (request before determination), and r3_scenario_28 / r2_scenario_26 show repeated payment requests without a new determination are not the objection. Precedence(Send payment request, Stop) is separated by r2_scenario_52 (stop before request) and r2_scenario_30 shows repeated Stop is allowed. NotCoExistence/Choice of Fill in payment information vs Stop are separated by r3_scenario_83 (both) and r2_scenario_30 (stop only, no excerpt branch). Precedence(Fill in payment information, Process payment) is separated by r2_scenario_42/r2_scenario_49, and Response(Fill in payment information, Process payment) by r2_scenario_26/r3_scenario_85. Precedence(Process payment, Produce signed excerpt) is separated by r2_scenario_55 and r1_scenario_6 (excerpt without process), and r3_scenario_77 shows repeated excerpts are acceptable. Response(Produce signed excerpt, Archive/Send excerpt) is separated by r2_scenario_56 (archive first) and r2_scenario_57 (send before production), while r3_scenario_58 shows their mutual order is free. The two new rules are supported by r3_scenario_68/r3_scenario_28/r3_scenario_84 and r3_scenario_82/r3_scenario_85/r3_scenario_84; accepted cases r3_scenario_63, r3_scenario_58, r3_scenario_77 and r2_scenario_30 all satisfy them, so no accepted behavior is lost.",
+  "behavior_sufficiently_shown": true
+}

@@ -1,0 +1,47 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_96",
+    "scenario_99",
+    "scenario_115",
+    "scenario_116",
+    "scenario_117",
+    "scenario_114",
+    "scenario_94",
+    "scenario_109",
+    "scenario_108"
+  ],
+  "unacceptable": 4,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_114",
+    "scenario_115",
+    "scenario_116",
+    "scenario_117"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "NotCoExistence(Process payment, Stop)",
+    "Response(Fill in payment information, Process payment)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "No change is justified by the latest feedback. The four newly rejected cases are already excluded: r4_scenario_115 by Precedence(Send payment request, Fill in payment information), r4_scenario_116 by Precedence(Fill in payment information, Process payment), r4_scenario_117 by Response(Fill in payment information, Process payment), and r4_scenario_114 by Precedence(Determine administrative expenses, Send payment request). The newly accepted cases r4_scenario_96, r4_scenario_99, r4_scenario_94, r4_scenario_109 and r4_scenario_108 remain permitted, including repeated payments, repeated excerpts, repeated e-forms, and the Stop branch. Earlier accepted cases also separate the current rules from stricter alternatives: repeated payment requests (r2_scenario_31), repeated payment-information entries (r2_scenario_35), repeated stops (r3_scenario_83), delayed/multiple productions (r2_scenario_39, r4_scenario_94, r4_scenario_99), and delayed archive/send behavior (r4_scenario_99). Thus all current rules have been exercised and the expert has clarified both branch and repetition behavior; further scenarios would add little.",
+  "contradicted_judgments": []
+}

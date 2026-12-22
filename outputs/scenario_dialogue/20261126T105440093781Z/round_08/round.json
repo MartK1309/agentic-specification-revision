@@ -1,0 +1,64 @@
+{
+  "round": 8,
+  "scenarios": [
+    "scenario_129",
+    "scenario_169",
+    "scenario_181",
+    "scenario_173",
+    "scenario_55"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Create a candidate account)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All five r8 cases (129,169,181,173,55) are accepted and already allowed by the current specification, so the latest feedback justifies no change. Two stale contradictions were examined: (1) r3_scenario_64 is an erroneous label \u2014 its own explanation says \"No requirement is violated,\" and it differs from the accepted r8_scenario_173 only by an optional certificate upload; any rule forbidding it (e.g. requiring certificates before evaluation) would also forbid the accepted r5_scenario_55, so no template can fix it without breaking accepted cases \u2192 no change. (2) r3_scenario_58 (accepted, currently forbidden) requires the final registration not to need a following evaluation, which directly contradicts the later, explicit rejections r5_scenario_119, r5_scenario_102 and r4_scenario_088 (\"each registration must be followed by an evaluation\"); since 58 and 119 share the identical Register\u2026Eval\u2026Register suffix, no template can satisfy both. I keep the current AlternateResponse (honoring the later, more numerous rejections) and treat r3_scenario_58 as superseded. However, the dangling-final-registration behavior is a genuine live tie (accepted r3_58 vs rejected r5_119) that a fresh scenario should settle with a current judgment, so the behavior is not yet fully settled.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r3_scenario_58",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_64",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

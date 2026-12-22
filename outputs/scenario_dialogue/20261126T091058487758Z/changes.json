@@ -1,0 +1,319 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_21",
+      "r1_scenario_23",
+      "r1_scenario_20",
+      "r1_scenario_16",
+      "r1_scenario_4",
+      "r1_scenario_17",
+      "r1_scenario_6",
+      "r1_scenario_15"
+    ],
+    "reason": "Every rejected case was rejected in part because it did not begin with program admission, so program admission is required as the first activity.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "Init(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_4",
+      "r1_scenario_18",
+      "r1_scenario_22"
+    ],
+    "reason": "Expert states the admission must be followed later by counseling and that counseling before admission leaves the admission uncounseled; existence alone permits this, so a response ordering is needed.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "replaced_constraint": "RespondedExistence(program admission, counseling)",
+    "constraint": "Response(program admission, counseling)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_15",
+      "r1_scenario_17",
+      "r1_scenario_20",
+      "r1_scenario_21",
+      "r1_scenario_23"
+    ],
+    "reason": "Expert repeatedly flags missing later multimodal analgesia after end surgery; existence-only permits analgesia to precede the end, so strengthen to a response after each end.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "replaced_constraint": "RespondedExistence(end surgery, multimodal analgesia)",
+    "constraint": "Response(end surgery, multimodal analgesia)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_15",
+      "r1_scenario_17",
+      "r1_scenario_20",
+      "r1_scenario_21",
+      "r1_scenario_23"
+    ],
+    "reason": "Expert flags nasogastric tube removal missing after each end surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "nasogastric tube removal"
+    ],
+    "constraint": "Response(end surgery, nasogastric tube removal)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_15",
+      "r1_scenario_16",
+      "r1_scenario_17",
+      "r1_scenario_20",
+      "r1_scenario_21",
+      "r1_scenario_23"
+    ],
+    "reason": "Expert flags early catheter removal only before surgery or missing after the end; it must occur after end surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "early catheter removal"
+    ],
+    "constraint": "Response(end surgery, early catheter removal)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_23",
+      "r1_scenario_6"
+    ],
+    "reason": "Surgery lacking prior counseling is rejected; counseling must precede start surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "counseling",
+      "start surgery"
+    ],
+    "constraint": "Precedence(counseling, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_23",
+      "r1_scenario_6"
+    ],
+    "reason": "Surgery lacking prior carbohydrate loading is rejected; carbohydrate loading must precede start surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "carbohydrate loading",
+      "start surgery"
+    ],
+    "constraint": "Precedence(carbohydrate loading, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_23",
+      "r1_scenario_6"
+    ],
+    "reason": "Surgery lacking prior thromboprophylaxis is rejected; thromboprophylaxis must precede start surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "thromboprophylaxis",
+      "start surgery"
+    ],
+    "constraint": "Precedence(thromboprophylaxis, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_23",
+      "r1_scenario_6"
+    ],
+    "reason": "Expert flags that nothing after start provides normovolemia; normovolemia must follow start surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "normovolemia"
+    ],
+    "constraint": "Response(start surgery, normovolemia)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_23",
+      "r1_scenario_6"
+    ],
+    "reason": "Expert flags that nothing after start provides PONV; PONV must follow start surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "ponv"
+    ],
+    "constraint": "Response(start surgery, ponv)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_23"
+    ],
+    "reason": "Expert flags that nothing after start provides laparoscopy; laparoscopy must follow start surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "laparoscopy"
+    ],
+    "constraint": "Response(start surgery, laparoscopy)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_23",
+      "r1_scenario_6"
+    ],
+    "reason": "Expert flags that nothing after start provides end surgery; end surgery must follow start surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "end surgery"
+    ],
+    "constraint": "Response(start surgery, end surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_6"
+    ],
+    "reason": "Expert states the laparoscopy is not followed by end surgery; end surgery must follow laparoscopy.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "laparoscopy",
+      "end surgery"
+    ],
+    "constraint": "Response(laparoscopy, end surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_38"
+    ],
+    "reason": "Expert accepts a case with two program admissions later followed by counseling, so repeated admissions are allowed. Response(program admission, counseling) still forbids r1_scenario_22, where the second admission has no later counseling.",
+    "action": "remove",
+    "template": "AtMost1",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "AtMost1(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_37"
+    ],
+    "reason": "Expert accepts end surgery followed by other post-end activities before early mobilization, naming early mobilization one of four required post-end activities. It must occur eventually, not immediately.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+    "constraint": "Response(end surgery, early mobilization)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_39"
+    ],
+    "reason": "Expert accepts a case where start surgery occurs after an earlier end surgery, so an end surgery must not preclude a later start surgery.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "end surgery",
+      "start surgery"
+    ],
+    "constraint": "NotResponse(end surgery, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_36"
+    ],
+    "reason": "Expert rejects start surgery when antibiotic prophylaxis did not occur beforehand; existence alone is too weak, so antibiotic prophylaxis must precede start surgery.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "start surgery",
+      "antibiotic prophylaxis"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "antibiotic prophylaxis",
+      "start surgery"
+    ],
+    "replaced_constraint": "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "constraint": "Precedence(antibiotic prophylaxis, start surgery)",
+    "direction": "stricter",
+    "status": "applied"
+  }
+]

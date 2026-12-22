@@ -1,0 +1,400 @@
+[
+  {
+    "request": {
+      "purpose": "Test whether Precedence(Register for selection round, Enter evaluation phase) should be stricter as ChainPrecedence: current AlternatePrecedence allows uploading the admission test score between registration and evaluation, while ChainPrecedence would forbid any activity between them.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "minimum_events": 4,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_52",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_53",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Create a candidate account",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_54",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Upload admission test score",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_55",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_56",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test whether AlternateResponse(Register for selection round, Enter evaluation phase) should be stricter as ChainResponse: current specification allows uploading certificates between registration and evaluation, while ChainResponse would forbid any activity between them.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Register for selection round",
+        "Upload certificates",
+        "Enter evaluation phase"
+      ],
+      "minimum_events": 4,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_57",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Upload certificates",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_58",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload certificates",
+            "Upload admission test score",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_59",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Upload certificates",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_60",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Upload certificates",
+            "Enter evaluation phase",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_61",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload certificates",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test whether Precedence(Enter evaluation phase, Receive admission notification) should be stricter as AlternatePrecedence: current specification allows a second admission notification without a new evaluation phase between, while AlternatePrecedence would forbid it; this repetition has not been shown yet.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Receive admission notification"
+      ],
+      "minimum_events": 6,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_62",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_63",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_64",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Create a candidate account",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_65",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Upload admission test score",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_66",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Upload certificates"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test whether Precedence(Enter evaluation phase, Receive rejection notification) should be stricter as AlternatePrecedence: the current rule allows a second rejection notification without a new evaluation phase, while AlternatePrecedence would forbid it.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive rejection notification"
+      ],
+      "minimum_events": 6,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_67",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_68",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_69",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Create a candidate account",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_70",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Upload admission test score",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_71",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Show a complete case containing all ten activities, to confirm the combined interplay of account creation, registration/evaluation, score upload, notification, direct payment-to-pre-enrolment, certificate upload and single enrolment in one authoritatively well-formed case.",
+      "include_activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Upload admission test score",
+        "Receive rejection notification",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program",
+        "Upload certificates"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 10,
+      "planner": "topq",
+      "plan_count": 3,
+      "bound": 1.3
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_72",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_73",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Upload certificates",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_74",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification",
+            "Upload certificates",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

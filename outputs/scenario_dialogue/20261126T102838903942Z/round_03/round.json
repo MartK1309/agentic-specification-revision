@@ -1,0 +1,84 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_91",
+    "scenario_101",
+    "scenario_77",
+    "scenario_114",
+    "scenario_109",
+    "scenario_96"
+  ],
+  "unacceptable": 3,
+  "disagreements": 2,
+  "rule_tests_shown": [
+    "scenario_114"
+  ],
+  "untested_rules_after": [
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_91"
+      ],
+      "reason": "r3_scenario_91 is rejected because a second admission notification occurs with no new evaluation phase since the first. Plain Precedence only needs some earlier evaluation, so it still allows this case; each admission notification must have an evaluation phase since the previous admission notification.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive admission notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_96"
+      ],
+      "reason": "r3_scenario_96 is rejected for the same reason on rejection notifications: the second rejection follows the first with no new evaluation in between, which plain Precedence permits. Each rejection notification must have an evaluation phase since the previous rejection notification.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive rejection notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Most rules have now been separated from a stricter or weaker variant (Init via r3_scenario_114/r2_scenario_78; Precedence(Create account, Register) via r1_scenario_51; Precedence(Upload score, Evaluation) via r1_scenario_53; Precedence(Admission, Pre-enrol) via r2_scenario_79; Precedence(Pay, Pre-enrol) via r2_scenario_85; ChainResponse(Pay, Pre-enrol) via r2_scenario_86; AtMost1(Pre-enrol) via r2_scenario_87; Precedence(Pre-enrol, Enrol) via r2_scenario_88; Precedence(Upload certificates, Enrol) via r2_scenario_89; AtMost1(Enrol) via r2_scenario_90; AlternatePrecedence(Register, Evaluation) via r2_scenario_81; AlternateResponse(Register, Evaluation) via r2_scenario_82; and now both notification rules via r2_scenario_83/84 and r3_scenario_91/96). However, one behaviour worth judging is still unseen: a complete retry cycle after a rejection (rejection, then a new registration, a new evaluation, and an admission notification in the same case), which the revised specification permits, as well as an admission notification following a rejection. Since the tightening just proposed changes what multi-round cases may contain, expert judgement on such a case would still be informative.",
+  "contradicted_judgments": []
+}

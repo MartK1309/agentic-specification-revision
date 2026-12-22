@@ -1,0 +1,36 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_52",
+        "r1_scenario_2"
+      ],
+      "reason": "r2_scenario_52 is accepted although a rehabilitation prescription lies between the risk check and the X-ray, so immediate ChainPrecedence is too strict. r1_scenario_2 was rejected because a second X-ray had no fresh risk check, which rules out plain Precedence. AlternatePrecedence fits both: each X-ray needs a preceding check with no other X-ray since.",
+      "action": "change",
+      "current_template": "ChainPrecedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_56"
+      ],
+      "reason": "r2_scenario_56 is rejected partly because a cast is removed before any cast was applied. Response(apply cast, remove cast) does not forbid that early removal, so add Precedence requiring an application before any removal. Accepted cases (r2_scenario_45, r2_scenario_35) always apply before removing, so this preserves accepted behavior.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Not yet sufficient: the risk-check/X-ray relation is only now being relaxed to AlternatePrecedence, and the newly introduced cast-removal-precedence rule is only evidenced by the confounded r2_scenario_56 (which is already forbidden by Response). No clean accepted case yet shows two X-rays each with its own fresh risk check, and no case isolates a cast removal with no prior application once the Response pairing is separately satisfied. These are worth validating in a further round.",
+  "behavior_sufficiently_shown": false
+}

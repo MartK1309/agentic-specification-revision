@@ -1,0 +1,117 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_32",
+    "scenario_29",
+    "scenario_31",
+    "scenario_23",
+    "scenario_17",
+    "scenario_21",
+    "scenario_13",
+    "scenario_26",
+    "scenario_10",
+    "scenario_28",
+    "scenario_18",
+    "scenario_22",
+    "scenario_25",
+    "scenario_19",
+    "scenario_24",
+    "scenario_27",
+    "scenario_3",
+    "scenario_20",
+    "scenario_15",
+    "scenario_30",
+    "scenario_5"
+  ],
+  "unacceptable": 13,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_17",
+    "scenario_18",
+    "scenario_19",
+    "scenario_20",
+    "scenario_21",
+    "scenario_22",
+    "scenario_23",
+    "scenario_24",
+    "scenario_25",
+    "scenario_26",
+    "scenario_27",
+    "scenario_28",
+    "scenario_29",
+    "scenario_30",
+    "scenario_31",
+    "scenario_32"
+  ],
+  "untested_rules_after": [
+    "Response(end surgery, early mobilization)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_31"
+      ],
+      "reason": "Scenario 31 has two program admissions and is judged acceptable, with the expert stating repeated admission is allowed. AtMost1(program admission) forbids this, so it must be removed.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ],
+      "constraint": "AtMost1(program admission)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_32"
+      ],
+      "reason": "Scenario 32 contains an end surgery followed later by a start surgery and is judged acceptable. NotResponse(end surgery, start surgery) forbids this, so it must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ],
+      "constraint": "NotResponse(end surgery, start surgery)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_30"
+      ],
+      "reason": "Scenario 30 has end surgery followed immediately by multimodal analgesia with early mobilization only later, and is accepted. So end surgery->early mobilization is an eventual response, not an immediate chain.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+      "constraint": "Response(end surgery, early mobilization)",
+      "direction": "weaker"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(program admission)",
+    "Response(program admission, counseling)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(laparoscopy, end surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Most ordering rules are now well separated from their stricter forms (Init/Response/Precedence each confirmed by rejected counter-cases, and the ChainResponse being relaxed to Response by scenario 30). However, several pre-operative activities (preanesthesia, fasting, bowel preparation) and intra-operative items (abdominal drainage, normothermia) have barely appeared in surgery cases, so it is still worth showing whether they must precede/follow start or end surgery before concluding the behavior is fully captured.",
+  "contradicted_judgments": []
+}

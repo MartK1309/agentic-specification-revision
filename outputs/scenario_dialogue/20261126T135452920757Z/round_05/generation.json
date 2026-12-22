@@ -1,0 +1,352 @@
+[
+  {
+    "request": {
+      "purpose": "Test Precedence(Send payment request, Stop) against ChainPrecedence: insert another activity between the payment request and Stop, which the current precedence rule permits but the stricter chain form would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in e-form",
+        "Stop"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_135",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_136",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Stop",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Precedence(Send payment request, Fill in payment information) against ChainPrecedence: insert a Fill in e-form between the request and the payment information, which the current precedence rule permits but the stricter chain form would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_137",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_138",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_139",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(Process payment, Produce signed excerpt) against ChainResponse: place Archive between payment processing and production of the signed excerpt, which the current response rule permits but the stricter chain form would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_65",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_140",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_80",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(Fill in payment information, Process payment) against AlternateResponse: show two payment-information entries before two payment processings, which the current response rule permits but the stricter alternating form would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Fill in payment information",
+        "Process payment",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_141",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_142",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_143",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(Process payment, Produce signed excerpt) against AlternateResponse: show two payment processings before two signed excerpts, which the current response rule permits but the stricter alternating form would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Process payment",
+        "Produce signed excerpt",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_144",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_145",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_146",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Process payment",
+            "Produce signed excerpt",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

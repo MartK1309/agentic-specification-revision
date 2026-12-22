@@ -1,0 +1,82 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_47",
+    "scenario_46",
+    "scenario_54",
+    "scenario_48",
+    "scenario_58",
+    "scenario_45",
+    "scenario_49",
+    "scenario_20",
+    "scenario_35",
+    "scenario_52",
+    "scenario_40",
+    "scenario_50",
+    "scenario_55",
+    "scenario_56",
+    "scenario_53",
+    "scenario_51",
+    "scenario_57",
+    "scenario_30",
+    "scenario_25"
+  ],
+  "unacceptable": 14,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50",
+    "scenario_51",
+    "scenario_52",
+    "scenario_53",
+    "scenario_54",
+    "scenario_55",
+    "scenario_56",
+    "scenario_57",
+    "scenario_58"
+  ],
+  "untested_rules_after": [
+    "Response(laparoscopy, end surgery)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_54"
+      ],
+      "reason": "The expert rejects scenario 54 because every laparoscopy must be followed later by an end of surgery. Today only start surgery requires a later end, so a terminal laparoscopy after an earlier end surgery is still allowed. All accepted cases have each laparoscopy before an end surgery, so this addition keeps accepted behavior.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "laparoscopy",
+        "end surgery"
+      ],
+      "constraint": "Response(laparoscopy, end surgery)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(program admission)",
+    "Response(program admission, counseling)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(start surgery, end surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(end surgery, early catheter removal)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Several rules are not yet separated from their stricter forms: Precedence(counseling, start surgery) is never shown with an intervening activity between counseling and start surgery (ChainPrecedence not excluded); Response(program admission, counseling) is never shown with two admissions both followed by counseling (AlternateResponse not excluded); and the four Response(end surgery, \u2026) rules are never shown with a repeated end surgery. Also, preanesthesia, abdominal drainage, gut stimulation and audit have never appeared, and program admission only appeared repeated in rejected cases. These informative behaviors are still worth showing.",
+  "contradicted_judgments": []
+}

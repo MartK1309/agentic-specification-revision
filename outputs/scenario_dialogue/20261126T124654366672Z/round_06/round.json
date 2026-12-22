@@ -1,0 +1,42 @@
+{
+  "round": 6,
+  "scenarios": [
+    "scenario_137",
+    "scenario_142",
+    "scenario_127",
+    "scenario_141",
+    "scenario_126",
+    "scenario_131"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_142"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Create a candidate account)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Every acceptable round-6 case (126, 127, 131, 137, 141) satisfies the current rules, and the only forbidden case (142, double account creation) is correctly rejected by AtMost1(Create a candidate account). No rule is left unseparated from a stricter or looser variant: Init/AtMost1(Create) by 126 vs 142; AlternatePrecedence and AlternateResponse(Register,Eval) by 62/63/2 vs 42/47/115; AlternatePrecedence(Eval,Admission/Rejection) by 65/66 vs 110/131; ChainResponse and Precedence(Pay,Pre-enrol) by 28/53/55/74 vs 105/137; NotResponse(Admission,Rejection) by 92/125 vs 47/110; Precedence(Upload score,Eval) by 24 vs 42; and optional existence by 126/127. Nothing remains worth showing, so no change is justified.",
+  "contradicted_judgments": []
+}

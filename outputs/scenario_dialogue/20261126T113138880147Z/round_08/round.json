@@ -1,0 +1,91 @@
+{
+  "round": 8,
+  "scenarios": [
+    "scenario_200",
+    "scenario_189",
+    "scenario_37",
+    "scenario_195",
+    "scenario_190"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_80"
+      ],
+      "reason": "r3_scenario_80 was accepted: a single evaluation with no prior registration is fine (\"no earlier evaluation\" means no registration needed). AlternatePrecedence forbids it, and weaker precedence forms still demand a prior registration, so it is removed; AlternateResponse(Register, Eval) keeps the direction the rejected cases require.",
+      "action": "remove",
+      "template": "AlternatePrecedence",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "constraint": "AlternatePrecedence(Register for selection round, Enter evaluation phase)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Create a candidate account)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet. Every remaining rule is separated from its stricter form by shown cases (e.g. r1_scenario_21, r2_scenario_55, r2_scenario_59, r5_scenario_148, r3_scenario_70, r5_scenario_155, r2_scenario_39, r8_scenario_37). But removing the rule re-permits cases the expert rejected (r3_scenario_76, r4_scenario_94, r5_scenario_109: a second evaluation with no fresh registration), and no available template can capture that together with accepted r3_scenario_80. Further scenarios on repeated evaluation rounds are needed.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r3_scenario_76",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r4_scenario_94",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r5_scenario_109",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

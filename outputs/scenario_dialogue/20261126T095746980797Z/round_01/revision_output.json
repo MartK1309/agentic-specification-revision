@@ -1,0 +1,196 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_26",
+        "r1_scenario_30",
+        "r1_scenario_14"
+      ],
+      "reason": "Expert requires counseling to occur AFTER every program admission. Mere co-occurrence (RespondedExistence) is too weak: sc26 has admission alone, sc30 has a second admission with no later counseling, and sc14 has admission after counseling with no later one.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "program admission",
+        "counseling"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "program admission",
+        "counseling"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_9"
+      ],
+      "reason": "Antibiotic prophylaxis must come BEFORE start surgery, not merely occur somewhere. sc6 has start surgery before antibiotic and sc9 likewise; ordering is required.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "start surgery",
+        "antibiotic prophylaxis"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "antibiotic prophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_29",
+        "r1_scenario_28",
+        "r1_scenario_19",
+        "r1_scenario_31"
+      ],
+      "reason": "Multimodal analgesia must occur AFTER end surgery. sc16 shows it only before end surgery and is rejected; the others lack it after end surgery. RespondedExistence allows the wrong ordering, so Response is needed.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_31",
+        "r1_scenario_6",
+        "r1_scenario_9",
+        "r1_scenario_14",
+        "r1_scenario_19"
+      ],
+      "reason": "Feedback repeatedly states start surgery 'lacks prior counseling'. Counseling must precede start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "counseling",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_31",
+        "r1_scenario_6",
+        "r1_scenario_9",
+        "r1_scenario_14",
+        "r1_scenario_19"
+      ],
+      "reason": "Feedback repeatedly states start surgery 'lacks prior carbohydrate loading'. Carbohydrate loading must precede start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "carbohydrate loading",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_31",
+        "r1_scenario_6",
+        "r1_scenario_9",
+        "r1_scenario_14",
+        "r1_scenario_19"
+      ],
+      "reason": "Feedback repeatedly states start surgery 'lacks prior thromboprophylaxis'. Thromboprophylaxis must precede start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "thromboprophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_6",
+        "r1_scenario_9",
+        "r1_scenario_14",
+        "r1_scenario_19",
+        "r1_scenario_31"
+      ],
+      "reason": "Feedback states 'required later normovolemia' is absent; normovolemia must eventually follow start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "normovolemia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_6",
+        "r1_scenario_9",
+        "r1_scenario_14",
+        "r1_scenario_19",
+        "r1_scenario_31"
+      ],
+      "reason": "Feedback requires 'later ponv' after start surgery; sc19 has ponv only before start surgery, so ordering is required.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "ponv"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_6",
+        "r1_scenario_9",
+        "r1_scenario_14",
+        "r1_scenario_19",
+        "r1_scenario_31"
+      ],
+      "reason": "Feedback requires 'later laparoscopy' after start surgery; it must eventually follow start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "laparoscopy"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29",
+        "r1_scenario_28",
+        "r1_scenario_19",
+        "r1_scenario_31"
+      ],
+      "reason": "Feedback states nasogastric tube removal is required after end surgery and is missing in these rejected cases.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "nasogastric tube removal"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29",
+        "r1_scenario_28",
+        "r1_scenario_19",
+        "r1_scenario_31"
+      ],
+      "reason": "Feedback states early catheter removal is required after end surgery and is missing in these rejected cases.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "early catheter removal"
+      ]
+    }
+  ],
+  "sufficiency_reason": "No. So far only rejected cases have been shown, and many required activities have never appeared in any generated scenario (e.g., normovolemia, laparoscopy, nasogastric tube removal, early catheter removal, carbohydrate loading, thromboprophylaxis, preanesthesia, bowel preparation, normothermia, gut stimulation, audit). Before the specification can be trusted we still need to see a fully valid end-to-end case that satisfies the newly derived precedences and responses, plus cases exercising the remaining uncovered activities, so the ordering and satisfiability of these constraints can be confirmed.",
+  "behavior_sufficiently_shown": false
+}

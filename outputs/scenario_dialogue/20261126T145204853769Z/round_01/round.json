@@ -1,0 +1,172 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_3",
+    "scenario_7",
+    "scenario_4",
+    "scenario_6",
+    "scenario_8",
+    "scenario_1",
+    "scenario_5",
+    "scenario_2"
+  ],
+  "unacceptable": 8,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_6",
+    "scenario_7",
+    "scenario_8"
+  ],
+  "untested_rules_after": [
+    "Init(Fill in e-form)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_1",
+        "r1_scenario_5"
+      ],
+      "reason": "These cases were rejected because the e-form was missing or not the first activity; every case must start with Fill in e-form.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Fill in e-form"
+      ],
+      "constraint": "Init(Fill in e-form)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_8"
+      ],
+      "reason": "Expert says excerpts were produced without archiving following them; mere existence of Archive (which scenario_3 satisfies) is too weak, so archiving must follow each produced excerpt.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_8"
+      ],
+      "reason": "Expert notes the excerpt follow-ups are incomplete and no sending follows; each produced excerpt must also be followed by Send excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "constraint": "Response(Produce signed excerpt, Send excerpt)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_7",
+        "r1_scenario_4",
+        "r1_scenario_2",
+        "r1_scenario_1"
+      ],
+      "reason": "Payment requests were sent before administrative expenses were determined; the required order is reversed, so expenses must precede every payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ],
+      "constraint": "Precedence(Determine administrative expenses, Send payment request)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_5"
+      ],
+      "reason": "Payment information was provided before any payment request; a payment request must precede payment information.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ],
+      "constraint": "Precedence(Send payment request, Fill in payment information)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_8"
+      ],
+      "reason": "Signed excerpts were produced without prior payment processing; payment must be processed before producing an excerpt.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ],
+      "constraint": "Precedence(Process payment, Produce signed excerpt)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1",
+        "r1_scenario_5"
+      ],
+      "reason": "Expert states that stopping and providing payment information cannot both occur.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ],
+      "constraint": "NotCoExistence(Fill in payment information, Stop)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_7",
+        "r1_scenario_4",
+        "r1_scenario_2",
+        "r1_scenario_8"
+      ],
+      "reason": "All these rejected cases have neither payment information nor a stop after the e-form; at least one of them must occur in a case.",
+      "action": "add",
+      "template": "Choice",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ],
+      "constraint": "Choice(Fill in payment information, Stop)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All eight scenarios shown were rejected and only illustrate violations. No acceptable case has confirmed that the newly required ordering (e-form first, expenses before payment request, request before payment info, payment processing before excerpt, archive plus send after each excerpt, payment-info/stop exclusivity) is jointly satisfiable in a valid case, so further rounds showing accepted cases are still needed.",
+  "contradicted_judgments": []
+}

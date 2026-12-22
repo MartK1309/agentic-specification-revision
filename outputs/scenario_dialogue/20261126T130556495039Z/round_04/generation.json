@@ -1,0 +1,427 @@
+[
+  {
+    "request": {
+      "purpose": "Short case omitting optional activities: confirm a case may stop right after Create a candidate account, testing whether anything beyond Init(Create a candidate account) and AtMost1(Create a candidate account) is mandatory.",
+      "include_activities": [
+        "Create a candidate account"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 1,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_126",
+          "activities": [
+            "Create a candidate account"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 7 Precedence(Upload certificates, Enrol in the program) vs a stricter ChainPrecedence(Upload certificates, Enrol in the program): certificate upload separated from enrolment by the subscription payment and pre-enrolment.",
+      "include_activities": [
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_127",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_128",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Upload certificates",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_129",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Upload certificates",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_130",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_131",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Repetition of Upload certificates: two certificate uploads before a single enrolment; a stricter AtMost1(Upload certificates) would forbid this, so the expert's judgment shows whether uploading certificates repeatedly is allowed.",
+      "include_activities": [
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Upload certificates",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_116",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_117",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Upload certificates",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_118",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Upload certificates",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": true
+        },
+        {
+          "id": "scenario_119",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_120",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Upload certificates",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 8 Precedence(Upload admission test score, Enter evaluation phase) with a fresh score before each of two evaluations; explores repeated Upload admission test score and the AlternatePrecedence/ChainPrecedence boundaries of that rule.",
+      "include_activities": [
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "ordered_activities": [
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_132",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_133",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_134",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_135",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_136",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 4 Precedence(Receive admission notification, Pre-enrol in the program) vs a stricter ChainPrecedence: after two admission notifications, pre-enrolment is separated from admission by the subscription-fee payment.",
+      "include_activities": [
+        "Receive admission notification",
+        "Pre-enrol in the program"
+      ],
+      "ordered_activities": [
+        "Receive admission notification",
+        "Receive admission notification",
+        "Pre-enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_137",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_138",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Register for selection round",
+            "Receive admission notification",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_139",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_140",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Register for selection round",
+            "Receive admission notification",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_141",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Register for selection round",
+            "Receive admission notification",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Upload certificates"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

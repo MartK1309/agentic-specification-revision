@@ -1,0 +1,67 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_124",
+    "scenario_126",
+    "scenario_133",
+    "scenario_128",
+    "scenario_125"
+  ],
+  "unacceptable": 1,
+  "disagreements": 1,
+  "rule_tests_shown": [],
+  "untested_rules_after": [
+    "Response(Register for selection round, Enter evaluation phase)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r5_scenario_125"
+      ],
+      "reason": "Expert rejected r5_scenario_125 because its final Register has no following Enter evaluation phase: every registration must be followed by an evaluation. Response forbids that trailing registration while keeping accepted cases (124, 126, 133, 128, and r4_scenario_105, where other activities intervene before the evaluation) valid; immediate/alternate forms would wrongly forbid those.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "constraint": "Response(Register for selection round, Enter evaluation phase)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Response(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet sufficient. An open point needs showing to the expert: whether an evaluation may occur without any registration (the accepted r2_scenario_25 has an evaluation but no Register, which AlternatePrecedence(Register, Enter evaluation) forbids). That conflicts with three later rejections requiring a fresh registration before each evaluation, so I keep the better-supported rule and flag it for clarification. A round showing a lone evaluation with no registration, plus cases where registration is followed by an evaluation only after other activities, would separate the current rules from stricter/weaker forms.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_25",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

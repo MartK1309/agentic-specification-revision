@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario-based revision</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="data.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <div id="load-error" class="notice" hidden>Build the data with <code>python -m src.scenario_based.build_viewer</code> from the repository root, then reload this page.</div>
+  <main id="viewer" hidden>
+    <div class="controls">
+      <div class="step-controls"><button id="previous" aria-label="Previous round">←</button><nav id="steps" aria-label="Rounds"></nav><button id="next" aria-label="Next round">→</button></div>
+      <div class="pickers"><select id="process" aria-label="Process"></select><select id="start" aria-label="Starting specification"></select></div>
+    </div>
+    <div class="stage">
+      <details class="settings"><summary>Run settings</summary><div id="settings"></div></details>
+      <div id="diagram"></div>
+      <nav id="round-steps" aria-label="Steps within this round" hidden>
+        <strong>Steps</strong>
+        <button id="back-phase" aria-label="Previous step">←</button>
+        <span id="phase-buttons"></span>
+        <button id="next-phase" aria-label="Next step">→</button>
+        <button id="overview">Show full round</button>
+      </nav>
+    </div>
+    <section id="detail" class="detail" hidden></section>
+  </main>
+</body>
+</html>

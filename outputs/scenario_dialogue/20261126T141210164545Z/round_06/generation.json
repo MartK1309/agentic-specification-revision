@@ -1,0 +1,183 @@
+[
+  {
+    "request": {
+      "purpose": "Probe the never-shown stop branch: Rule 8 Precedence(Send payment request, Stop) and its stricter ChainPrecedence/terminal reading, together with Rule 13 NotCoExistence \u2014 can a case stop right after a payment request with no payment information, and must Stop be the last event?",
+      "include_activities": [
+        "Stop"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Stop"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 10 Response(Process payment, Produce signed excerpt) against its stricter ChainResponse/AlternateResponse forms: three consecutive payment processings sharing one later signed excerpt.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Process payment",
+        "Process payment",
+        "Process payment",
+        "Produce signed excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_155",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 16 Response(Fill in e-form, Fill in payment information) against its stricter ChainResponse/AlternateResponse forms: a second e-form filled after a completed excerpt cycle, with its own payment information much later.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Produce signed excerpt",
+        "Fill in e-form",
+        "Fill in payment information"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_156",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Fill in e-form",
+            "Fill in payment information",
+            "Send excerpt",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rules 11 and 14 Response(Produce signed excerpt, Send excerpt / Archive) against their stricter AlternateResponse forms: two signed excerpts whose sends both occur before a single later archive.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_97",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rules 6 and 9 Precedence(Fill in payment information, Process payment) and Precedence(Process payment, Produce signed excerpt) against stricter ChainPrecedence: unrelated activities placed between the earlier and the later event.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_108",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Send payment request",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

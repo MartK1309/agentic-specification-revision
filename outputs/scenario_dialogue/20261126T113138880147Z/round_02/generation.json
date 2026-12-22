@@ -1,0 +1,475 @@
+[
+  {
+    "request": {
+      "purpose": "Test whether Precedence(Pre-enrol in the program, Enrol in the program) should be the stricter AlternatePrecedence: seek a case that enrols twice after a single pre-enrolment but with fresh certificates uploaded before the second enrolment, so only the pre-enrol/evaluation pairing distinguishes the two forms; the current Precedence allows it, AlternatePrecedence would forbid it.",
+      "include_activities": [
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.0
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_65",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program",
+            "Upload certificates",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_66",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive admission notification",
+            "Enter evaluation phase",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program",
+            "Upload certificates",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_67",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program",
+            "Upload certificates",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_68",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program",
+            "Upload certificates",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_69",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program",
+            "Upload certificates",
+            "Enter evaluation phase",
+            "Enrol in the program",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test whether Precedence(Upload certificates, Enrol in the program) should be the stricter AlternatePrecedence: seek a case that enrols twice after only one certificate upload (and, unavoidably, after one pre-enrolment); the current Precedence allows it, AlternatePrecedence(certificates, enrolment) would forbid the second enrolment.",
+      "include_activities": [
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Upload certificates",
+        "Enrol in the program",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.0
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_70",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_71",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_72",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_73",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_74",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Upload certificates",
+            "Enrol in the program",
+            "Enter evaluation phase",
+            "Enrol in the program",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test whether NotResponse(Receive admission notification, Receive rejection notification) should also hold in the reverse direction, i.e. the stricter NotResponse(Receive rejection notification, Receive admission notification): seek a case where a rejection notification is received first and an admission notification later; the current rule allows this ordering, the reverse-direction rule would forbid it.",
+      "include_activities": [
+        "Enter evaluation phase"
+      ],
+      "ordered_activities": [
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.0
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_75",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_76",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Enter evaluation phase",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_77",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_78",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification",
+            "Upload certificates"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_79",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test whether AlternatePrecedence(Enter evaluation phase, Receive rejection notification) should be the stricter ChainPrecedence: seek a case where the rejection notification comes only after another activity has happened following the evaluation phase; the current rule allows this, ChainPrecedence(evaluation, rejection) would forbid it.",
+      "include_activities": [
+        "Receive rejection notification"
+      ],
+      "ordered_activities": [
+        "Enter evaluation phase",
+        "Upload certificates",
+        "Receive rejection notification"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_80",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_81",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_82",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_83",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_84",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore repetition of the selection loop across two rounds with both outcomes: registration, evaluation and rejection, then a second registration, a second evaluation and finally an admission notification, to check that repeated registration/evaluation with a rejection in between is acceptable.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.0
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_85",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_86",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_87",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Upload certificates"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_88",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_89",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Register for selection round",
+            "Receive admission notification",
+            "Enter evaluation phase",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

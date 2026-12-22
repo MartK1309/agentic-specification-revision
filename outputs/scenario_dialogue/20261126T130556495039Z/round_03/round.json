@@ -1,0 +1,86 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_92",
+    "scenario_81",
+    "scenario_90",
+    "scenario_89",
+    "scenario_98",
+    "scenario_99",
+    "scenario_75",
+    "scenario_96",
+    "scenario_64",
+    "scenario_69",
+    "scenario_97",
+    "scenario_94",
+    "scenario_100",
+    "scenario_93",
+    "scenario_45",
+    "scenario_95",
+    "scenario_84",
+    "scenario_91"
+  ],
+  "unacceptable": 14,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_89",
+    "scenario_90",
+    "scenario_91",
+    "scenario_92",
+    "scenario_93",
+    "scenario_94",
+    "scenario_95",
+    "scenario_96",
+    "scenario_97",
+    "scenario_45",
+    "scenario_98",
+    "scenario_99",
+    "scenario_100"
+  ],
+  "untested_rules_after": [
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_81"
+      ],
+      "reason": "Expert rejects two registrations in a row: each registration must be followed by an evaluation before registering again. Response permits this (both registrations are eventually followed by one evaluation), so it must be tightened to the alternate form. Accepted multi-round cases 64 and 84 satisfy AlternateResponse.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternateResponse",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "replaced_constraint": "Response(Register for selection round, Enter evaluation phase)",
+      "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet. The change to AlternateResponse for registration->evaluation was just derived from scenario 81 and needs confirmation. Also, no acceptable case has yet shown two admission (or two rejection) notifications each preceded by a fresh evaluation; those rules were only exercised by rejected cases 97 and 45, so their permitted multi-notification behavior is not positively demonstrated. One more round is worthwhile.",
+  "contradicted_judgments": []
+}

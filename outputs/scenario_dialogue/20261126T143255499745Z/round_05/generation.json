@@ -1,0 +1,231 @@
+[
+  {
+    "request": {
+      "purpose": "Test Precedence(Send payment request, Fill in payment information) against stricter ChainPrecedence: current form allows expense determination between the request and the payment information, while ChainPrecedence would forbid that gap.",
+      "include_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Determine administrative expenses",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_121",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Determine administrative expenses",
+            "Fill in payment information",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Precedence(Process payment, Produce signed excerpt) against stricter ChainPrecedence: current form allows expense determination between processing and production of the excerpt, while ChainPrecedence would forbid that gap.",
+      "include_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Determine administrative expenses",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_122",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Archive",
+            "Process payment",
+            "Determine administrative expenses",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(Fill in payment information, Process payment) against stricter ChainResponse: current form lets another activity (Archive) intervene before processing, while ChainResponse would forbid any event between them.",
+      "include_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt"
+      ],
+      "ordered_activities": [
+        "Fill in payment information",
+        "Archive",
+        "Process payment"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_123",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(Produce signed excerpt, Send excerpt) and Response(Produce signed excerpt, Archive) against stricter ChainResponse: current form allows a further Process payment step between producing the excerpt and sending it, while ChainResponse would forbid intervening events.",
+      "include_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "ordered_activities": [
+        "Produce signed excerpt",
+        "Process payment",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_124",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Precedence(Determine administrative expenses, Send payment request) against stricter ChainPrecedence: current form allows a repeated Fill in e-form between expense determination and the request, while ChainPrecedence would forbid that gap.",
+      "include_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Stop"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Fill in e-form",
+        "Send payment request"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_125",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Fill in e-form",
+            "Send payment request",
+            "Stop"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

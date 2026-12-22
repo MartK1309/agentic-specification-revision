@@ -1,0 +1,76 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21"
+    ],
+    "reason": "The expert accepts a case consisting only of creating the candidate account and states that no further activity is required. A mandatory registration occurrence therefore contradicts accepted behavior.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Register for selection round"
+    ],
+    "constraint": "Existence(Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_20",
+      "r1_scenario_22"
+    ],
+    "reason": "Scenario 20 is accepted with the test score uploaded between registration and entering evaluation, so immediate succession is too strict. Scenario 22 is also accepted with an upload between the first registration/evaluation pair. Weaken to: every registration is eventually followed by entering evaluation.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "ChainResponse(Register for selection round, Enter evaluation phase)",
+    "constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_22"
+    ],
+    "reason": "Scenario 22 is accepted although a new registration occurs after a prior evaluation phase (second selection round). The prohibition of any registration after an evaluation must go; the repeated-round ordering is already governed by AlternatePrecedence(Register, Enter).",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Enter evaluation phase",
+      "Register for selection round"
+    ],
+    "constraint": "NotResponse(Enter evaluation phase, Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_28"
+    ],
+    "reason": "The expert rejects two registrations with no evaluation between them: a new registration must wait for the evaluation of the previous one. Strengthening Response to AlternateResponse forbids another Register before the following Enter evaluation, while still allowing other activities such as the score upload accepted in r1_scenario_20.",
+    "action": "change",
+    "current_template": "Response",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "AlternateResponse",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "direction": "stricter",
+    "status": "applied"
+  }
+]

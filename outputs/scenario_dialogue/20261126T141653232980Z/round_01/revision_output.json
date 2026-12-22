@@ -1,0 +1,155 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_14",
+        "r1_scenario_1",
+        "r1_scenario_6"
+      ],
+      "reason": "Expert states the case must begin with the e-form, but scenarios start with Determine administrative expenses or payment activities.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Fill in e-form"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_15",
+        "r1_scenario_6"
+      ],
+      "reason": "Sending a payment request before expenses are determined (or determining them afterwards) is rejected; the request must be preceded by determining expenses. Strengthen the existing coexistence to an ordering precedence.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_2",
+        "r1_scenario_1"
+      ],
+      "reason": "Payment information is filled in without a prior payment request in both rejected cases; a prior request is required.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_2"
+      ],
+      "reason": "Expert notes that after payment information no payment processing follows; payment information requires later processing.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1"
+      ],
+      "reason": "Expert notes payment processing is not followed by producing the signed excerpt; processing must be followed by excerpt production.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_11"
+      ],
+      "reason": "In both rejected cases a signed excerpt is produced without prior payment processing, which the expert disallows.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_11"
+      ],
+      "reason": "Expert requires that archiving follow producing the excerpt (later archive), not merely coexist; strengthen to a response.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_11"
+      ],
+      "reason": "Expert notes sending of the excerpt does not follow production; sending must follow producing the signed excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_8"
+      ],
+      "reason": "In the rejected case an excerpt is sent with no prior produced signed excerpt; sending requires prior production.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_11",
+        "r1_scenario_8"
+      ],
+      "reason": "Expert flags archiving occurring before producing the excerpt as wrong; archiving must come after production.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_8"
+      ],
+      "reason": "Expert notes the payment procedure is stopped without a prior payment request; Stop requires a preceding payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Stop"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All eight shown cases were rejected, so no accepted behavior has been illustrated yet. The proposed constraints capture the explicit ordering requirements, but several behaviors remain unconfirmed: the allowed Stop alternative (e.g., stopping after the e-form with no payment information versus proceeding to payment), the possible end-of-case ordering between Archive and Send excerpt, and whether archive/send are truly mandatory for every excerpt case. These warrant further scenarios before we can say the behavior is fully shown.",
+  "behavior_sufficiently_shown": false
+}

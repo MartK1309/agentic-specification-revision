@@ -1,0 +1,10 @@
+{
+  "explanation": "Set = minimal happy path plus one separating case per rule whose stricter form is still untested. scenario_1 is the shortest allowed end-to-end case (baseline). scenario_6 and scenario_11 separate plain Precedence from AlternatePrecedence for the pairs (Send payment request, Fill in payment information) and (Determine administrative expenses, Send payment request): a second consequent occurs without a new trigger, which AlternatePrecedence would forbid; scenario_6 additionally satisfies Response(Fill in payment information, Process payment) only non-chainedly. scenario_16 separates Precedence(Produce signed excerpt, Send excerpt) from its AlternatePrecedence form by dispatching the excerpt twice after one signed excerpt. scenario_12 shows Send payment request as the very last event, which plain Precedence allows because no Response rule constrains it \u2014 it tests whether a payment request must have a successor and whether it may trail the excerpt dispatch. Reported shortfalls: no scenario containing Stop could be generated in any request, consistent with Existence(Process payment) + Precedence(Fill in payment information, Process payment) + NotCoExistence(Fill in payment information, Stop) making Stop unreachable, so the stop-the-payment-procedure behavior in the process context is currently impossible; and unconstrained mid-process Archive placement was only observable in unselected cases. No specification revision is proposed in this step.",
+  "scenario_ids": [
+    "scenario_1",
+    "scenario_6",
+    "scenario_11",
+    "scenario_12",
+    "scenario_16"
+  ]
+}

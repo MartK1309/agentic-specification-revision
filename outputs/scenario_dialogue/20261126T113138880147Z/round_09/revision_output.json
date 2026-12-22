@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r9_scenario_209",
+        "r9_scenario_214",
+        "r3_scenario_76",
+        "r4_scenario_94",
+        "r5_scenario_109"
+      ],
+      "reason": "Expert: every evaluation phase needs a new registration since the previous one. r9_scenario_209 has an evaluation with no registration at all and r9_scenario_214 a final evaluation with no new registration (same as r3_scenario_76, r4_scenario_94, r5_scenario_109). AlternatePrecedence captures this while accepted r9_scenario_215/219 keep a registration between evaluations.",
+      "action": "add",
+      "template": "AlternatePrecedence",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Every rule has been separated from a stricter form by a shown case: Init/AtMost1(Create) by r5_scenario_155 and r4_scenario_114; score-before-evaluation by r5_scenario_144; registration-before-evaluation by r2_scenario_56; admission-before-pre-enrolment and payment-before-pre-enrolment by r5_scenario_145/r5_scenario_146; ChainResponse(payment,pre-enrolment) by r5_scenario_147; NotResponse(admission,rejection) by r5_scenario_148; pre-enrolment-before-enrolment and certificates-before-enrolment by r2_scenario_63/r5_scenario_150; AtMost1(pre-enrol)/AtMost1(enrol) by r5_scenario_153/r5_scenario_154; evaluation-alternation before notifications by r5_scenario_151/r5_scenario_152. Accepted multi-round cases (r9_scenario_215, r9_scenario_219, r6_scenario_164, r8_scenario_37) already delimit the new registration/evaluation rule. The only tension is r3_scenario_80 (single evaluation without registration, accepted in round 3) versus the round-9 rejections of the same pattern; the latest, explicit feedback overrides, so no further scenarios are needed.",
+  "behavior_sufficiently_shown": true
+}

@@ -1,0 +1,76 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_98",
+    "scenario_103",
+    "scenario_83",
+    "scenario_93",
+    "scenario_88"
+  ],
+  "unacceptable": 1,
+  "disagreements": 1,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_88"
+      ],
+      "reason": "r4_scenario_88 is rejected because the second registration occurs with no evaluation after the first. NotChainResponse forbids a registration directly following a registration, without requiring an evaluation after every registration (which would wrongly forbid the accepted r3_scenario_58).",
+      "action": "add",
+      "template": "NotChainResponse",
+      "activities": [
+        "Register for selection round",
+        "Register for selection round"
+      ],
+      "constraint": "NotChainResponse(Register for selection round, Register for selection round)",
+      "rejection": "the same activity twice cannot be checked"
+    }
+  ],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Create a candidate account)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Most rules already have separating evidence: Init/Existence/AtMost1 on account creation, pre-enrolment and enrolment are separated by r1_scenario_26, r3_scenario_76, r2_scenario_43/r2_scenario_44 and r3_scenario_78; the score-before-evaluation Precedence is separated from its Chain form by the accepted r4_scenario_98 (registration between upload and evaluation); the certificates-before-enrolment Precedence is separated from a Chain form by the accepted r3_scenario_59 and r4_scenario_83 (many activities between); the pre-enrolment-before-enrolment Precedence is separated from ChainPrecedence by r3_scenario_59 (certificates uploaded between pre-enrolment and enrolment, accepted); the payment ChainResponse is separated from plain Response by the rejected r3_scenario_74; NotResponse(admission, rejection) is separated from its chain form by r3_scenario_75; the AlternatePrecedence rules are separated from plain Precedence by the rejected r2_scenario_30, r3_scenario_81 and r3_scenario_82. Two gaps remain: (1) the new registration-adjacency rule needs a case where two registrations are separated by a non-evaluation activity (e.g. a test-score upload) to establish whether an evaluation between registrations, not mere adjacency, is required; (2) r3_scenario_64 is rejected although the expert's explanation says nothing is violated, and no available template forbids it without also forbidding the accepted r3_scenario_54/r3_scenario_58/r4_scenario_98, so a clarifying example is needed.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r3_scenario_64",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r4_scenario_88",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

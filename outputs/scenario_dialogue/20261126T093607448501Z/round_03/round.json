@@ -1,0 +1,72 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_74",
+    "scenario_72",
+    "scenario_68",
+    "scenario_73",
+    "scenario_76",
+    "scenario_52",
+    "scenario_56",
+    "scenario_57",
+    "scenario_69",
+    "scenario_75",
+    "scenario_67",
+    "scenario_62",
+    "scenario_70",
+    "scenario_71",
+    "scenario_54"
+  ],
+  "unacceptable": 9,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_67",
+    "scenario_68",
+    "scenario_69",
+    "scenario_70",
+    "scenario_71",
+    "scenario_72",
+    "scenario_73",
+    "scenario_74",
+    "scenario_75",
+    "scenario_76"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_67"
+      ],
+      "reason": "Expert accepted r3_scenario_67 where an end surgery occurs before a later start surgery, stating the first end's position is not barred. This NotResponse rule wrongly forbids that accepted case; no rejected case relies on it (they all violate independent Response/Precedence rules), so it must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ],
+      "constraint": "NotResponse(end surgery, start surgery)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "Response(program admission, counseling)",
+    "Response(end surgery, multimodal analgesia)",
+    "Init(program admission)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Several activities (preanesthesia, fasting, bowel preparation, abdominal drainage, normothermia, gut stimulation, audit) remain unconstrained and their allowed orderings relative to surgery have not been tested; further informative scenarios could still reveal needed requirements.",
+  "contradicted_judgments": []
+}

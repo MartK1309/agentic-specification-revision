@@ -1,0 +1,83 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_39",
+    "scenario_38",
+    "scenario_46",
+    "scenario_40",
+    "scenario_50",
+    "scenario_37",
+    "scenario_41",
+    "scenario_13",
+    "scenario_18",
+    "scenario_44",
+    "scenario_36",
+    "scenario_42",
+    "scenario_47",
+    "scenario_48",
+    "scenario_45",
+    "scenario_43",
+    "scenario_49",
+    "scenario_31",
+    "scenario_23"
+  ],
+  "unacceptable": 15,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_37",
+    "scenario_38",
+    "scenario_39",
+    "scenario_40",
+    "scenario_41",
+    "scenario_42",
+    "scenario_43",
+    "scenario_44",
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50"
+  ],
+  "untested_rules_after": [
+    "Response(laparoscopy, end surgery)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_13"
+      ],
+      "reason": "Expert rejected a case where a laparoscopy occurs but no end of surgery follows it (and no start surgery triggers the existing rules). Response(laparoscopy, end surgery) makes every laparoscopy be followed by end surgery, forbidding this case while keeping accepted cases r2_scenario_23 (laparoscopy then end surgery) and r2_scenario_31 (end surgery without laparoscopy).",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "laparoscopy",
+        "end surgery"
+      ],
+      "constraint": "Response(laparoscopy, end surgery)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "Init(program admission)",
+    "Response(program admission, counseling)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(start surgery, end surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(end surgery, early catheter removal)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet sufficient: several activities (fasting, bowel preparation, abdominal drainage, normothermia, gut stimulation, audit, preanesthesia) have not been probed for required/optional status or ordering, and only a few full-pathway and short non-surgical cases have been shown. Worth exploring: whether bowel preparation/fasting are prerequisites to start, ordering among post-end steps, and repetitions of preparatory measures.",
+  "contradicted_judgments": []
+}

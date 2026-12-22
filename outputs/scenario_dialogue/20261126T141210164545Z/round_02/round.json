@@ -1,0 +1,90 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_63",
+    "scenario_62",
+    "scenario_58",
+    "scenario_64",
+    "scenario_57",
+    "scenario_31",
+    "scenario_59",
+    "scenario_46",
+    "scenario_60",
+    "scenario_51",
+    "scenario_61",
+    "scenario_41",
+    "scenario_56",
+    "scenario_65",
+    "scenario_66",
+    "scenario_36"
+  ],
+  "unacceptable": 11,
+  "disagreements": 2,
+  "rule_tests_shown": [
+    "scenario_56",
+    "scenario_57",
+    "scenario_58",
+    "scenario_59",
+    "scenario_60",
+    "scenario_61",
+    "scenario_62",
+    "scenario_63",
+    "scenario_64",
+    "scenario_65",
+    "scenario_66"
+  ],
+  "untested_rules_after": [
+    "RespondedExistence(Produce signed excerpt, Archive)",
+    "NotCoExistence(Stop, Fill in payment information)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_57"
+      ],
+      "reason": "Scenario 57 is acceptable with Send excerpt between Produce signed excerpt and Archive, so Archive need not immediately follow production. The retained RespondedExistence(Produce signed excerpt, Archive) still requires archiving whenever production occurs.",
+      "action": "remove",
+      "template": "ChainResponse",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "constraint": "ChainResponse(Produce signed excerpt, Archive)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_51",
+        "r2_scenario_62"
+      ],
+      "reason": "Scenario 51 is rejected for stopping after payment information was provided/processed; scenario 62 notes stopping conflicts with providing payment information. Stop and Fill in payment information may not coexist, which also rules out later processing/production after a stop.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Stop",
+        "Fill in payment information"
+      ],
+      "constraint": "NotCoExistence(Stop, Fill in payment information)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "RespondedExistence(Produce signed excerpt, Archive)",
+    "Existence(Process payment)",
+    "NotResponse(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "NotCoExistence(Stop, Fill in payment information)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "ChainResponse removal is validated by scenario 57, but no shown case demonstrates an acceptable use of Stop (e.g., stop after Send payment request but before Fill in payment information). Since a Stop constraint is being added, that legitimate branch still needs to be seen and confirmed.",
+  "contradicted_judgments": []
+}

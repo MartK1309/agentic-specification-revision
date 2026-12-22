@@ -1,0 +1,94 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_68",
+    "scenario_88",
+    "scenario_89",
+    "scenario_63",
+    "scenario_93",
+    "scenario_83",
+    "scenario_90",
+    "scenario_73",
+    "scenario_91",
+    "scenario_92",
+    "scenario_78"
+  ],
+  "unacceptable": 8,
+  "disagreements": 4,
+  "rule_tests_shown": [
+    "scenario_88",
+    "scenario_89",
+    "scenario_90",
+    "scenario_91",
+    "scenario_92",
+    "scenario_93"
+  ],
+  "untested_rules_after": [
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_68",
+        "r3_scenario_88",
+        "r3_scenario_63",
+        "r3_scenario_73"
+      ],
+      "reason": "These cases are rejected because a produced signed excerpt has no later Archive (r3_scenario_88) or archiving occurs only before production (r3_scenario_68, r3_scenario_63, r3_scenario_73). Merely requiring Archive somewhere is too weak; every Produce signed excerpt must be followed later by Archive.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_89"
+      ],
+      "reason": "r3_scenario_89 is acceptable although Determine administrative expenses occurs again after Send payment request; the expert says this repetition is not forbidden. The current NotResponse is therefore too strict, while Precedence(Determine administrative expenses, Send payment request) still ensures an earlier determination.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "constraint": "NotResponse(Send payment request, Determine administrative expenses)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "NotCoExistence(Process payment, Stop)",
+    "Response(Fill in payment information, Process payment)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Yes. The shown accepted and rejected cases now distinguish the start, case-level payment/Stop choice, the required expense-request-information-payment-excerpt-send ordering, repeated activities, and post-production Archive and Send follow-ups from stricter forms. The latest stop/repeated-expense case is addressed by removing NotResponse.",
+  "contradicted_judgments": []
+}

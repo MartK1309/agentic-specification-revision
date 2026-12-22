@@ -1,0 +1,76 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_70",
+    "scenario_61",
+    "scenario_68",
+    "scenario_76",
+    "scenario_73",
+    "scenario_77",
+    "scenario_58",
+    "scenario_74",
+    "scenario_52",
+    "scenario_55",
+    "scenario_75",
+    "scenario_72",
+    "scenario_78",
+    "scenario_71",
+    "scenario_67",
+    "scenario_64",
+    "scenario_69"
+  ],
+  "unacceptable": 11,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_67",
+    "scenario_68",
+    "scenario_69",
+    "scenario_70",
+    "scenario_71",
+    "scenario_72",
+    "scenario_73",
+    "scenario_74",
+    "scenario_75",
+    "scenario_76",
+    "scenario_77",
+    "scenario_78"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_77"
+      ],
+      "reason": "r3_scenario_77 is accepted with Archive before Produce signed excerpt, and the expert states 'The earlier archive step is not forbidden.' This is exactly what Precedence(Produce signed excerpt, Archive) forbids. The wanted 'later archiving' rule is already covered by Response(Produce signed excerpt, Archive), so this precedence is redundant and too strict.",
+      "action": "remove",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Archive)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Most rules are separated from stricter forms by accepted cases, but Precedence(Send payment request, Fill in payment information) and Precedence(Send payment request, Stop) have only been shown with the target immediately after the send request. Whether those targets may be separated from the request by other activities (Precedence vs ChainPrecedence) is still untested, so further rounds could add value.",
+  "contradicted_judgments": []
+}

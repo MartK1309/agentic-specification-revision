@@ -1,0 +1,62 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_85",
+    "scenario_62",
+    "scenario_101",
+    "scenario_96",
+    "scenario_57",
+    "scenario_76",
+    "scenario_91",
+    "scenario_86"
+  ],
+  "unacceptable": 4,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_101",
+    "scenario_62",
+    "scenario_57"
+  ],
+  "untested_rules_after": [
+    "NotResponse(Receive admission notification, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_85"
+      ],
+      "reason": "Scenario 85 is rejected because a rejection notification follows an admission notification; the expert states this is not allowed once admission has been received. No current rule forbids it (eval->rejection only requires an intervening evaluation). NotResponse forbids any rejection after an admission, and stays consistent with accepted cases 67/72/86/96 where rejections precede admission.",
+      "action": "add",
+      "template": "NotResponse",
+      "activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ],
+      "constraint": "NotResponse(Receive admission notification, Receive rejection notification)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Create a candidate account)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Each existing rule is either separated from its stricter form by an accepted case (e.g., 32, 40, 76, 86 break the Chain variants of the precedence/response rules; 32 separates AlternateResponse from ChainResponse) or has no applicable stricter template (ChainResponse(Pay, Pre-enrol), the three AtMost1 rules, Init). The newly added NotResponse(Admission, Rejection) is the strict maximal form needed and is evidenced by rejected case 85 while matching accepted cases 67/72/86/96. No behavior remains that would add materially to what has been shown.",
+  "contradicted_judgments": []
+}

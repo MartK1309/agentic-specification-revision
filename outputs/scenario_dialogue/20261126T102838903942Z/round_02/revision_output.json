@@ -1,0 +1,29 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_80"
+      ],
+      "reason": "r2_scenario_80 was judged acceptable: the candidate pays the fee and pre-enrols, but never enrols, and the expert says all requirements are met. Response(Pre-enrol, Enrol) forbids exactly this case, so pre-enrolment must not be required to be eventually followed by enrolment. Removing it makes the accepted case valid while no rejected case relies on this constraint.",
+      "action": "remove",
+      "template": "Response",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_78"
+      ],
+      "reason": "r2_scenario_78 is rejected with the rule 'The process must begin with creating the candidate account.' Precedence alone does not forbid a case that starts with another activity and never registers, so an Init constraint is needed to capture that every case starts with account creation. All accepted cases already start with account creation.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Create a candidate account"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Coverage is strong across every rule. Violations were demonstrated separately for each constraint: account-before-registration (r1_scenario_51/78), score-before-evaluation (r1_scenario_53), admission-before-pre-enrol (r2_scenario_79), evaluation-before-rejection (r2_scenario_83), evaluation-before-admission (r2_scenario_84), fee-before-pre-enrol (r2_scenario_85), fee-immediately-before-pre-enrol (r2_scenario_86), pre-enrol-at-most-once (r2_scenario_87), pre-enrol-before-enrol (r2_scenario_88), certificates-before-enrol (r2_scenario_89), enrol-at-most-once (r2_scenario_90), and the alternating register/evaluation pair (r2_scenario_81, r2_scenario_82), all balanced by accepted counterexamples (r2_scenario_57, 62, 63, 68, 73, 80). After removing the too-strict Response, every remaining rule has a separating case, and the Init addition is witnessed by all accepted cases. Little new behavior remains to be shown.",
+  "behavior_sufficiently_shown": true
+}

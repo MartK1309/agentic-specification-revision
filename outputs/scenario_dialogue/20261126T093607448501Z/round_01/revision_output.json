@@ -1,0 +1,192 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_22",
+        "r1_scenario_26",
+        "r1_scenario_1"
+      ],
+      "reason": "Expert states every program admission must be followed LATER by counseling; mere co-occurrence (RespondedExistence) is too weak, so strengthen to Response.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "program admission",
+        "counseling"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "program admission",
+        "counseling"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_25",
+        "r1_scenario_27",
+        "r1_scenario_24",
+        "r1_scenario_11"
+      ],
+      "reason": "Expert requires multimodal analgesia to occur AFTER end surgery (in r1_11/27 it occurs before and is still rejected), so RespondedExistence is too weak; strengthen to Response.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_18",
+        "r1_scenario_1"
+      ],
+      "reason": "Expert says the pathway should begin with program admission; r1_18 starts with bowel preparation and r1_1 starts with counseling, both rejected.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_27",
+        "r1_scenario_21",
+        "r1_scenario_6"
+      ],
+      "reason": "Start surgery must be preceded by counseling; these cases start surgery without prior counseling and are rejected.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "counseling",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_27",
+        "r1_scenario_21",
+        "r1_scenario_6"
+      ],
+      "reason": "Start surgery must be preceded by carbohydrate loading; these cases lack it before start surgery and are rejected.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "carbohydrate loading",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_27",
+        "r1_scenario_21",
+        "r1_scenario_6"
+      ],
+      "reason": "Start surgery must be preceded by thromboprophylaxis; these cases lack it before start surgery and are rejected.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "thromboprophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21",
+        "r1_scenario_6",
+        "r1_scenario_23",
+        "r1_scenario_27"
+      ],
+      "reason": "Antibiotic prophylaxis must occur before start surgery; r1_21 has it after the start and the others lack a prior one, all rejected.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "antibiotic prophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_18",
+        "r1_scenario_21",
+        "r1_scenario_6"
+      ],
+      "reason": "Every start surgery must be followed by normovolemia; r1_18/23/6 omit it and r1_21 places it before the start, all rejected.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "normovolemia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_18",
+        "r1_scenario_21",
+        "r1_scenario_6"
+      ],
+      "reason": "Every start surgery must be followed by ponv; r1_18/23/6 omit it and r1_21 places it before the start, all rejected.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "ponv"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_18",
+        "r1_scenario_21",
+        "r1_scenario_6"
+      ],
+      "reason": "Every start surgery must be followed by laparoscopy; r1_18/23/6 omit it and r1_21 places it before the start, all rejected.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "laparoscopy"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_25",
+        "r1_scenario_27",
+        "r1_scenario_24",
+        "r1_scenario_11"
+      ],
+      "reason": "Every end surgery must be followed by nasogastric tube removal; all these rejected end-surgery cases omit it.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "nasogastric tube removal"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_25",
+        "r1_scenario_27",
+        "r1_scenario_24",
+        "r1_scenario_11"
+      ],
+      "reason": "Every end surgery must be followed by early catheter removal; all these rejected end-surgery cases omit it.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "early catheter removal"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All feedback so far is rejection-based; no positive examples have been confirmed. Several newly added rules (Init, the four start-surgery precedences, the three start-surgery responses, the two end-surgery responses) still need to be shown against accepted traces that distinguish them from stricter/weaker forms, and open questions remain (e.g., whether early mobilization must be the immediate successor of end surgery given the existing ChainResponse, and how the post-end follow-ups are ordered). Further rounds would still add information.",
+  "behavior_sufficiently_shown": false
+}

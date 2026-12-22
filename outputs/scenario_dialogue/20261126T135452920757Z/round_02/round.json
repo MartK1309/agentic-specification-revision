@@ -1,0 +1,84 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_54",
+    "scenario_42",
+    "scenario_51",
+    "scenario_57",
+    "scenario_55",
+    "scenario_52",
+    "scenario_53",
+    "scenario_49",
+    "scenario_37",
+    "scenario_50",
+    "scenario_56",
+    "scenario_30",
+    "scenario_26"
+  ],
+  "unacceptable": 12,
+  "disagreements": 4,
+  "rule_tests_shown": [
+    "scenario_50",
+    "scenario_51",
+    "scenario_52",
+    "scenario_53",
+    "scenario_54",
+    "scenario_55",
+    "scenario_56",
+    "scenario_57"
+  ],
+  "untested_rules_after": [
+    "Init(Fill in e-form)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_42",
+        "r2_scenario_49",
+        "r2_scenario_37"
+      ],
+      "reason": "In all three cases payment was processed before payment information was filled in; the expert states processing requires the information to have been filled in earlier, so Process payment must be preceded by Fill in payment information.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Precedence(Fill in payment information, Process payment)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_26"
+      ],
+      "reason": "Payment information was filled in but no payment processing ever followed; the expert states filling in payment information requires payment to be processed later, so every Fill in payment information must be eventually followed by Process payment.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Response(Fill in payment information, Process payment)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Round-2 feedback exposed real gaps: processing happens before payment information (42/49/37) and payment information is filled in without any later processing (26). These require new constraints, so the specification is still being repaired. Moreover, no accepted case exercising the full payment branch (fill payment information \u2192 process payment \u2192 produce excerpt \u2192 archive \u2192 send excerpt) has been shown; all payment-branch cases so far were rejected. After applying these edits, a further round is worthwhile to confirm the payment branch is accepted and that the new ordering rules do not forbid any ordering the expert considers valid.",
+  "contradicted_judgments": []
+}

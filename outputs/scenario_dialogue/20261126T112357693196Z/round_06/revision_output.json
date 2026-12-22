@@ -1,0 +1,23 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r6_scenario_141"
+      ],
+      "reason": "r6_scenario_141 rejects a second registration before the pending evaluation. Response only requires an eventual evaluation, so it still allows this. AlternateResponse forbids another registration intervening, while keeping accepted alternating cases (r5_scenario_98, r5_scenario_103, r6_scenario_145, r6_scenario_150) valid.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternateResponse",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Yes. Separating cases exist for every active rule: account created and only once (r6_scenario_155 vs r2_scenario_54/55), rejection-after-admission forbidden while reversal allowed (r5_scenario_122 vs r2_scenario_34), immediate payment-to-pre-enrolment (r5_scenario_123), all precedence prerequisites (r5_scenario_124/125/126/127/128), alternating admission/rejection/evaluation (r5_scenario_129/132), single pre-enrol/enrol (r5_scenario_130/131), and registration-before-evaluation (r4_scenario_95, r5_scenario_133). The new round-6 behaviour (consecutive registrations, r6_scenario_141) is now captured by the AlternateResponse change, so further rounds would add little. The earlier acceptances r2_scenario_34 and r3_scenario_68/71/74 conflict with the later repeated rejection of evaluation without registration (r4_scenario_92/95) and are treated as superseded rather than a reason to loosen the rule.",
+  "behavior_sufficiently_shown": true
+}

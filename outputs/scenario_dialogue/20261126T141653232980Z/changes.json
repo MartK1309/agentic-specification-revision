@@ -1,0 +1,300 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_14",
+      "r1_scenario_1",
+      "r1_scenario_6"
+    ],
+    "reason": "Expert states the case must begin with the e-form, but scenarios start with Determine administrative expenses or payment activities.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "Fill in e-form"
+    ],
+    "constraint": "Init(Fill in e-form)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_15",
+      "r1_scenario_6"
+    ],
+    "reason": "Sending a payment request before expenses are determined (or determining them afterwards) is rejected; the request must be preceded by determining expenses. Strengthen the existing coexistence to an ordering precedence.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "Send payment request",
+      "Determine administrative expenses"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "Determine administrative expenses",
+      "Send payment request"
+    ],
+    "replaced_constraint": "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "constraint": "Precedence(Determine administrative expenses, Send payment request)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_2",
+      "r1_scenario_1"
+    ],
+    "reason": "Payment information is filled in without a prior payment request in both rejected cases; a prior request is required.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Send payment request",
+      "Fill in payment information"
+    ],
+    "constraint": "Precedence(Send payment request, Fill in payment information)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_2"
+    ],
+    "reason": "Expert notes that after payment information no payment processing follows; payment information requires later processing.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Fill in payment information",
+      "Process payment"
+    ],
+    "constraint": "Response(Fill in payment information, Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_1"
+    ],
+    "reason": "Expert notes payment processing is not followed by producing the signed excerpt; processing must be followed by excerpt production.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Process payment",
+      "Produce signed excerpt"
+    ],
+    "constraint": "Response(Process payment, Produce signed excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_11"
+    ],
+    "reason": "In both rejected cases a signed excerpt is produced without prior payment processing, which the expert disallows.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Process payment",
+      "Produce signed excerpt"
+    ],
+    "constraint": "Precedence(Process payment, Produce signed excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_11"
+    ],
+    "reason": "Expert requires that archiving follow producing the excerpt (later archive), not merely coexist; strengthen to a response.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_11"
+    ],
+    "reason": "Expert notes sending of the excerpt does not follow production; sending must follow producing the signed excerpt.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Produce signed excerpt",
+      "Send excerpt"
+    ],
+    "constraint": "Response(Produce signed excerpt, Send excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_8"
+    ],
+    "reason": "In the rejected case an excerpt is sent with no prior produced signed excerpt; sending requires prior production.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Produce signed excerpt",
+      "Send excerpt"
+    ],
+    "constraint": "Precedence(Produce signed excerpt, Send excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11",
+      "r1_scenario_8"
+    ],
+    "reason": "Expert flags archiving occurring before producing the excerpt as wrong; archiving must come after production.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "constraint": "Precedence(Produce signed excerpt, Archive)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_8"
+    ],
+    "reason": "Expert notes the payment procedure is stopped without a prior payment request; Stop requires a preceding payment request.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Send payment request",
+      "Stop"
+    ],
+    "constraint": "Precedence(Send payment request, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_37",
+      "r2_scenario_21",
+      "r2_scenario_17",
+      "r2_scenario_41",
+      "r2_scenario_40",
+      "r2_scenario_38",
+      "r2_scenario_39",
+      "r2_scenario_42",
+      "r2_scenario_43"
+    ],
+    "reason": "Expert rejects cases where Process payment happens without (or before) Fill in payment information; r2_scenario_37 states that processing requires the information to have been filled in first. The existing Response(Fill in payment information, Process payment) does not forbid processing first, so the ordering prerequisite is added.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Fill in payment information",
+      "Process payment"
+    ],
+    "constraint": "Precedence(Fill in payment information, Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_33",
+      "r2_scenario_21",
+      "r2_scenario_17",
+      "r2_scenario_41",
+      "r2_scenario_40",
+      "r2_scenario_38",
+      "r2_scenario_42",
+      "r2_scenario_43",
+      "r1_scenario_15",
+      "r1_scenario_16"
+    ],
+    "reason": "Expert repeatedly rejects cases where filling the e-form has no payment-side follow-up; r2_scenario_33 is rejected solely because the e-form is followed by neither payment information nor a stop. Add that every Fill in e-form must eventually be followed by Fill in payment information.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Fill in e-form",
+      "Fill in payment information"
+    ],
+    "constraint": "Response(Fill in e-form, Fill in payment information)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_76"
+    ],
+    "reason": "r3_scenario_76 is acceptable: an earlier optional Archive before the signed excerpt is produced is allowed. Precedence(Produce signed excerpt, Archive) wrongly forbids this. The required later archiving is already covered by Response(Produce signed excerpt, Archive).",
+    "action": "remove",
+    "template": "Precedence",
+    "activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "constraint": "Precedence(Produce signed excerpt, Archive)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_79",
+      "r2_scenario_33",
+      "r1_scenario_15"
+    ],
+    "reason": "r3_scenario_79 is acceptable even though a repeated Fill in e-form is not followed by Fill in payment information; the expert allows filling the e-form again. The earlier requirement that an e-form has a payment-side follow-up is better expressed as a choice between payment information and Stop.",
+    "action": "remove",
+    "template": "Response",
+    "activities": [
+      "Fill in e-form",
+      "Fill in payment information"
+    ],
+    "constraint": "Response(Fill in e-form, Fill in payment information)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_79",
+      "r2_scenario_33",
+      "r1_scenario_15"
+    ],
+    "reason": "r2_scenario_33 and r1_scenario_15 were rejected because after the e-form there was neither payment information nor a stop. r3_scenario_79 shows repeated e-forms need not each be followed by payment information. Choice ensures at least one payment-side follow-up (payment information or Stop) occurs, which Init ties to after the first e-form.",
+    "action": "add",
+    "template": "Choice",
+    "activities": [
+      "Fill in payment information",
+      "Stop"
+    ],
+    "constraint": "Choice(Fill in payment information, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_63",
+      "r3_scenario_77"
+    ],
+    "reason": "r3_scenario_63 and r3_scenario_77 are rejected; the expert states stopping and payment information are mutually exclusive, and a stopped request must not continue with payment information, processing, excerpt production, or sending. This mutual exclusion, with existing precedences, forbids those later steps.",
+    "action": "add",
+    "template": "NotCoExistence",
+    "activities": [
+      "Fill in payment information",
+      "Stop"
+    ],
+    "constraint": "NotCoExistence(Fill in payment information, Stop)",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_36"
+      ],
+      "reason": "The accepted stop-branch case contains no payment processing. Requiring Process payment in every case wrongly forbids the stop branch, which is already governed by Choice(Fill in payment information, Stop) plus Response(Fill in payment information, Process payment).",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_37"
+      ],
+      "reason": "The expert accepted a case where Determine administrative expenses recurs after Send payment request ('a repeated expense determination is allowed'), so a not-response rule forbidding it is too strict.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_35"
+      ],
+      "reason": "The accepted case archives only after sending the excerpt, showing archiving follows production but need not immediately follow it. Weakening the chain to a plain response keeps the accepted ordering while forbidding a produced-but-never-archived excerpt.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All activities are exercised and most rules are separated from stricter forms by concrete cases: Init by r1_scenario_25 (rejected), NotCoExistence(fill/stop) by r1_scenario_26, Precedence(Send request, fill info) by r1_scenario_27, Precedence(Determine, Send request) by r1_scenario_28, Response/Precedence(Fill info, Process) by r1_scenario_29 and r1_scenario_30, Response/Precedence(Process, Produce) by r1_scenario_31 and r1_scenario_32, Response/Precedence(Produce, Send) by r1_scenario_33 and r1_scenario_34, and the weakening of Produce\u2192Archive from immediate to eventual by r1_scenario_35. After the proposed revisions every remaining rule is either demonstrated against a stricter form or has no stricter template. Further rounds would add little.",
+  "behavior_sufficiently_shown": true
+}

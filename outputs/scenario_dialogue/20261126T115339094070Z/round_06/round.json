@@ -1,0 +1,77 @@
+{
+  "round": 6,
+  "scenarios": [
+    "scenario_138",
+    "scenario_163",
+    "scenario_143",
+    "scenario_153",
+    "scenario_149",
+    "scenario_158"
+  ],
+  "unacceptable": 2,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_163"
+  ],
+  "untested_rules_after": [
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r6_scenario_149"
+      ],
+      "reason": "r6_scenario_149 rejects two registrations back-to-back before any evaluation: a registration must be evaluated before registering again. Response only forbids a trailing registration, so it is strengthened to AlternateResponse, keeping accepted alternating cases (r4_scenario_90, r5_scenario_124/126/133/128, r6_scenario_153) and still forbidding r5_scenario_125 and r6_scenario_163.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternateResponse",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "replaced_constraint": "Response(Register for selection round, Enter evaluation phase)",
+      "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Every rule has been exercised against a distinguishing case: Init/Existence(account) via r1_scenario_22 and r2_scenario_51; AtMost1(account) via r1_scenario_16; Precedence(score,eval) via r1_scenario_21/r2_scenario_52/r4_scenario_114; Precedence(admission,pre-enrol) via r2_scenario_55/r4_scenario_115; Precedence(pay,pre-enrol) via r3_scenario_84/r4_scenario_116; Precedence(pre-enrol,enrol) via r3_scenario_85/r4_scenario_117; NotResponse(admission,rejection) via r2_scenario_58/r4_scenario_118; AtMost1(enrol) via r2_scenario_40/r4_scenario_119; AtMost1(pre-enrol) via r2_scenario_45/r4_scenario_120; ChainResponse(pay,pre-enrol) via r2_scenario_30/r3_scenario_88/r4_scenario_121; Precedence(cert,enrol) via r3_scenario_89/r4_scenario_122; AlternatePrecedence(eval,rejection) via r3_scenario_68; AlternatePrecedence(eval,admission) via r3_scenario_63; AlternatePrecedence(register,eval) via r2_scenario_35/r3_scenario_74/r4_scenario_123; and Response/AlternateResponse(register,eval) via r5_scenario_125/r6_scenario_149/r6_scenario_163. The only residual issue is the r2_scenario_25 paradox (a lone leading evaluation accepted, while two evaluations without an intervening registration are rejected), which no available template can express and which more scenarios cannot resolve. Further generation would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_25",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

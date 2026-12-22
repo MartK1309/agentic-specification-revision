@@ -1,0 +1,438 @@
+[
+  {
+    "request": {
+      "purpose": "Cover all never-shown activities once in a canonical full enhanced-recovery pathway (admission through audit), to give the expert a baseline complete case.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "abdominal drainage",
+        "normothermia",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "ordered_activities": [
+        "program admission",
+        "counseling",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "abdominal drainage",
+        "normothermia",
+        "end surgery",
+        "early mobilization",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "minimum_events": 21,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "error": "scenario generator timed out after 180s: ['docker', '--context', 'orbstack', 'run', '--rm', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-2kh29f7w,destination=/app/model,readonly', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-2kh29f7w,destination=/app/outputs', '--mount', 'type=tmpfs,destination=/app/pddl_output,tmpfs-size=2g', 'scenario-gen:452ac0a', '/app/model/model.json', 'diverse', '-n', '5']",
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test the rule Response(start surgery, laparoscopy) against its stricter form ChainResponse(start surgery, laparoscopy): show start surgery then normovolemia BEFORE laparoscopy, i.e. an activity intervening between the trigger and its response.",
+      "include_activities": [],
+      "ordered_activities": [
+        "start surgery",
+        "normovolemia",
+        "laparoscopy"
+      ],
+      "minimum_events": 12,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "program admission",
+            "antibiotic prophylaxis",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling",
+            "start surgery",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "ponv",
+            "early catheter removal",
+            "multimodal analgesia",
+            "nasogastric tube removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "program admission",
+            "antibiotic prophylaxis",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling",
+            "start surgery",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "ponv",
+            "early catheter removal",
+            "nasogastric tube removal",
+            "multimodal analgesia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "program admission",
+            "antibiotic prophylaxis",
+            "thromboprophylaxis",
+            "carbohydrate loading",
+            "counseling",
+            "start surgery",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "ponv",
+            "early catheter removal",
+            "nasogastric tube removal",
+            "multimodal analgesia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "program admission",
+            "antibiotic prophylaxis",
+            "thromboprophylaxis",
+            "carbohydrate loading",
+            "counseling",
+            "start surgery",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "ponv",
+            "early catheter removal",
+            "multimodal analgesia",
+            "nasogastric tube removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "antibiotic prophylaxis",
+            "thromboprophylaxis",
+            "counseling",
+            "start surgery",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "ponv",
+            "early catheter removal",
+            "nasogastric tube removal",
+            "multimodal analgesia"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "abdominal drainage",
+        "normothermia",
+        "gut stimulation",
+        "audit"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test the rule Precedence(counseling, start surgery) against its stricter form AlternatePrecedence(counseling, start surgery): show two occurrences of start surgery covered by only one earlier counseling.",
+      "include_activities": [],
+      "ordered_activities": [
+        "counseling",
+        "start surgery",
+        "start surgery"
+      ],
+      "minimum_events": 16,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "error": "scenario generator timed out after 180s: ['docker', '--context', 'orbstack', 'run', '--rm', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-62k5rn32,destination=/app/model,readonly', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-62k5rn32,destination=/app/outputs', '--mount', 'type=tmpfs,destination=/app/pddl_output,tmpfs-size=2g', 'scenario-gen:452ac0a', '/app/model/model.json', 'topk', '-n', '5']",
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test the rule Precedence(antibiotic prophylaxis, start surgery) against its stricter form ChainPrecedence(antibiotic prophylaxis, start surgery): show antibiotic prophylaxis followed by thromboprophylaxis and other steps before start surgery, so it is not immediately before the incision.",
+      "include_activities": [],
+      "ordered_activities": [
+        "antibiotic prophylaxis",
+        "thromboprophylaxis",
+        "start surgery"
+      ],
+      "minimum_events": 10,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_6",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "antibiotic prophylaxis",
+            "counseling",
+            "thromboprophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "early catheter removal",
+            "multimodal analgesia",
+            "nasogastric tube removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "antibiotic prophylaxis",
+            "counseling",
+            "thromboprophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "nasogastric tube removal",
+            "multimodal analgesia",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "antibiotic prophylaxis",
+            "counseling",
+            "thromboprophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "multimodal analgesia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "antibiotic prophylaxis",
+            "counseling",
+            "thromboprophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "antibiotic prophylaxis",
+            "counseling",
+            "thromboprophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "multimodal analgesia",
+            "early catheter removal",
+            "nasogastric tube removal"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "abdominal drainage",
+        "normothermia",
+        "gut stimulation",
+        "audit"
+      ],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test the permissive side of Precedence(carbohydrate loading, start surgery) and Precedence(antibiotic prophylaxis, start surgery): show a case that completes preoperative preparation (fasting, bowel prep, carbohydrate loading, thromboprophylaxis, antibiotic prophylaxis) and ends with no start surgery at all.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "audit"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 8,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "program admission",
+            "fasting",
+            "bowel preparation",
+            "audit",
+            "antibiotic prophylaxis",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "program admission",
+            "fasting",
+            "audit",
+            "bowel preparation",
+            "antibiotic prophylaxis",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_13",
+          "activities": [
+            "program admission",
+            "bowel preparation",
+            "fasting",
+            "audit",
+            "antibiotic prophylaxis",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "program admission",
+            "bowel preparation",
+            "audit",
+            "fasting",
+            "antibiotic prophylaxis",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "program admission",
+            "bowel preparation",
+            "fasting",
+            "audit",
+            "carbohydrate loading",
+            "antibiotic prophylaxis",
+            "thromboprophylaxis",
+            "counseling"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "preanesthesia",
+        "abdominal drainage",
+        "normothermia",
+        "gut stimulation"
+      ],
+      "requests_remaining": 0
+    }
+  }
+]

@@ -1,0 +1,493 @@
+Generate and select 5 new scenarios for the next expert review from the current specification. Scenarios already judged by the expert cannot be selected again. Use the expert's earlier feedback to decide which behavior is still worth showing, such as activities, orders or repetitions the expert has not yet seen under the current specification. In your answer, write the explanation for the selected set before the scenario IDs. Do not revise the specification in this step. You have at most 5 generation requests.
+Also go through the current specification rule by rule. A stricter template may fit the process better than a rule in the specification. For example, Precedence(A, B) allows B to occur again without a new A, while AlternatePrecedence(A, B) forbids that. Response(A, B) allows other activities between A and B, while ChainResponse(A, B) forbids that. Show cases that the current specification allows but a stricter form of one of its rules would forbid, so that the expert's judgment shows which form holds. Prefer rules whose stricter forms no shown case has separated yet. In the purpose of each such generation request, name the rule and the stricter form it tests.
+{
+  "process_context": "This process follows university admission for one candidate.",
+  "activities": [
+    "Create a candidate account",
+    "Register for selection round",
+    "Enter evaluation phase",
+    "Upload admission test score",
+    "Receive rejection notification",
+    "Receive admission notification",
+    "Pay subscription fee",
+    "Pre-enrol in the program",
+    "Enrol in the program",
+    "Upload certificates"
+  ],
+  "current_specification": [
+    {
+      "constraint": "Precedence(Create a candidate account, Register for selection round)",
+      "meaning": "Register for selection round can occur only if Create a candidate account has already occurred before it. Create a candidate account may occur without Register for selection round."
+    },
+    {
+      "constraint": "Precedence(Upload admission test score, Enter evaluation phase)",
+      "meaning": "Enter evaluation phase can occur only if Upload admission test score has already occurred before it. Upload admission test score may occur without Enter evaluation phase."
+    },
+    {
+      "constraint": "Precedence(Receive admission notification, Pre-enrol in the program)",
+      "meaning": "Pre-enrol in the program can occur only if Receive admission notification has already occurred before it. Receive admission notification may occur without Pre-enrol in the program."
+    },
+    {
+      "constraint": "Precedence(Receive admission notification, Enrol in the program)",
+      "meaning": "Enrol in the program can occur only if Receive admission notification has already occurred before it. Receive admission notification may occur without Enrol in the program."
+    },
+    {
+      "constraint": "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+      "meaning": "Enter evaluation phase can occur only if Register for selection round occurred before it, with no other Enter evaluation phase in between. Register for selection round may occur without Enter evaluation phase."
+    },
+    {
+      "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+      "meaning": "Every Register for selection round is eventually followed by Enter evaluation phase, with no other Register for selection round in between."
+    },
+    {
+      "constraint": "Precedence(Enter evaluation phase, Receive rejection notification)",
+      "meaning": "Receive rejection notification can occur only if Enter evaluation phase has already occurred before it. Enter evaluation phase may occur without Receive rejection notification."
+    },
+    {
+      "constraint": "Precedence(Enter evaluation phase, Receive admission notification)",
+      "meaning": "Receive admission notification can occur only if Enter evaluation phase has already occurred before it. Enter evaluation phase may occur without Receive admission notification."
+    },
+    {
+      "constraint": "Precedence(Pay subscription fee, Pre-enrol in the program)",
+      "meaning": "Pre-enrol in the program can occur only if Pay subscription fee has already occurred before it. Pay subscription fee may occur without Pre-enrol in the program."
+    },
+    {
+      "constraint": "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+      "meaning": "Every Pay subscription fee is immediately followed by Pre-enrol in the program."
+    },
+    {
+      "constraint": "AtMost1(Pre-enrol in the program)",
+      "meaning": "Activity Pre-enrol in the program occurs at most once."
+    },
+    {
+      "constraint": "Precedence(Pre-enrol in the program, Enrol in the program)",
+      "meaning": "Enrol in the program can occur only if Pre-enrol in the program has already occurred before it. Pre-enrol in the program may occur without Enrol in the program."
+    },
+    {
+      "constraint": "Precedence(Upload certificates, Enrol in the program)",
+      "meaning": "Enrol in the program can occur only if Upload certificates has already occurred before it. Upload certificates may occur without Enrol in the program."
+    },
+    {
+      "constraint": "AtMost1(Enrol in the program)",
+      "meaning": "Activity Enrol in the program occurs at most once."
+    },
+    {
+      "constraint": "Init(Create a candidate account)",
+      "meaning": "Every case starts with activity Create a candidate account."
+    }
+  ],
+  "all_feedback": [
+    {
+      "feedback_id": "r1_scenario_52",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The evaluation phase occurs before any registration, so it lacks the required preceding registration; the only registration is last and is not followed by a later evaluation."
+    },
+    {
+      "feedback_id": "r1_scenario_54",
+      "round": 1,
+      "activities": [
+        "Pre-enrol in the program",
+        "Receive admission notification",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Pre-enrolment occurs without a prior admission notification and without a prior subscription-fee payment. The admission notification also has no preceding evaluation, and enrolment has no uploaded certificates."
+    },
+    {
+      "feedback_id": "r1_scenario_56",
+      "round": 1,
+      "activities": [
+        "Receive admission notification",
+        "Enrol in the program",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The admission notification has no preceding evaluation. Enrolment occurs before pre-enrolment and without uploaded certificates, and pre-enrolment has no prior subscription-fee payment."
+    },
+    {
+      "feedback_id": "r1_scenario_53",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Upload admission test score"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate enters the evaluation phase before uploading the admission test score, which is required to happen first."
+    },
+    {
+      "feedback_id": "r1_scenario_51",
+      "round": 1,
+      "activities": [
+        "Register for selection round",
+        "Create a candidate account"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case begins with registration before any candidate account exists; registration requires the account to have already been created."
+    },
+    {
+      "feedback_id": "r1_scenario_31",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate enrols twice, although enrolment may occur only once. There is also no prior pre-enrolment or certificate upload before either enrolment."
+    },
+    {
+      "feedback_id": "r1_scenario_3",
+      "round": 1,
+      "activities": [
+        "Receive rejection notification",
+        "Create a candidate account",
+        "Register for selection round",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A rejection notification occurs before account creation and without any preceding evaluation. The two consecutive registrations also lack an evaluation phase between them."
+    },
+    {
+      "feedback_id": "r1_scenario_48",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pre-enrol in the program",
+        "Pay subscription fee",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Pre-enrolment occurs before the subscription fee is paid. The payment is then not directly followed by pre-enrolment because certificate upload intervenes."
+    },
+    {
+      "feedback_id": "r1_scenario_13",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Receive admission notification",
+        "Upload admission test score",
+        "Register for selection round",
+        "Pre-enrol in the program",
+        "Enter evaluation phase",
+        "Enter evaluation phase",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The admission notification has no preceding evaluation, the second evaluation has no new registration since the first, pre-enrolment lacks a prior fee payment, and enrolment lacks uploaded certificates."
+    },
+    {
+      "feedback_id": "r1_scenario_55",
+      "round": 1,
+      "activities": [
+        "Enrol in the program",
+        "Receive admission notification"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case begins with enrolment before any account, pre-enrolment, or certificate upload, and the admission notification has no preceding evaluation."
+    },
+    {
+      "feedback_id": "r1_scenario_21",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pre-enrol in the program",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate pre-enrols twice, although pre-enrolment may occur only once, and no subscription fee is paid before pre-enrolment. Enrolment also lacks uploaded certificates."
+    },
+    {
+      "feedback_id": "r2_scenario_87",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate pre-enrols twice in a row, but a candidate may pre-enrol in the program only once. Everything else (admission before pre-enrol, payment directly before pre-enrol, certificates before enrolment) is fine."
+    },
+    {
+      "feedback_id": "r2_scenario_85",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Upload certificates",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate pre-enrols without ever paying the subscription fee. Pre-enrolment requires both a prior admission notification and a prior payment of the subscription fee, so this is a violation."
+    },
+    {
+      "feedback_id": "r2_scenario_80",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The score is uploaded before the evaluation phase, admission is notified after evaluation, the fee is paid and directly followed by pre-enrolment, which has prior admission and payment. All requirements are met."
+    },
+    {
+      "feedback_id": "r2_scenario_90",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload certificates",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate enrols in the program twice, but a candidate may enrol only once. The rest of the sequence is consistent."
+    },
+    {
+      "feedback_id": "r2_scenario_79",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Receive admission notification",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate pre-enrols before receiving the admission notification. Pre-enrolment requires a prior admission notification, so this ordering is wrong."
+    },
+    {
+      "feedback_id": "r2_scenario_57",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Evaluation precedes admission, payment is directly followed by pre-enrolment with prior admission and payment, and certificates are uploaded before enrolment with prior pre-enrolment. All requirements are satisfied."
+    },
+    {
+      "feedback_id": "r2_scenario_81",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "There are two evaluation phases with no new registration between them. Every evaluation phase needs a new registration since the previous evaluation phase, so this is a violation."
+    },
+    {
+      "feedback_id": "r2_scenario_63",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Registration is followed by an evaluation phase, the score is uploaded before evaluation, and the rejection notification follows an evaluation phase. This is valid."
+    },
+    {
+      "feedback_id": "r2_scenario_82",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate registers twice with no evaluation phase in between. Every registration must be followed by an evaluation phase before registering again."
+    },
+    {
+      "feedback_id": "r2_scenario_73",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Account creation, registration, score upload before evaluation, then evaluation and admission notification. All ordering requirements hold."
+    },
+    {
+      "feedback_id": "r2_scenario_83",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Receive rejection notification",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The rejection notification is received before any evaluation phase has occurred. Each rejection notification needs an evaluation phase since the previous notification of the same kind, so this violates the requirement."
+    },
+    {
+      "feedback_id": "r2_scenario_84",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Receive admission notification",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The admission notification is received before any evaluation phase. Each admission notification needs an evaluation phase since the previous notification of the same kind, which is missing here."
+    },
+    {
+      "feedback_id": "r2_scenario_88",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate enrols in the program without ever pre-enrolling. Enrolment requires prior pre-enrolment (and uploaded certificates), so this is a violation."
+    },
+    {
+      "feedback_id": "r2_scenario_86",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Pay subscription fee",
+        "Receive admission notification",
+        "Upload certificates",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The subscription fee payment is not directly followed by pre-enrolment; admission notification and certificate upload occur in between. Payment must be directly followed by pre-enrolment with no activity in between."
+    },
+    {
+      "feedback_id": "r2_scenario_78",
+      "round": 2,
+      "activities": [
+        "Upload admission test score",
+        "Register for selection round",
+        "Create a candidate account",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process must begin with creating the candidate account, but here the score upload and registration happen first and the account is created later. Registration also requires a prior account, so this is invalid."
+    },
+    {
+      "feedback_id": "r2_scenario_89",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program",
+        "Upload certificates"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The candidate enrols before uploading certificates. Enrolment requires previously uploaded certificates, so the certificates come too late."
+    },
+    {
+      "feedback_id": "r2_scenario_68",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The first registration is followed by an evaluation phase before the second registration, and the second evaluation phase follows a new registration. Score upload precedes evaluation. All requirements hold."
+    },
+    {
+      "feedback_id": "r2_scenario_62",
+      "round": 2,
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Upload certificates",
+        "Enter evaluation phase"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Account creation, registration, score upload before evaluation, and certificate upload all occur in a valid order. Nothing is violated."
+    }
+  ],
+  "activities_never_shown_to_expert": []
+}

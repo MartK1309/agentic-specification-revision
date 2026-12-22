@@ -1,0 +1,49 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_49",
+        "r3_scenario_82",
+        "r4_scenario_92"
+      ],
+      "reason": "The expert explains repeated evaluation phases by the absence of a new registration between them, not by evaluation being inherently single-use. Keeping AtMost1 would also forbid a fresh evaluation after a new registration, so the cardinality bound should be replaced by the registration-ordering requirement.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r4_scenario_92",
+        "r4_scenario_95",
+        "r4_scenario_84",
+        "r4_scenario_86",
+        "r2_scenario_49",
+        "r3_scenario_82"
+      ],
+      "reason": "The latest rejections all state that an evaluation phase without a preceding selection-round registration is invalid, and earlier feedback requires a new registration between successive evaluations. AlternatePrecedence captures both requirements.",
+      "action": "add",
+      "template": "AlternatePrecedence",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r4_scenario_86",
+        "r4_scenario_89"
+      ],
+      "reason": "r4_scenario_86 also rejects a trailing registration with no later evaluation, so every registration must eventually be followed by evaluation. r4_scenario_89 shows that a score upload may intervene, so immediate succession would be too strict.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "No. The new registration-before-evaluation requirement conflicts with earlier accepted cases that have an evaluation but no registration, such as r2_scenario_34 and r3_scenario_68, and the revised repeated-registration/evaluation boundary still needs examples. Further rounds are needed to resolve these conflicts.",
+  "behavior_sufficiently_shown": false
+}

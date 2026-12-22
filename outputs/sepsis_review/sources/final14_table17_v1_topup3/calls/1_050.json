@@ -1,0 +1,21 @@
+{
+  "unit_id": "not_precedence|Return ER|Leucocytes",
+  "method": "none",
+  "action": "keep",
+  "if_forced_action": null,
+  "uncertain": true,
+  "chosen_relax_index": null,
+  "chosen_relax": null,
+  "chosen_stricter_index": null,
+  "chosen_stricter": null,
+  "rationale": "The domain context contains no sentences about Return ER or Leucocytes; it is silent on this rule. The violating traces show Return ER followed later by Leucocytes, but only after intervening activities such as CRP and LacticAcid; no shown violation has Leucocytes immediately after Return ER. That observed behavior is compatible with the weaker immediate-only form, but it does not establish that the process genuinely permits Leucocytes after Return ER rather than these being isolated exceptions or recording gaps. Because the evidence does not settle the intended strength of the rule, the mined rule should be kept provisionally. Missing information: documentation or policy stating whether post-Return ER Leucocytes testing is allowed, or whether such occurrences are recording errors.",
+  "model": "ocg/deepseek-v4.1-flash",
+  "temperature": null,
+  "user_prompt": "Constraint:\nLeucocytes must not occur after Return ER has occurred.\n\nCases the constraint breaks on (each line is one case, activities in order):\n<ER Registration, ER Triage, ER Sepsis Triage, Leucocytes, LacticAcid, CRP, IV Liquid, IV Antibiotics, Admission NC, Leucocytes, CRP, CRP, CRP, Leucocytes, Leucocytes, CRP, Release A, Return ER, CRP, LacticAcid, Leucocytes>\n<ER Registration, ER Triage, ER Sepsis Triage, LacticAcid, Leucocytes, CRP, IV Antibiotics, Admission NC, CRP, Leucocytes, CRP, Leucocytes, CRP, Leucocytes, CRP, Leucocytes, CRP, CRP, Leucocytes, Release A, Return ER, CRP, Leucocytes, LacticAcid>\n<ER Registration, ER Triage, ER Sepsis Triage, IV Liquid, CRP, Leucocytes, LacticAcid, IV Antibiotics, Admission NC, Leucocytes, CRP, CRP, Leucocytes, Leucocytes, CRP, Release A, Return ER, CRP, Leucocytes>\n\nAvailable actions: keep, relax, remove\n\nRelax options:\n[0] Leucocytes must not occur immediately after Return ER.\n\nReturn your decision as action (keep, relax, remove), chosen_relax_index when relaxing and uncertain (true when the evidence does not settle the rule), and a rationale.",
+  "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 1311,
+    "reasoning_tokens": 873
+  },
+  "run": 1
+}

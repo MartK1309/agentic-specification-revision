@@ -1,0 +1,76 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_44",
+    "scenario_51",
+    "scenario_33",
+    "scenario_64",
+    "scenario_59",
+    "scenario_47"
+  ],
+  "unacceptable": 2,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_64"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_44",
+        "r3_scenario_64"
+      ],
+      "reason": "r3_scenario_44 and r3_scenario_64 are rejected because archiving never follows the produced excerpt, so RespondedExistence (archive may be only before production) is too weak. Response requires archiving after each produced excerpt while keeping archive optional when no excerpt is produced (r3_scenario_47, r2_scenario_29).",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Each rule has been probed against stricter forms by accepted and rejected cases: start (r1_scenario_13 rejected, r3_scenario_59 accepted with mid-case repeat); payment-information/Stop choice and exclusivity (r2_scenario_40, r1_scenario_14 rejected; r2_scenario_29, r3_scenario_47 accepted); each precedence (r1_scenario_15, r1_scenario_16, r2_scenario_41, r1_scenario_18, r1_scenario_20, r1_scenario_22 rejected; r1_scenario_5, r1_scenario_9, r2_scenario_37, r2_scenario_32 separate them from alternate/chain forms); each response rule (r1_scenario_17, r1_scenario_19, r1_scenario_21 rejected; r2_scenario_26, r1_scenario_9, r2_scenario_37 rule out alternate/chain forms); excerpt/archive relation (r3_scenario_44, r3_scenario_64 rejected vs r3_scenario_33, r3_scenario_51 accepted). Repetition of every activity has been shown acceptable and no activity remains untested.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_42",
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

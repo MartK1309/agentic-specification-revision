@@ -1,0 +1,53 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_30"
+    ],
+    "reason": "Expert accepts a case with two program admissions and states repeated admissions are allowed; under AtMost1(program admission) this case is forbidden, so the rule must be dropped.",
+    "action": "remove",
+    "template": "AtMost1",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "AtMost1(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_31"
+    ],
+    "reason": "Expert accepts a case in which start surgery occurs after an end surgery; NotResponse(end surgery, start surgery) forbids exactly this, so it must be removed.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "end surgery",
+      "start surgery"
+    ],
+    "constraint": "NotResponse(end surgery, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_29"
+    ],
+    "reason": "Expert accepts end surgery followed by several activities before early mobilization; ChainResponse is too strict, but the weaker Response still holds for all accepted and rejected cases.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+    "constraint": "Response(end surgery, early mobilization)",
+    "direction": "weaker",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,435 @@
+[
+  {
+    "request": {
+      "purpose": "Baseline: shortest case covering every reachable activity from Fill in e-form to Send excerpt, to see the minimal valid path and whether Stop can appear at all under the current rules.",
+      "include_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Archive",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Archive",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Stop"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests rule Precedence(Send payment request, Fill in payment information) against its stricter form AlternatePrecedence: here Fill in payment information occurs twice after only one Send payment request, which plain Precedence allows but AlternatePrecedence would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Send payment request",
+        "Fill in payment information",
+        "Fill in payment information"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_6",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Stop"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests rule Precedence(Determine administrative expenses, Send payment request) against its stricter form AlternatePrecedence: here Send payment request occurs twice after only one Determine administrative expenses, which plain Precedence allows but AlternatePrecedence would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Determine administrative expenses",
+        "Send payment request",
+        "Send payment request"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_13",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send payment request",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Send payment request",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Send payment request",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Stop"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore the Stop / payment-abandonment branch: cases containing Stop, to see whether Choice(Fill in payment information, Stop) with NotCoExistence allows stopping the payment procedure at all, and where Stop sits relative to Send payment request.",
+      "include_activities": [
+        "Stop"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 4,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [],
+      "activities_not_yet_generated": [
+        "Stop"
+      ],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests rule Precedence(Produce signed excerpt, Send excerpt) against its stricter form AlternatePrecedence: Send excerpt occurs twice after a single Produce signed excerpt, which plain Precedence allows but AlternatePrecedence would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_16",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_18",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_19",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_20",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Stop"
+      ],
+      "requests_remaining": 0
+    }
+  }
+]

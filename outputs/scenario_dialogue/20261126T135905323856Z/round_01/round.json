@@ -1,0 +1,112 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_18",
+    "scenario_13",
+    "scenario_24",
+    "scenario_25",
+    "scenario_17",
+    "scenario_11",
+    "scenario_23",
+    "scenario_22",
+    "scenario_2",
+    "scenario_14",
+    "scenario_19",
+    "scenario_21",
+    "scenario_20",
+    "scenario_15",
+    "scenario_5",
+    "scenario_16",
+    "scenario_9",
+    "scenario_12"
+  ],
+  "unacceptable": 10,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_13",
+    "scenario_14",
+    "scenario_15",
+    "scenario_16",
+    "scenario_17",
+    "scenario_18",
+    "scenario_19",
+    "scenario_20",
+    "scenario_21",
+    "scenario_22",
+    "scenario_23",
+    "scenario_24",
+    "scenario_25"
+  ],
+  "untested_rules_after": [
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Stop)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_24"
+      ],
+      "reason": "The expert accepted a case ending with Stop that never runs Process payment, so Process payment is not universally required (the Stop branch legitimately omits it). Removing this Existence constraint stops forbidding that accepted path.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ],
+      "constraint": "Existence(Process payment)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_25"
+      ],
+      "reason": "The expert accepted a case where Determine administrative expenses repeats after Send payment request, explicitly allowing the repetition. This NotResponse ordering prohibition is therefore too strict and must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "constraint": "NotResponse(Send payment request, Determine administrative expenses)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23"
+      ],
+      "reason": "The expert accepted Produce signed excerpt followed by Send excerpt and only later Archive, noting archiving after production is fine and no archive/send order is required. Weakening the immediate-follow requirement to eventual-follow keeps Archive required per production (scenario 21 stays rejected) without forcing it right after.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "weaker"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Most rules are separated from stricter forms by the rejected/accepted pairs, but several precedence rules (Determine\u2192Send request, Send request\u2192Stop, Send request\u2192Fill info, Produce\u2192Send) have not been probed with intervening activities, and no rejected case tests a scenario with neither Stop nor payment information. These behaviors are still worth showing, so I cannot yet say the behavior is fully exemplified.",
+  "contradicted_judgments": []
+}

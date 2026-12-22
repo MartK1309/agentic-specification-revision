@@ -1,0 +1,51 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_39"
+      ],
+      "reason": "Expert: a second admission notification is received without a new evaluation phase since the first (r2_scenario_39). Plain Precedence still allows this; requiring no other admission between the evaluation and the notification is needed, so the rule must become stricter on the same activities.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_49"
+      ],
+      "reason": "Expert: a second rejection notification is received without a new evaluation phase since the first rejection (r2_scenario_49). Plain Precedence still allows this; each rejection needs an evaluation phase since the previous rejection, so the rule must become stricter on the same activities.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_58"
+      ],
+      "reason": "Expert: the candidate pre-enrols twice, though pre-enrolment may happen only once (r2_scenario_58). The prior-payment part is already covered by Precedence(Pay subscription fee, Pre-enrol in the program); the repetition itself is not, so an upper bound of one occurrence is added.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Pre-enrol in the program"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Not yet. None of the accepted cases (29, 44, 34) contains a rejection notification or ends without enrolment, so the rejection outcome (evaluation followed by rejection, no admission, no enrolment) has never been shown to be allowed. In particular the newly tightened AlternatePrecedence rules for admission/rejection need a case where something else \u2014 but no second notification \u2014 lies between the evaluation phase and the notification, to confirm they are not too strict. Showing one clean rejection-only case and one repetition-of-evaluation case with notifications would still add information.",
+  "behavior_sufficiently_shown": false
+}

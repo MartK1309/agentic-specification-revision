@@ -1,0 +1,191 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_21",
+      "r1_scenario_22",
+      "r1_scenario_20",
+      "r1_scenario_12",
+      "r1_scenario_13",
+      "r1_scenario_2",
+      "r1_scenario_7"
+    ],
+    "reason": "Each of these rejected cases is criticized for opening with something other than the initial patient examination (surgery, risk check, cast removal). The process must always begin with examining the patient.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "examine patient"
+    ],
+    "constraint": "Init(examine patient)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_2",
+      "r1_scenario_7"
+    ],
+    "reason": "The expert rejects a second X-ray that is not preceded by its own repeated risk check; plain Precedence is too weak because it lets one risk check cover several X-rays, so no other X-ray may sit between the risk check and its X-ray.",
+    "action": "change",
+    "current_template": "Precedence",
+    "current_activities": [
+      "check X ray risk",
+      "perform X ray"
+    ],
+    "new_template": "AlternatePrecedence",
+    "new_activities": [
+      "check X ray risk",
+      "perform X ray"
+    ],
+    "replaced_constraint": "Precedence(check X ray risk, perform X ray)",
+    "constraint": "AlternatePrecedence(check X ray risk, perform X ray)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_12"
+    ],
+    "reason": "The expert rejects surgery without a rehabilitation prescription after it and notes an earlier prescription does not follow a later surgery; every surgery must be followed later by a prescription, not merely coexist with one.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "perform surgery",
+      "prescribe rehabilitation"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "perform surgery",
+      "prescribe rehabilitation"
+    ],
+    "replaced_constraint": "RespondedExistence(perform surgery, prescribe rehabilitation)",
+    "constraint": "Response(perform surgery, prescribe rehabilitation)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19"
+    ],
+    "reason": "The expert rejects a case because surgery happens before any X-ray, so surgery requires a preceding X-ray.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "perform X ray",
+      "perform surgery"
+    ],
+    "constraint": "Precedence(perform X ray, perform surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_1",
+      "r1_scenario_13"
+    ],
+    "reason": "The expert rejects cast removals that have no prior cast application, so a cast may only be removed after a cast has been applied.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "apply cast",
+      "remove cast"
+    ],
+    "constraint": "Precedence(apply cast, remove cast)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_39"
+    ],
+    "reason": "The expert accepts a case containing only the initial examination, stating no other activity is required; therefore performing an X-ray cannot be mandatory.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "perform X ray"
+    ],
+    "constraint": "Existence(perform X ray)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_40",
+      "r2_scenario_26"
+    ],
+    "reason": "The expert accepts an additional patient examination after the X-ray during treatment, so the X-ray must not forbid a later examination.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "perform X ray",
+      "examine patient"
+    ],
+    "constraint": "NotResponse(perform X ray, examine patient)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_38"
+    ],
+    "reason": "The expert accepts repeated repositioning after a single X-ray; requiring no reposition between X-ray and reposition is too strict, so plain precedence suffices.",
+    "action": "change",
+    "current_template": "AlternatePrecedence",
+    "current_activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "replaced_constraint": "AlternatePrecedence(perform X ray, perform reposition)",
+    "constraint": "Precedence(perform X ray, perform reposition)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_23",
+      "r2_scenario_45"
+    ],
+    "reason": "The expert rejects cast applications made before any X-ray; merely requiring an X-ray somewhere is too weak, so the cast must be preceded by an X-ray.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "apply cast",
+      "perform X ray"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "perform X ray",
+      "apply cast"
+    ],
+    "replaced_constraint": "RespondedExistence(apply cast, perform X ray)",
+    "constraint": "Precedence(perform X ray, apply cast)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_35",
+      "r2_scenario_23"
+    ],
+    "reason": "The expert rejects cast applications that are never followed by a cast removal; every applied cast must eventually be removed (kept alongside Precedence that removal needs a prior cast).",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "apply cast",
+      "remove cast"
+    ],
+    "constraint": "Response(apply cast, remove cast)",
+    "status": "applied"
+  }
+]

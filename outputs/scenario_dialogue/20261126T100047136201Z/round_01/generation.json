@@ -1,0 +1,456 @@
+[
+  {
+    "request": {
+      "purpose": "Coverage: show a complete operative pathway that contains every activity never yet reviewed (carbohydrate loading, thromboprophylaxis, normovolemia, ponv, laparoscopy, abdominal drainage, normothermia, nasogastric tube removal, early catheter removal, gut stimulation), so the expert can judge their placement under Init and all current Response/Precedence rules.",
+      "include_activities": [
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "abdominal drainage",
+        "normothermia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "gut stimulation"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_13",
+          "activities": [
+            "program admission",
+            "abdominal drainage",
+            "gut stimulation",
+            "normothermia",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "counseling",
+            "nasogastric tube removal",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "program admission",
+            "abdominal drainage",
+            "gut stimulation",
+            "normothermia",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "early catheter removal",
+            "nasogastric tube removal",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "program admission",
+            "abdominal drainage",
+            "gut stimulation",
+            "normothermia",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "early catheter removal",
+            "counseling",
+            "nasogastric tube removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_16",
+          "activities": [
+            "program admission",
+            "abdominal drainage",
+            "gut stimulation",
+            "normothermia",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "program admission",
+            "abdominal drainage",
+            "gut stimulation",
+            "normothermia",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "nasogastric tube removal",
+            "counseling",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Stricter-form test: current rule Response(program admission, counseling) permits other activities between admission and counseling; ChainResponse(program admission, counseling) would forbid that. This case places preanesthesia between the two, showing whether counseling must directly follow admission.",
+      "include_activities": [],
+      "ordered_activities": [
+        "program admission",
+        "preanesthesia",
+        "counseling"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_18",
+          "activities": [
+            "program admission",
+            "preanesthesia",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_19",
+          "activities": [
+            "program admission",
+            "preanesthesia",
+            "counseling",
+            "carbohydrate loading"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_20",
+          "activities": [
+            "program admission",
+            "preanesthesia",
+            "counseling",
+            "thromboprophylaxis"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_21",
+          "activities": [
+            "program admission",
+            "preanesthesia",
+            "counseling",
+            "antibiotic prophylaxis"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_22",
+          "activities": [
+            "program admission",
+            "preanesthesia",
+            "carbohydrate loading",
+            "counseling"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Stricter-form test: current rule Precedence(antibiotic prophylaxis, start surgery) permits a second start surgery without a new antibiotic prophylaxis; AlternatePrecedence(antibiotic prophylaxis, start surgery) would forbid that repetition. The case repeats start surgery after a single antibiotic dose, also separating the counseling, carbohydrate loading and thromboprophylaxis Precedence rules in the same way.",
+      "include_activities": [],
+      "ordered_activities": [
+        "antibiotic prophylaxis",
+        "start surgery",
+        "start surgery"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_23",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "ponv",
+            "end surgery",
+            "early catheter removal",
+            "early mobilization",
+            "multimodal analgesia",
+            "nasogastric tube removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_24",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "ponv",
+            "end surgery",
+            "early catheter removal",
+            "nasogastric tube removal",
+            "multimodal analgesia",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_25",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "ponv",
+            "end surgery",
+            "early catheter removal",
+            "nasogastric tube removal",
+            "early mobilization",
+            "multimodal analgesia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_26",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "ponv",
+            "end surgery",
+            "early catheter removal",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_27",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "counseling",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "ponv",
+            "end surgery",
+            "early catheter removal",
+            "multimodal analgesia",
+            "early mobilization",
+            "nasogastric tube removal"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Stricter-form test: current rules Response(end surgery, multimodal analgesia) / Response(end surgery, nasogastric tube removal) allow other activities between end surgery and the post-end step; ChainResponse would forbid that. This case puts nasogastric tube removal between end surgery and multimodal analgesia (and keeps all four post-end items present) to show whether a strict immediate-succession form holds.",
+      "include_activities": [],
+      "ordered_activities": [
+        "end surgery",
+        "nasogastric tube removal",
+        "multimodal analgesia",
+        "early mobilization",
+        "early catheter removal"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_28",
+          "activities": [
+            "program admission",
+            "counseling",
+            "end surgery",
+            "nasogastric tube removal",
+            "multimodal analgesia",
+            "early mobilization",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_29",
+          "activities": [
+            "program admission",
+            "end surgery",
+            "nasogastric tube removal",
+            "multimodal analgesia",
+            "early mobilization",
+            "counseling",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_30",
+          "activities": [
+            "program admission",
+            "end surgery",
+            "nasogastric tube removal",
+            "multimodal analgesia",
+            "counseling",
+            "early mobilization",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_31",
+          "activities": [
+            "program admission",
+            "end surgery",
+            "nasogastric tube removal",
+            "counseling",
+            "multimodal analgesia",
+            "early mobilization",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_32",
+          "activities": [
+            "program admission",
+            "end surgery",
+            "counseling",
+            "nasogastric tube removal",
+            "multimodal analgesia",
+            "early mobilization",
+            "early catheter removal"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Short case / Init and Response check: a minimal non-operated pathway of program admission directly followed by counseling, with no surgery at all, to confirm the shortest accepted case and whether admission-then-counseling alone is complete.",
+      "include_activities": [],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 1.5
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_33",
+          "activities": [
+            "program admission",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_34",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_35",
+          "activities": [
+            "program admission",
+            "counseling",
+            "thromboprophylaxis"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_36",
+          "activities": [
+            "program admission",
+            "counseling",
+            "antibiotic prophylaxis"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

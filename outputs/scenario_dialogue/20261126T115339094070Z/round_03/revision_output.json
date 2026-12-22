@@ -1,0 +1,53 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_68"
+      ],
+      "reason": "Feedback r3_scenario_68 rejects two consecutive rejection notifications with no evaluation between them: a rejection must be preceded by a fresh evaluation since the previous rejection. This is the stricter alternate form of the existing precedence on the same activities.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_63"
+      ],
+      "reason": "Feedback r3_scenario_63 rejects two consecutive admission notifications with no new evaluation between them: an admission must be preceded by a fresh evaluation since the previous admission. This is the stricter alternate form of the existing precedence on the same activities.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_35",
+        "r3_scenario_74"
+      ],
+      "reason": "r2_scenario_35 (two evaluations back to back) and r3_scenario_74 (second evaluation after only a new score upload) both reject entering a new evaluation phase without a new selection-round registration since the previous evaluation; each evaluation must be preceded by a registration since the previous evaluation, so this alternate precedence is added.",
+      "action": "add",
+      "template": "AlternatePrecedence",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Behavior is not yet sufficiently shown. The newly added registration\u2192evaluation rule forbids a single evaluation with no prior registration, yet r2_scenario_25 was accepted with exactly that shape, so an expert example is still needed to confirm whether the very first evaluation also requires a registration or is exempt. Worthwhile cases also remain unshown: short cases ending at rejection, cases ending right after pre-enrolment, cases with certificates but no enrolment, and cases omitting payment entirely.",
+  "behavior_sufficiently_shown": false
+}

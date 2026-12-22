@@ -1,0 +1,23 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_28",
+        "r2_scenario_33",
+        "r2_scenario_53",
+        "r2_scenario_60",
+        "r2_scenario_52",
+        "r2_scenario_55"
+      ],
+      "reason": "Rejected cases state the fee is 'not directly followed by pre-enrolment', and in r2_scenario_55 nothing follows it. Precedence only orders the two, so the direct-follow rule is added; Precedence stays because r2_scenario_55 also requires a prior payment, which ChainResponse alone does not enforce.",
+      "action": "add",
+      "template": "ChainResponse",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Not yet. Most rules are separated from their stricter forms by accepted cases (r2_scenario_42: registration not immediately after account creation; r2_scenario_38: admission not immediately before enrolment, certificates not immediately before enrolment; r2_scenario_47: registration/evaluation alternation with a rejection before re-registration). But the new pay->pre-enrol direct-follow is shown only by rejected cases plus one accepted case, and unexhibited behaviours remain: a rejection after an admission (mentioned in r2_scenario_47's explanation but shown by no case), several selection rounds with rejections, and a paid fee never followed by pre-enrolment.",
+  "behavior_sufficiently_shown": false
+}

@@ -1,0 +1,101 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_58",
+    "scenario_36",
+    "scenario_55",
+    "scenario_61",
+    "scenario_59",
+    "scenario_56",
+    "scenario_57",
+    "scenario_49",
+    "scenario_29",
+    "scenario_54",
+    "scenario_60",
+    "scenario_44",
+    "scenario_39",
+    "scenario_62"
+  ],
+  "unacceptable": 14,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_54",
+    "scenario_55",
+    "scenario_56",
+    "scenario_57",
+    "scenario_58",
+    "scenario_59",
+    "scenario_60",
+    "scenario_61",
+    "scenario_62"
+  ],
+  "untested_rules_after": [
+    "Init(Fill in e-form)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_58",
+        "r2_scenario_36",
+        "r2_scenario_61",
+        "r2_scenario_49",
+        "r2_scenario_29",
+        "r2_scenario_56",
+        "r2_scenario_57",
+        "r2_scenario_39",
+        "r2_scenario_44",
+        "r2_scenario_54"
+      ],
+      "reason": "All these rejections state that payment information was filled in without any prior payment request, so filling in payment information must be preceded by sending the payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ],
+      "constraint": "Precedence(Send payment request, Fill in payment information)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_57",
+        "r2_scenario_39"
+      ],
+      "reason": "Both rejections note that payment information was provided but payment was never processed afterwards, so every filling of payment information must eventually be followed by processing the payment.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Response(Fill in payment information, Process payment)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Every scenario in the latest round was rejected, and the two new ordering requirements (payment request before payment information, payment information followed by payment processing) have not yet been exercised in an accepted trace. A further round with examples of the corrected end-to-end payment flow, including Stop-only and excerpt/send/archive paths, is still needed before the behavior can be considered sufficiently shown.",
+  "contradicted_judgments": []
+}

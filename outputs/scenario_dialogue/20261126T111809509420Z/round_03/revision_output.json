@@ -1,0 +1,65 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_72"
+      ],
+      "reason": "The expert accepts a case that ends after pre-enrolment and states 'No later steps are required'. Response(Pre-enrol, Enrol) wrongly forbids it. Enrolling before pre-enrolment stays forbidden by Precedence(Pre-enrol, Enrol).",
+      "action": "remove",
+      "template": "Response",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_53",
+        "r3_scenario_57"
+      ],
+      "reason": "Both rejected because a second rejection notification needs a further evaluation since the previous rejection. Plain Precedence allowed repeated rejections after a single evaluation; AlternatePrecedence forbids a rejection without a new evaluation in between.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_58"
+      ],
+      "reason": "Rejected because each later admission notification needs an evaluation since the previous one. Plain Precedence allowed two admission notifications after one evaluation; AlternatePrecedence forbids an admission notification without a new evaluation in between.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_57"
+      ],
+      "reason": "The expert rejects the case because 'a rejection notification occurs after an admission notification, which is forbidden'. NotResponse forbids any rejection notification once an admission notification has occurred.",
+      "action": "add",
+      "template": "NotResponse",
+      "activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Behavior is not yet sufficiently shown. The newly tightened rules have no separating examples: no case yet shows two admission notifications with a fresh evaluation in between (to separate AlternatePrecedence from AtMost1 on admission notifications), nor two rejections with a fresh evaluation in between, nor a rejection followed by a later-round admission (which the current rules still permit). Cases ending after a rejection and cases with certificate upload placed at different points before enrolment were only partly explored.",
+  "behavior_sufficiently_shown": false
+}

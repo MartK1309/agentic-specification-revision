@@ -1,0 +1,415 @@
+[
+  {
+    "request": {
+      "purpose": "Baseline happy path showing all core activities for the first time: Fill in e-form, Determine administrative expenses, Send payment request, Fill in payment information, Process payment, Produce signed excerpt, Archive, Send excerpt in that order (covers Existence(Fill in e-form), Existence(Process payment), ChainResponse(Produce signed excerpt, Archive), and first display of Fill in payment information and Send excerpt).",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Process payment",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Archive",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Stop"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore the activity Stop, which no rule mentions and which has never been shown to the expert: how can Stop be interleaved with the payment procedure while Existence(Fill in e-form) and Existence(Process payment) still hold?",
+      "include_activities": [
+        "Stop",
+        "Fill in e-form",
+        "Process payment",
+        "Determine administrative expenses",
+        "Send payment request"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 6,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_6",
+          "activities": [
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Stop"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Existence(Fill in e-form): the current rule only requires one occurrence, so several occurrences are allowed. A stricter exactly-once form (absence of a second Fill in e-form) would forbid these cases. Show cases where Fill in e-form is repeated.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Fill in e-form"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_13",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Fill in e-form",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Fill in e-form",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Existence(Process payment): the current rule allows repeated payment processing. A stricter exactly-once form (absence of a second Process payment) would forbid these cases. Show cases where Process payment is repeated relative to Fill in payment information / Send payment request.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Process payment",
+        "Process payment"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_16",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "Process payment",
+            "Process payment",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_18",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_19",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_20",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Process payment",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule RespondedExistence(Send payment request, Determine administrative expenses) together with NotResponse(Send payment request, Determine administrative expenses): the current rules allow a second Send payment request that has no new Determine administrative expenses before it. A stricter AlternatePrecedence(Determine administrative expenses, Send payment request) would forbid that second Send. Show such cases.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Determine administrative expenses",
+        "Send payment request",
+        "Send payment request"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_21",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_22",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_23",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Send payment request",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_24",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Process payment",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_25",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Process payment",
+            "Send payment request",
+            "Send payment request"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

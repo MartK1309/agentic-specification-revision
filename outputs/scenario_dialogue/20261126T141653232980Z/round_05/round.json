@@ -1,0 +1,36 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_95",
+    "scenario_96",
+    "scenario_98",
+    "scenario_97",
+    "scenario_99"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All latest cases (r5_scenario_95\u201399) are acceptable and already permitted by the current specification; the input confirms no forbidden cases and no contradicted judgments, so no edit is justified. Each rule is already separated from its stricter forms by accepted cases on record: r5_scenario_97 (repeated Send payment request without intervening Determine) rules out Alternate/ChainPrecedence for Determine\u2192Send payment request; r5_scenario_96 (two payment-info entries sharing one Process payment) rules out AlternateResponse/Chain for Send request\u2192Fill in payment information and Fill in payment information\u2192Process payment; r3_scenario_52 (two Process payments overlapping one Produce, accepted) rules out Alternate/Chain for Process payment\u2192Produce signed excerpt; r4_scenario_80 (consecutive Produces before Archive/Send) rules out Alternate/Chain for Produce\u2192Archive and Produce\u2192Send excerpt; r4_scenario_87 (Send before Archive, repeated Send) rules out Chain/AlternatePrecedence for Produce\u2192Send excerpt; r4_scenario_92 (repeated Stop) rules out Alternate/Chain for Send payment request\u2192Stop; r3_scenario_76 (early Archive before Produce) justifies the prior removal of Precedence(Produce signed excerpt, Archive); Init is the strictest start form and accepted; Choice and NotCoExistence have no stricter forms. All nine activities are exercised across varied orders and repetitions, so no behavior remains worth showing.",
+  "contradicted_judgments": []
+}

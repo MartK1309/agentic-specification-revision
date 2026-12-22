@@ -1,0 +1,61 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_57",
+    "scenario_78",
+    "scenario_80",
+    "scenario_66",
+    "scenario_62",
+    "scenario_79",
+    "scenario_74",
+    "scenario_70"
+  ],
+  "unacceptable": 4,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_78",
+    "scenario_79",
+    "scenario_80"
+  ],
+  "untested_rules_after": [
+    "Precedence(apply cast, remove cast)",
+    "Response(apply cast, remove cast)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_74"
+      ],
+      "reason": "The expert rejects 74 because the final cast application is never followed by a removal, but RespondedExistence only requires that some removal occur in the case, so it still allows 74. Response requires every cast application to be eventually followed by a cast removal, which forbids 74 while keeping accepted cases 57, 66 and 62 valid.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "replaced_constraint": "RespondedExistence(apply cast, remove cast)",
+      "constraint": "Response(apply cast, remove cast)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet sufficient. Most rules are separated from their stricter forms by shown cases (Init by the rejected non-examination starts; AlternatePrecedence(check X ray risk, perform X ray) from weaker forms by r2_scenario_52; Response(perform surgery, prescribe rehabilitation) from Alternate/ChainResponse by r2_scenario_42 where one prescription follows two surgeries; Precedence(perform X ray, perform reposition) from AlternatePrecedence by r2_scenario_48 with two repositionings after one X-ray; Precedence(perform X ray, perform surgery) similarly by r2_scenario_42; Precedence(perform X ray, apply cast) and Precedence(apply cast, remove cast) by r1/r2/r3 cast cases). However, no shown case separates AlternatePrecedence(check X ray risk, perform X ray) from ChainPrecedence: in every accepted case the risk check is immediately before the X-ray. A case with an unrelated activity (e.g. a second examination) between the risk check and the X-ray would settle whether immediacy is required. Repeated cast applications with fewer removals would also clarify the new Response rule. So further rounds can still add information.",
+  "contradicted_judgments": []
+}

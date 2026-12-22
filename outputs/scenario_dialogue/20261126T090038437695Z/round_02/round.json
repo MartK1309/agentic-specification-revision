@@ -1,0 +1,44 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_57",
+    "scenario_59",
+    "scenario_44",
+    "scenario_48",
+    "scenario_55",
+    "scenario_54",
+    "scenario_56",
+    "scenario_39",
+    "scenario_53",
+    "scenario_58",
+    "scenario_34",
+    "scenario_29"
+  ],
+  "unacceptable": 7,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_53",
+    "scenario_54",
+    "scenario_55",
+    "scenario_56",
+    "scenario_57",
+    "scenario_58",
+    "scenario_59"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform surgery)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No change is justified: all seven round-2 rejections (57, 59, 55, 54, 56, 53, 58) are already forbidden by existing rules (Response(apply cast, remove cast), Precedence(perform X ray, perform surgery), Precedence(perform X ray, apply cast), AlternatePrecedence(check X ray risk, perform X ray), Response(perform surgery, prescribe rehabilitation), Init(examine patient), Precedence(apply cast, remove cast)), and all five acceptances (44, 48, 39, 34, 29) are already permitted \u2014 instead they confirm the rules must not be tightened (e.g. 44 rules out alternate precedence for apply/remove cast, 48 rules out alternate response for surgery/rehab). Behavior is not yet sufficiently shown, though: every accepted case has exactly one X-ray immediately preceded by its risk check, so AlternatePrecedence(check X ray risk, perform X ray) is not distinguished from the stricter ChainPrecedence; and no case tests whether perform reposition also requires a prior X-ray (both accepted reposition cases have one). A further round with repeated X-rays separated from their risk checks, and with reposition before X-ray, would be informative.",
+  "contradicted_judgments": []
+}

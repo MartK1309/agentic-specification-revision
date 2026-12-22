@@ -1,0 +1,41 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_65",
+    "scenario_75",
+    "scenario_80",
+    "scenario_48",
+    "scenario_81",
+    "scenario_70"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_48"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All five acceptable latest cases (r3_scenario_65, 75, 80, 81, 70) are already permitted by the current specification, and the one unacceptable case (r3_scenario_48, \"Register, Register, evaluation\") is correctly forbidden by AlternateResponse(Register, Enter evaluation); the feedback justifies no edit. Every current rule is either separated from its stricter form by an accepted case (e.g., r3_scenario_75 separates Precedence/AlternatePrecedence from their chain forms for Create\u2192Register and Enter evaluation\u2192admission; r1_scenario_27 separates Register\u2192Enter evaluation from ChainResponse; r1_scenario_2 separates Precedence(admission, Pre-enrol) and Precedence(Pre-enrol, Enrol) from chain forms) or confirmed by a rejection (r1_scenario_13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, r3_scenario_48). All ten activities appear, including multiple rounds, rejection-before-admission, and registration/ evaluation after enrolment, so further rounds would add little.",
+  "contradicted_judgments": []
+}

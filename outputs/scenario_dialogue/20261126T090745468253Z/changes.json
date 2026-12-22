@@ -1,0 +1,53 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_22"
+    ],
+    "reason": "The expert accepted a case consisting only of examination, stating a case of just examination is permitted. Requiring perform X ray in every case forbids this acceptable behavior.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "perform X ray"
+    ],
+    "constraint": "Existence(perform X ray)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23"
+    ],
+    "reason": "The expert accepted a case where examination repeats after the X ray, saying a later repeat examination is allowed. NotResponse forbids any later examination, contradicting this acceptance.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "perform X ray",
+      "examine patient"
+    ],
+    "constraint": "NotResponse(perform X ray, examine patient)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21"
+    ],
+    "reason": "The expert accepted a case with one X-ray followed by two repositionings and stated repeating repositioning is allowed. AlternatePrecedence forbids the second reposition; Precedence keeps the earlier-X-ray requirement while allowing repetition.",
+    "action": "change",
+    "current_template": "AlternatePrecedence",
+    "current_activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "replaced_constraint": "AlternatePrecedence(perform X ray, perform reposition)",
+    "constraint": "Precedence(perform X ray, perform reposition)",
+    "direction": "weaker",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19"
+    ],
+    "reason": "Scenario 19 begins with Stop, not the e-form, and is rejected because the case must start with the e-form. Several other cases (28, 30, 26) were also rejected for not starting with Fill in e-form.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "Fill in e-form"
+    ],
+    "constraint": "Init(Fill in e-form)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_26",
+      "r1_scenario_19",
+      "r1_scenario_21",
+      "r1_scenario_8",
+      "r1_scenario_30",
+      "r1_scenario_11"
+    ],
+    "reason": "Across these cases the expert rejects processing payment without prior payment information; payment may only occur after payment information has been filled in.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Fill in payment information",
+      "Process payment"
+    ],
+    "constraint": "Precedence(Fill in payment information, Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_3"
+    ],
+    "reason": "Scenario 3 fills in payment information before any payment request and is rejected; providing payment information requires a prior payment request.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Send payment request",
+      "Fill in payment information"
+    ],
+    "constraint": "Precedence(Send payment request, Fill in payment information)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_19",
+      "r1_scenario_21"
+    ],
+    "reason": "Scenarios 19 and 21 are rejected because Stop has no prior payment request; stopping the payment procedure may only occur after a payment request has been sent.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Send payment request",
+      "Stop"
+    ],
+    "constraint": "Precedence(Send payment request, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_28"
+    ],
+    "reason": "Scenario 28 is rejected because producing the signed excerpt occurred without prior payment processing; production of the signed excerpt requires payment to have been processed first.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Process payment",
+      "Produce signed excerpt"
+    ],
+    "constraint": "Precedence(Process payment, Produce signed excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_30",
+      "r1_scenario_26",
+      "r1_scenario_3",
+      "r1_scenario_19",
+      "r1_scenario_8",
+      "r1_scenario_11"
+    ],
+    "reason": "These cases are rejected because payment is processed without a later signed excerpt; every payment processing must eventually be followed by production of the signed excerpt.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Process payment",
+      "Produce signed excerpt"
+    ],
+    "constraint": "Response(Process payment, Produce signed excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_28",
+      "r1_scenario_21"
+    ],
+    "reason": "Scenarios 28 and 21 produce a signed excerpt but never send an excerpt afterward, which the expert rejects; a produced signed excerpt must eventually be followed by sending the excerpt.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Produce signed excerpt",
+      "Send excerpt"
+    ],
+    "constraint": "Response(Produce signed excerpt, Send excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11"
+    ],
+    "reason": "Scenario 11 sends the excerpt without any prior signed excerpt and is rejected; sending the excerpt may only occur after a signed excerpt has been produced.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Produce signed excerpt",
+      "Send excerpt"
+    ],
+    "constraint": "Precedence(Produce signed excerpt, Send excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_57"
+    ],
+    "reason": "Scenario 57 is acceptable with Send excerpt between Produce signed excerpt and Archive, so Archive need not immediately follow production. The retained RespondedExistence(Produce signed excerpt, Archive) still requires archiving whenever production occurs.",
+    "action": "remove",
+    "template": "ChainResponse",
+    "activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "constraint": "ChainResponse(Produce signed excerpt, Archive)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_51",
+      "r2_scenario_62"
+    ],
+    "reason": "Scenario 51 is rejected for stopping after payment information was provided/processed; scenario 62 notes stopping conflicts with providing payment information. Stop and Fill in payment information may not coexist, which also rules out later processing/production after a stop.",
+    "action": "add",
+    "template": "NotCoExistence",
+    "activities": [
+      "Stop",
+      "Fill in payment information"
+    ],
+    "constraint": "NotCoExistence(Stop, Fill in payment information)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_67",
+      "r3_scenario_76",
+      "r3_scenario_68",
+      "r3_scenario_87"
+    ],
+    "reason": "Expert rejects cases where a produced signed excerpt has no archiving afterward (67/68 second production, 76 archive only before production, 87 none at all). Archiving must follow each production, not merely co-occur, so the weak form becomes a Response.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_77"
+    ],
+    "reason": "Scenario 77 ends with Fill in payment information and no later Process payment and is rejected; providing payment information requires processing to follow. The existing Precedence only orders processing after information, so a Response is added to require processing after each fill-in.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Fill in payment information",
+      "Process payment"
+    ],
+    "constraint": "Response(Fill in payment information, Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 5,
+    "feedback_ids": [
+      "r5_scenario_130",
+      "r1_scenario_29"
+    ],
+    "reason": "r5_scenario_130 is rejected because a repeated Fill in e-form is not later followed by payment information (nor a Stop); r1_scenario_29 rejects an e-form with no payment-information follow-up. Added so every e-form must eventually be followed by payment information. This also forbids the trailing e-form of the accepted r4_scenario_110, an inconsistency that must be re-judged.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Fill in e-form",
+      "Fill in payment information"
+    ],
+    "constraint": "Response(Fill in e-form, Fill in payment information)",
+    "status": "applied"
+  }
+]

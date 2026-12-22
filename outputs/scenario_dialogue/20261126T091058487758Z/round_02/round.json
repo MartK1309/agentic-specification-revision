@@ -1,0 +1,137 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_38",
+    "scenario_37",
+    "scenario_48",
+    "scenario_39",
+    "scenario_50",
+    "scenario_46",
+    "scenario_44",
+    "scenario_24",
+    "scenario_30",
+    "scenario_40",
+    "scenario_45",
+    "scenario_33",
+    "scenario_41",
+    "scenario_43",
+    "scenario_47",
+    "scenario_36",
+    "scenario_42",
+    "scenario_49",
+    "scenario_27",
+    "scenario_29"
+  ],
+  "unacceptable": 12,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_36",
+    "scenario_37",
+    "scenario_38",
+    "scenario_39",
+    "scenario_40",
+    "scenario_41",
+    "scenario_42",
+    "scenario_43",
+    "scenario_44",
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50"
+  ],
+  "untested_rules_after": [
+    "Response(end surgery, early mobilization)",
+    "Precedence(antibiotic prophylaxis, start surgery)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_38"
+      ],
+      "reason": "Expert accepts a case with two program admissions later followed by counseling, so repeated admissions are allowed. Response(program admission, counseling) still forbids r1_scenario_22, where the second admission has no later counseling.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ],
+      "constraint": "AtMost1(program admission)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_37"
+      ],
+      "reason": "Expert accepts end surgery followed by other post-end activities before early mobilization, naming early mobilization one of four required post-end activities. It must occur eventually, not immediately.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+      "constraint": "Response(end surgery, early mobilization)",
+      "direction": "weaker"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_39"
+      ],
+      "reason": "Expert accepts a case where start surgery occurs after an earlier end surgery, so an end surgery must not preclude a later start surgery.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ],
+      "constraint": "NotResponse(end surgery, start surgery)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_36"
+      ],
+      "reason": "Expert rejects start surgery when antibiotic prophylaxis did not occur beforehand; existence alone is too weak, so antibiotic prophylaxis must precede start surgery.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "start surgery",
+        "antibiotic prophylaxis"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "antibiotic prophylaxis",
+        "start surgery"
+      ],
+      "replaced_constraint": "RespondedExistence(start surgery, antibiotic prophylaxis)",
+      "constraint": "Precedence(antibiotic prophylaxis, start surgery)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(program admission)",
+    "Response(program admission, counseling)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(start surgery, end surgery)",
+    "Response(laparoscopy, end surgery)",
+    "Response(end surgery, early mobilization)",
+    "Precedence(antibiotic prophylaxis, start surgery)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All 21 activities have appeared across the shown cases, and each retained rule is anchored by explicit accepted or rejected examples: post-end timing by r2_scenario_37 and r2_scenario_39, preoperative ordering by r2_scenario_36/44/45/46, the four post-end follow-ups by r2_scenario_41/42/43, and the start-surgery follow-ups by r2_scenario_47/48/49/50. The only conceivable variants not yet illustrated (repeated start surgeries, or AlternateResponse/AlternatePrecedence refinements) were never raised by the expert and would not alter the required behavior, so further rounds would add little.",
+  "contradicted_judgments": []
+}

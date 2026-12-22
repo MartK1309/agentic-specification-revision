@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_80",
+        "r4_scenario_82",
+        "r4_scenario_83",
+        "r2_scenario_33",
+        "r2_scenario_48"
+      ],
+      "reason": "Latest round rejects any register lacking its own later evaluation (80,82,83) and accepts only fully evaluated ones (77,78,79,81); r2 also rejected (33,48) unevaluated consecutive registers. AlternateResponse encodes this and forbids the now-allowed 33,48,80, superseding the earlier accepted trailing register (53).",
+      "action": "add",
+      "template": "AlternateResponse",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The new AlternateResponse is incompatible with previously accepted r2_scenario_53 (ends on a registration), so a minimal case ending in a registration should be shown to confirm the round-4 rule. All other rules are already separated from their stricter forms by earlier accepted/rejected cases (25 vs ChainResponse; 13,15,16 for the AlternatePrecedences; 17,18,19,20 for payment/pre-enrol rules).",
+  "behavior_sufficiently_shown": false
+}

@@ -1,0 +1,20 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r6_scenario_149",
+        "r6_scenario_145",
+        "r6_scenario_154"
+      ],
+      "reason": "All three rejected cases send the payment request with no preceding determination of administrative expenses, and the expert states expenses must be determined before a request is sent. Accepted 157/155 determine expenses before sending. Add ordering so Send requires an earlier Determine; combined with existing NotResponse(Send, Determine), expenses occur before the first request and never after.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Across six rounds, each rule is separated from its stricter or alternative forms by shown cases: Init, Precedence(Fill in payment information, Process payment), Response(Process payment/Produce/Fill in payment information), Precedence(Process/Produce), the Choice and NotCoExistence on Fill in payment information/Stop, Precedence(Send, Fill in payment information), Precedence(Produce, Send excerpt), and Precedence(Send, Stop) all have accepted and rejected exemplars. The new Determine-before-Send rule is itself demonstrated by acceptances 157/155 and rejections 149/145/154. No rule lacks separating evidence, and the two payment paths (stop vs. pay) are both well covered.",
+  "behavior_sufficiently_shown": true
+}

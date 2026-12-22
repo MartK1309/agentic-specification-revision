@@ -1,0 +1,31 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_90",
+    "scenario_95",
+    "scenario_29",
+    "scenario_85",
+    "scenario_80"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Response(apply cast, remove cast)",
+    "Response(perform surgery, prescribe rehabilitation)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No revision is justified: all five latest cases (r4_scenario_90, r4_scenario_95, r4_scenario_29, r4_scenario_85, r4_scenario_80) were accepted and are all permitted by the current specification, so no constraint needs to be loosened, and their explanations confirm the existing Init, risk-check-before-each-X-ray, prior-X-ray, cast application/removal and surgery-rehabilitation rules, so nothing needs to be tightened either. However, the behavior is not yet fully shown: every rule is separated from its stricter forms by shown cases except Response(apply cast, remove cast), which is separated from ChainResponse (r4_scenario_85) but not from AlternateResponse, because no shown case has two cast applications before a single cast removal. One such case would settle whether the loose mapping the expert described for removals (\"no stated requirement ties each removal to a separate application\") also holds for applications, so a further round is still worthwhile.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,37 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_103",
+    "scenario_108",
+    "scenario_88",
+    "scenario_98",
+    "scenario_93"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(start surgery, end surgery)",
+    "Response(laparoscopy, end surgery)",
+    "Init(program admission)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(end surgery, early catheter removal)",
+    "Response(program admission, counseling)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Round\u20114 feedback is entirely acceptable cases that reconfirm the current Response semantics (target may occur before its trigger as long as a later occurrence follows), with no case forbidden by the current spec and no rejected case to tighten. Every rule is separated from its stricter forms by an already-shown case, or has no stricter form: repeat-trigger cases r2_29 (two starts) and r3_scenario_72 (two end surgeries) break the Alternate forms for start\u2192normovolemia/ponv/laparoscopy/end, laparoscopy\u2192end, end\u2192multimodal analgesia/NGT removal/early mobilization/early catheter removal, and admission\u2192counseling; intervening-activity cases r2_34, r4_98, r4_103, r4_108 break the Chain forms; and rejected r2_58/r2_59/r2_60 (activity only before trigger) confirm Response over the weaker co-occurrence form. The four Precedence prerequisites are separated from AlternatePrecedence/ChainPrecedence by cases where other prerequisites sit between (e.g., r2_49, r2_34), and Init(program admission) has no stricter form. Accepted cases r2_39/r3_87 also confirm that preanesthesia, fasting, bowel preparation, normothermia, abdominal drainage, gut stimulation and audit remain optional. No behavior is left worth showing.",
+  "contradicted_judgments": []
+}

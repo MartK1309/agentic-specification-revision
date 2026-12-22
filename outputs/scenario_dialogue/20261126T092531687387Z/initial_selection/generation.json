@@ -1,0 +1,432 @@
+[
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(program admission, counseling) against the stricter Response and ChainResponse forms: show counseling only before program admission, which RespondedExistence permits but the stricter forms would forbid.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "preanesthesia"
+      ],
+      "ordered_activities": [
+        "counseling",
+        "program admission",
+        "preanesthesia"
+      ],
+      "minimum_events": 3,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "counseling",
+            "program admission",
+            "preanesthesia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "counseling",
+            "program admission",
+            "preanesthesia",
+            "multimodal analgesia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "counseling",
+            "program admission",
+            "preanesthesia",
+            "antibiotic prophylaxis"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "counseling",
+            "program admission",
+            "multimodal analgesia",
+            "preanesthesia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "counseling",
+            "program admission",
+            "antibiotic prophylaxis",
+            "preanesthesia"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "abdominal drainage",
+        "normothermia",
+        "end surgery",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(start surgery, antibiotic prophylaxis) against the stricter Response and ChainResponse forms: show antibiotic prophylaxis only before start surgery with later activities intervening, so Response or ChainResponse would reject the case.",
+      "include_activities": [
+        "antibiotic prophylaxis",
+        "start surgery",
+        "laparoscopy",
+        "normovolemia"
+      ],
+      "ordered_activities": [
+        "antibiotic prophylaxis",
+        "start surgery",
+        "laparoscopy",
+        "normovolemia"
+      ],
+      "minimum_events": 4,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_6",
+          "activities": [
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "multimodal analgesia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "laparoscopy",
+            "normovolemia"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "multimodal analgesia",
+            "normovolemia"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "ponv",
+        "abdominal drainage",
+        "normothermia",
+        "end surgery",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(end surgery, multimodal analgesia) against the stricter Response and ChainResponse forms: show multimodal analgesia only before end surgery followed by recovery activities, which the stricter forms would forbid.",
+      "include_activities": [
+        "multimodal analgesia",
+        "end surgery",
+        "normothermia",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "ordered_activities": [
+        "multimodal analgesia",
+        "end surgery",
+        "normothermia",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "minimum_events": 8,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "multimodal analgesia",
+            "end surgery",
+            "normothermia",
+            "nasogastric tube removal",
+            "early mobilization",
+            "early catheter removal",
+            "gut stimulation",
+            "audit"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "multimodal analgesia",
+            "end surgery",
+            "normothermia",
+            "nasogastric tube removal",
+            "early mobilization",
+            "early catheter removal",
+            "gut stimulation",
+            "audit",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_13",
+          "activities": [
+            "multimodal analgesia",
+            "end surgery",
+            "normothermia",
+            "nasogastric tube removal",
+            "early mobilization",
+            "early catheter removal",
+            "gut stimulation",
+            "audit",
+            "antibiotic prophylaxis"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "multimodal analgesia",
+            "end surgery",
+            "normothermia",
+            "nasogastric tube removal",
+            "early mobilization",
+            "early catheter removal",
+            "gut stimulation",
+            "gut stimulation",
+            "audit"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "multimodal analgesia",
+            "end surgery",
+            "normothermia",
+            "nasogastric tube removal",
+            "early mobilization",
+            "early catheter removal",
+            "gut stimulation",
+            "early catheter removal",
+            "audit"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "ponv",
+        "abdominal drainage"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore coverage and variability of the never-shown preoperative preparation activities (fasting, bowel preparation, carbohydrate loading, thromboprophylaxis) across different orders and repetitions.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis"
+      ],
+      "ordered_activities": [
+        "program admission",
+        "counseling",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis"
+      ],
+      "minimum_events": 7,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_16",
+          "activities": [
+            "thromboprophylaxis",
+            "thromboprophylaxis",
+            "thromboprophylaxis",
+            "thromboprophylaxis",
+            "thromboprophylaxis",
+            "thromboprophylaxis",
+            "thromboprophylaxis",
+            "carbohydrate loading",
+            "bowel preparation",
+            "fasting",
+            "preanesthesia",
+            "program admission",
+            "counseling",
+            "preanesthesia",
+            "fasting",
+            "bowel preparation",
+            "carbohydrate loading",
+            "thromboprophylaxis"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "ponv",
+        "abdominal drainage"
+      ],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore coverage and variability of the never-shown postoperative activities PONV and abdominal drainage relative to end surgery and early recovery activities.",
+      "include_activities": [
+        "multimodal analgesia",
+        "end surgery",
+        "ponv",
+        "abdominal drainage",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "ordered_activities": [
+        "multimodal analgesia",
+        "end surgery",
+        "ponv",
+        "abdominal drainage",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "minimum_events": 9,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_17",
+          "activities": [
+            "audit",
+            "audit",
+            "audit",
+            "audit",
+            "audit",
+            "audit",
+            "audit",
+            "audit",
+            "audit",
+            "gut stimulation",
+            "early catheter removal",
+            "early mobilization",
+            "nasogastric tube removal",
+            "abdominal drainage",
+            "ponv",
+            "end surgery",
+            "multimodal analgesia",
+            "end surgery",
+            "ponv",
+            "abdominal drainage",
+            "nasogastric tube removal",
+            "early mobilization",
+            "early catheter removal",
+            "gut stimulation",
+            "audit"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

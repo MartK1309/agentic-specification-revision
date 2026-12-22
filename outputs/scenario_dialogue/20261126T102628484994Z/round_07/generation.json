@@ -1,0 +1,166 @@
+[
+  {
+    "request": {
+      "purpose": "Test Precedence(Upload admission test score, Enter evaluation phase) against stricter AlternatePrecedence: two or more evaluation phases after only one score upload.",
+      "include_activities": [
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_112",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Precedence(Create a candidate account, Register for selection round) against stricter AlternatePrecedence: repeated registrations with a single account creation, including short stopping points.",
+      "include_activities": [
+        "Create a candidate account",
+        "Register for selection round"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_112",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test AlternatePrecedence(Enter evaluation phase, Receive admission notification) and AlternatePrecedence(Enter evaluation phase, Receive rejection notification) plus NotResponse(admission, rejection): two notifications each after a fresh evaluation, and rejection before admission.",
+      "include_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Receive rejection notification"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_113",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test ChainResponse(Pay subscription fee, Pre-enrol in the program) and Precedence(Upload certificates, Enrol in the program) against stricter forms: payment immediately before pre-enrol, certificates before the single enrolment, plus extra certificate uploads.",
+      "include_activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program",
+        "Upload certificates"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_95",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": true
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Precedence(Receive admission notification, Pre-enrol in the program) against stricter Response: admissions that are and are not followed by pre-enrolment, and whether an admission may end a case without enrolment.",
+      "include_activities": [
+        "Receive admission notification",
+        "Pre-enrol in the program"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_72",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": true
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

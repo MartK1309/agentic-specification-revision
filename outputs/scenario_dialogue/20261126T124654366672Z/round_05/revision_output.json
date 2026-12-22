@@ -1,0 +1,17 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r5_scenario_100"
+      ],
+      "reason": "r5_scenario_100 is rejected because the candidate account is created a second time at the end; the expert states that an account may be created only once. Init(Create a candidate account) does not bound its repetition, so the current specification still allows this rejected case.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All activities have now been shown in accepted or rejected cases. The accepted cases separate the ordering rules from their stricter forms: registrations and evaluations alternate without always being immediate, evaluations and notifications can have intervening activities, and certificates may precede enrolment non-immediately. Accepted r5_scenario_110 also separates NotResponse(admission, rejection) from the stricter NotCoExistence by allowing rejection before admission, while r5_scenario_125 confirms rejection after admission remains forbidden. The only remaining uncovered gap was account-creation cardinality, now addressed by AtMost1; further rounds would add little.",
+  "behavior_sufficiently_shown": true
+}

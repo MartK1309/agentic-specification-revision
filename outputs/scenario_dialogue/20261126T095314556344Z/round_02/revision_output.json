@@ -1,0 +1,65 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_31"
+      ],
+      "reason": "r2_scenario_31 is judged acceptable although program admission occurs twice (two admission-counseling cycles); the at-most-once rule forbids it, so it must be removed.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_34",
+        "r2_scenario_31"
+      ],
+      "reason": "r2_scenario_34 is accepted with multimodal analgesia between admission and counseling; the immediate-follow form forbids it, while the later-follow form still rejects r1_scenario_16's trailing admission lacking any counseling.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "program admission",
+        "counseling"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "program admission",
+        "counseling"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_30",
+        "r2_scenario_32"
+      ],
+      "reason": "Both are accepted with early mobilization reached later (after multimodal analgesia/NG/catheter or between ends), not immediately after end surgery; the immediate-follow form forbids them, the later-follow form permits them.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_32"
+      ],
+      "reason": "r2_scenario_32 is accepted although a start surgery occurs after an end surgery; the not-response rule forbids precisely that ordering, so it must be removed. No rejected scenario depends on this rule.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The examples so far isolate most rules from their stricter forms (e.g., normovolemia, ponv, laparoscopy, end-presurgery follow-ups, and the surgery prerequisites are all separated by accepted cases where the target activity is not adjacent). However, several activities (fasting, bowel preparation, preanesthesia and optional normothermia, abdominal drainage, gut stimulation, audit) have not been probed for ordering requirements, and the just-relaxed rules need re-validation, so further rounds are still worthwhile.",
+  "behavior_sufficiently_shown": false
+}

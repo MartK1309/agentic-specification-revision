@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event-log-based revision</title>
+  <link rel="stylesheet" href="../../scenario_based/viewer/viewer.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="data.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <div id="load-error" class="notice">Build the data with <code>python -m src.event_log_based.build_viewer</code> from the repository root, then reload this page.</div>
+  <main id="viewer" hidden>
+    <header class="controls">
+      <h1>Event-log-based revision</h1>
+    </header>
+    <nav id="steps" role="tablist" aria-label="Views">
+      <button id="constraint-tab" role="tab" aria-selected="true" aria-controls="constraint-view">Constraints</button>
+      <button id="results-tab" role="tab" aria-selected="false" aria-controls="results-view" tabindex="-1">Results</button>
+    </nav>
+    <div id="constraint-view" class="tab-panel" role="tabpanel" aria-labelledby="constraint-tab">
+      <div class="controls constraint-controls">
+        <label>Process<select id="process-select"></select></label>
+        <label>Show<select id="filter-select"></select></label>
+        <label class="wide">Constraint<select id="constraint-select"></select></label>
+      </div>
+      <div class="workspace">
+        <section class="pane" aria-labelledby="description-heading">
+          <header class="pane-header"><h2 id="description-heading">Process description</h2></header>
+          <div class="pane-body"><article id="description" class="description"></article></div>
+        </section>
+        <section class="pane" aria-labelledby="constraint-heading">
+          <header class="pane-header"><h2 id="constraint-heading">Constraint and violating traces</h2></header>
+          <div class="pane-body">
+            <div class="section">
+              <code id="constraint-notation" class="constraint-rule"></code>
+              <p id="constraint-wording"></p>
+            </div>
+            <section class="section" aria-labelledby="traces-heading">
+              <h3 id="traces-heading">Violating traces</h3>
+              <p id="trace-context" class="muted"></p>
+              <div id="trace-list"></div>
+            </section>
+            <details class="section">
+              <summary>Offered actions</summary>
+              <p id="offered-actions" class="muted"></p>
+              <ul id="offered-options" class="rules"></ul>
+            </details>
+          </div>
+        </section>
+        <section class="pane" aria-labelledby="recommendation-heading">
+          <header class="pane-header"><h2 id="recommendation-heading">Recommendation</h2><span id="run-label" class="badge"></span></header>
+          <div class="pane-body">
+            <div class="section">
+              <p class="recommendation-line"><strong id="action"></strong><span id="flag" class="mark"></span></p>
+              <code id="replacement" class="constraint-rule"></code>
+              <p id="rationale"></p>
+            </div>
+            <section class="section" aria-labelledby="runs-heading">
+              <h3 id="runs-heading">Runs</h3>
+              <div id="run-buttons" class="run-buttons"></div>
+            </section>
+            <section class="section" aria-labelledby="evaluation-heading">
+              <h3 id="evaluation-heading">Evaluation</h3>
+              <table class="evaluation-table"><tbody id="evaluation"></tbody></table>
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="results-view" class="tab-panel" role="tabpanel" aria-labelledby="results-tab" hidden>
+      <div class="results-content">
+        <section class="section" aria-labelledby="agreement-heading">
+          <h3 id="agreement-heading">Exact matches with the reference</h3>
+          <div class="table-scroll"><table>
+            <thead><tr><th scope="col">Process</th><th scope="col">Keep every constraint as mined</th><th scope="col">Follow the agent’s recommendation</th></tr></thead>
+            <tbody id="agreement-results"></tbody>
+          </table></div>
+        </section>
+        <section class="section" aria-labelledby="flag-heading">
+          <h3 id="flag-heading">Uncertainty flags</h3>
+          <div class="table-scroll"><table>
+            <thead><tr><th scope="col">Process</th><th scope="col">Settled decisions flagged</th><th scope="col">Unresolved decisions flagged</th><th scope="col">Unresolved decisions removed without a flag</th></tr></thead>
+            <tbody id="flag-results"></tbody>
+          </table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

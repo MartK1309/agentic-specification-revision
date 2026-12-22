@@ -1,0 +1,42 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_136",
+    "scenario_135",
+    "scenario_145",
+    "scenario_154",
+    "scenario_142",
+    "scenario_149"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_154"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Create a candidate account)",
+    "NotResponse(Receive admission notification, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All five acceptable latest cases (r5_scenario_136/135/145/142/149) satisfy the current specification, and the one rejected largest case (r5_scenario_154) is already forbidden by NotResponse(Receive admission notification, Receive rejection notification), so the feedback justifies no edit. However, two rules are not yet separated from their stricter forms: no accepted case has an activity between Pre-enrol in the program and Enrol in the program (every shown enrolment is immediately after pre-enrolment), and no accepted case has an activity between Enter evaluation phase and Receive admission notification (all shown admissions come directly after an evaluation, unlike rejections in r5_scenario_135). Short cases omitting whole phases are also unexplored, so further rounds would still add information.",
+  "contradicted_judgments": []
+}

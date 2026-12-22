@@ -1,0 +1,112 @@
+{
+  "round": 8,
+  "scenarios": [
+    "scenario_180",
+    "scenario_185",
+    "scenario_164",
+    "scenario_186",
+    "scenario_179",
+    "scenario_174",
+    "scenario_169"
+  ],
+  "unacceptable": 0,
+  "disagreements": 2,
+  "rule_tests_shown": [
+    "scenario_185",
+    "scenario_186"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r8_scenario_185"
+      ],
+      "reason": "r8_scenario_185 is accepted although gut stimulation precedes the only end surgery (no start surgery). Precedence(end, gut) wrongfully forbids it. No single (end, gut) ordering fits all accepted cases (r4_89 requires end-before-gut, r8_185 gut-before-end), so it must be removed.",
+      "action": "remove",
+      "template": "Precedence",
+      "activities": [
+        "end surgery",
+        "gut stimulation"
+      ],
+      "constraint": "Precedence(end surgery, gut stimulation)"
+    },
+    {
+      "feedback_ids": [
+        "r8_scenario_186"
+      ],
+      "reason": "r8_scenario_186 is accepted although audit precedes the only end surgery (no start surgery). Precedence(end, audit) wrongfully forbids it. Accepted cases also place audit after end (r4_89), so no single (end, audit) ordering holds for all accepted cases and the constraint must go.",
+      "action": "remove",
+      "template": "Precedence",
+      "activities": [
+        "end surgery",
+        "audit"
+      ],
+      "constraint": "Precedence(end surgery, audit)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "Response(program admission, counseling)",
+    "Response(end surgery, multimodal analgesia)",
+    "Init(program admission)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All mandatory rules (Init, admission\u2192counseling, the four pre-start precedences, the three post-start responses, laparoscopy\u2192end, and the four post-end responses) have been separated from their stricter forms by accepted/rejected cases over eight rounds. But the optional gut stimulation and audit activities have conflicting verdicts across rounds (r7_scenario_163 rejected with gut/audit before end; r8_scenario_185/186/179 accepted with the same placement), and no DECLARE template reconciles them, so their intended placement is not yet established and targeted examples would still add information.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r5_scenario_102",
+      "activities": [
+        "program admission",
+        "counseling",
+        "end surgery",
+        "early catheter removal",
+        "nasogastric tube removal",
+        "multimodal analgesia",
+        "early mobilization"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r7_scenario_163",
+      "activities": [
+        "program admission",
+        "abdominal drainage",
+        "gut stimulation",
+        "audit",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "counseling",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "normothermia",
+        "end surgery",
+        "early catheter removal",
+        "early mobilization",
+        "multimodal analgesia",
+        "nasogastric tube removal"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

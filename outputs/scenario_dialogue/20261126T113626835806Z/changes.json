@@ -1,0 +1,80 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_28"
+    ],
+    "reason": "This accepted case contains only Create a candidate account, so registration cannot be mandatory. Existence(Register for selection round) wrongly forbids it.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Register for selection round"
+    ],
+    "constraint": "Existence(Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_29"
+    ],
+    "reason": "r1_scenario_27 is accepted with an Upload admission test score between registration and evaluation, so immediate adjacency (ChainResponse) is too strict. r1_scenario_29's explanation confirms each registration must still eventually be followed by an evaluation, so weaken to Response.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "ChainResponse(Register for selection round, Enter evaluation phase)",
+    "constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_29"
+    ],
+    "reason": "This accepted two-round case registers again after an earlier Enter evaluation phase, so NotResponse(Enter evaluation, Register) is too strict and must be removed.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Enter evaluation phase",
+      "Register for selection round"
+    ],
+    "constraint": "NotResponse(Enter evaluation phase, Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_45",
+      "r2_scenario_64",
+      "r2_scenario_56",
+      "r2_scenario_32",
+      "r2_scenario_61"
+    ],
+    "reason": "r2_scenario_45 is rejected but the current Response allows it: a second registration precedes the first evaluation. r2_scenario_64 confirms a registration needs a later evaluation, and accepted r2_scenario_56/32/61 show an evaluation between consecutive registrations. ChainResponse stays too strict per accepted r1_scenario_27.",
+    "action": "change",
+    "current_template": "Response",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "AlternateResponse",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "direction": "stricter",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,263 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_6",
+      "r1_scenario_1",
+      "r1_scenario_5"
+    ],
+    "reason": "These cases were rejected because the e-form was missing or not the first activity; every case must start with Fill in e-form.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "Fill in e-form"
+    ],
+    "constraint": "Init(Fill in e-form)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_3",
+      "r1_scenario_8"
+    ],
+    "reason": "Expert says excerpts were produced without archiving following them; mere existence of Archive (which scenario_3 satisfies) is too weak, so archiving must follow each produced excerpt.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_3",
+      "r1_scenario_8"
+    ],
+    "reason": "Expert notes the excerpt follow-ups are incomplete and no sending follows; each produced excerpt must also be followed by Send excerpt.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Produce signed excerpt",
+      "Send excerpt"
+    ],
+    "constraint": "Response(Produce signed excerpt, Send excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_7",
+      "r1_scenario_4",
+      "r1_scenario_2",
+      "r1_scenario_1"
+    ],
+    "reason": "Payment requests were sent before administrative expenses were determined; the required order is reversed, so expenses must precede every payment request.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Determine administrative expenses",
+      "Send payment request"
+    ],
+    "constraint": "Precedence(Determine administrative expenses, Send payment request)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_5"
+    ],
+    "reason": "Payment information was provided before any payment request; a payment request must precede payment information.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Send payment request",
+      "Fill in payment information"
+    ],
+    "constraint": "Precedence(Send payment request, Fill in payment information)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_3",
+      "r1_scenario_8"
+    ],
+    "reason": "Signed excerpts were produced without prior payment processing; payment must be processed before producing an excerpt.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Process payment",
+      "Produce signed excerpt"
+    ],
+    "constraint": "Precedence(Process payment, Produce signed excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_1",
+      "r1_scenario_5"
+    ],
+    "reason": "Expert states that stopping and providing payment information cannot both occur.",
+    "action": "add",
+    "template": "NotCoExistence",
+    "activities": [
+      "Fill in payment information",
+      "Stop"
+    ],
+    "constraint": "NotCoExistence(Fill in payment information, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_3",
+      "r1_scenario_7",
+      "r1_scenario_4",
+      "r1_scenario_2",
+      "r1_scenario_8"
+    ],
+    "reason": "All these rejected cases have neither payment information nor a stop after the e-form; at least one of them must occur in a case.",
+    "action": "add",
+    "template": "Choice",
+    "activities": [
+      "Fill in payment information",
+      "Stop"
+    ],
+    "constraint": "Choice(Fill in payment information, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_25",
+      "r2_scenario_27",
+      "r2_scenario_31"
+    ],
+    "reason": "Expert rejects cases where payment is processed before any payment information is filled (scenario_25 first Process before Fill; 27/31 process with no fill). Processing must have a prior Fill in payment information.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Fill in payment information",
+      "Process payment"
+    ],
+    "constraint": "Precedence(Fill in payment information, Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_29",
+      "r2_scenario_30",
+      "r2_scenario_32"
+    ],
+    "reason": "Expert rejects cases that fill payment information but never process payment afterward. Every Fill in payment information must eventually be followed by Process payment.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Fill in payment information",
+      "Process payment"
+    ],
+    "constraint": "Response(Fill in payment information, Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_14",
+      "r2_scenario_27",
+      "r2_scenario_28",
+      "r2_scenario_31"
+    ],
+    "reason": "Expert says stopping the procedure requires a prior payment request. Stop may only occur if Send payment request has already happened.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Send payment request",
+      "Stop"
+    ],
+    "constraint": "Precedence(Send payment request, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_28"
+    ],
+    "reason": "Expert rejects sending the excerpt before it is produced. Send excerpt requires a prior Produce signed excerpt.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Produce signed excerpt",
+      "Send excerpt"
+    ],
+    "constraint": "Precedence(Produce signed excerpt, Send excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_44",
+      "r3_scenario_60",
+      "r3_scenario_62"
+    ],
+    "reason": "Expert rejects r3_scenario_44 although it is currently allowed, stating that every payment processing must be followed later by producing a signed excerpt; the same requirement appears in the explanations of r3_scenario_60 and r3_scenario_62. Accepted cases (34, 39, 49, 20) all satisfy this.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Process payment",
+      "Produce signed excerpt"
+    ],
+    "constraint": "Response(Process payment, Produce signed excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 5,
+    "feedback_ids": [
+      "r5_scenario_100"
+    ],
+    "reason": "r5_scenario_100 is rejected because a second Fill in e-form occurs after Stop with no later payment information or stop. The template language cannot express the per-instance disjunction 'payment information or stop', so add NotResponse(Stop, Fill in e-form) to forbid the observed post-stop e-form; all accepted cases keep e-forms before any Stop.",
+    "action": "add",
+    "template": "NotResponse",
+    "activities": [
+      "Stop",
+      "Fill in e-form"
+    ],
+    "constraint": "NotResponse(Stop, Fill in e-form)",
+    "status": "applied"
+  },
+  {
+    "round": 6,
+    "feedback_ids": [
+      "r6_scenario_126",
+      "r5_scenario_100"
+    ],
+    "reason": "r6_scenario_126 is accepted although a Fill in e-form follows a Stop (with a Send payment request in between), so NotResponse(Stop, Fill in e-form) is too strict. r5_scenario_100 stays rejected because there the e-form directly follows the Stop. Weakening to the immediate-succession form preserves the r5 judgment and admits the r6 case.",
+    "action": "change",
+    "current_template": "NotResponse",
+    "current_activities": [
+      "Stop",
+      "Fill in e-form"
+    ],
+    "new_template": "NotChainResponse",
+    "new_activities": [
+      "Stop",
+      "Fill in e-form"
+    ],
+    "replaced_constraint": "NotResponse(Stop, Fill in e-form)",
+    "constraint": "NotChainResponse(Stop, Fill in e-form)",
+    "direction": "weaker",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_33"
+    ],
+    "reason": "Expert accepted two consecutive repositionings after one X-ray and stated repositioning may be repeated. AlternatePrecedence forbids the second reposition; Precedence keeps the required prior X-ray but permits repetition.",
+    "action": "change",
+    "current_template": "AlternatePrecedence",
+    "current_activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "replaced_constraint": "AlternatePrecedence(perform X ray, perform reposition)",
+    "constraint": "Precedence(perform X ray, perform reposition)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_34"
+    ],
+    "reason": "Expert accepted a case containing only examine patient and said no other activity is required to occur, so an X-ray must not be mandatory.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "perform X ray"
+    ],
+    "constraint": "Existence(perform X ray)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_35"
+    ],
+    "reason": "Expert accepted a case where the patient is examined again after the X-ray, saying late re-examination is permitted, so examining after an X-ray must not be forbidden.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "perform X ray",
+      "examine patient"
+    ],
+    "constraint": "NotResponse(perform X ray, examine patient)",
+    "status": "applied"
+  }
+]

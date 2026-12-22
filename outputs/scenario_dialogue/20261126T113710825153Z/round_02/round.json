@@ -1,0 +1,177 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_49",
+    "scenario_43",
+    "scenario_46",
+    "scenario_52",
+    "scenario_50",
+    "scenario_47",
+    "scenario_48",
+    "scenario_39",
+    "scenario_44",
+    "scenario_45",
+    "scenario_51",
+    "scenario_37",
+    "scenario_30",
+    "scenario_53"
+  ],
+  "unacceptable": 14,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50",
+    "scenario_51",
+    "scenario_52",
+    "scenario_53"
+  ],
+  "untested_rules_after": [
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Create a candidate account)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_53"
+      ],
+      "reason": "r2_scenario_53 is rejected because the candidate account is created a second time; the expert states the account is created only once. AtMost1 prevents any second creation.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ],
+      "constraint": "AtMost1(Create a candidate account)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_43",
+        "r2_scenario_44",
+        "r2_scenario_48"
+      ],
+      "reason": "These cases are rejected because the candidate pre-enrols twice; the expert states a candidate may pre-enrol only once. AtMost1 captures that limit.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Pre-enrol in the program"
+      ],
+      "constraint": "AtMost1(Pre-enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_37"
+      ],
+      "reason": "r2_scenario_37 is rejected partly because the candidate enrols twice; the expert states enrolment may occur only once. AtMost1 prevents repeated enrolment.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Enrol in the program"
+      ],
+      "constraint": "AtMost1(Enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_47",
+        "r2_scenario_37"
+      ],
+      "reason": "Both cases enrol without any preceding pre-enrolment; the expert states enrolment requires prior pre-enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "constraint": "Precedence(Pre-enrol in the program, Enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_39",
+        "r2_scenario_30"
+      ],
+      "reason": "The expert states every evaluation phase needs a new registration, and r2_scenario_30 rejects two evaluations without a new registration between them. AlternatePrecedence requires a registration since the previous evaluation.",
+      "action": "add",
+      "template": "AlternatePrecedence",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "constraint": "AlternatePrecedence(Register for selection round, Enter evaluation phase)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_51"
+      ],
+      "reason": "The expert states each admission notification requires a prior evaluation phase since the previous admission. AlternatePrecedence prevents a later admission from relying on the same earlier evaluation used by a prior admission.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive admission notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_52"
+      ],
+      "reason": "The expert states each rejection notification requires a prior evaluation phase since the previous rejection. AlternatePrecedence prevents a later rejection from relying on an evaluation already used by an earlier rejection.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive rejection notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Create a candidate account)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No. The feedback is dominated by rejected cases, and the newly added limits on account creation, pre-enrolment and enrolment, the registration-per-evaluation rule, and the fresh-evaluation requirement for repeated notifications have not yet been tested against acceptable positive paths. Further scenarios are needed to show valid sequences, multiple-round behavior with registrations and evaluations, and paths that omit rejection or admission.",
+  "contradicted_judgments": []
+}

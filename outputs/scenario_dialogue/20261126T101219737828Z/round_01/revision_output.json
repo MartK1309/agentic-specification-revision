@@ -1,0 +1,206 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_29",
+        "r1_scenario_28",
+        "r1_scenario_17",
+        "r1_scenario_2",
+        "r1_scenario_21",
+        "r1_scenario_9"
+      ],
+      "reason": "Multiple cases were rejected for not starting with program admission; every case must begin with it.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_30",
+        "r1_scenario_26",
+        "r1_scenario_2"
+      ],
+      "reason": "Every admission (including repeated ones) must be followed by counseling, not just once overall.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "program admission",
+        "counseling"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "program admission",
+        "counseling"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_30"
+      ],
+      "reason": "Repeating program admission is explicitly allowed as long as each admission is followed by counseling, so the at-most-once rule is wrong.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_2",
+        "r1_scenario_11"
+      ],
+      "reason": "Antibiotic prophylaxis must occur before start surgery, not merely occur somewhere in the case.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "start surgery",
+        "antibiotic prophylaxis"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "antibiotic prophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_2",
+        "r1_scenario_11"
+      ],
+      "reason": "Counseling must have occurred before start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "counseling",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_11"
+      ],
+      "reason": "Carbohydrate loading must have occurred before start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "carbohydrate loading",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_11"
+      ],
+      "reason": "Thromboprophylaxis must have occurred before start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "thromboprophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_2",
+        "r1_scenario_11"
+      ],
+      "reason": "Normovolemia must follow start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "normovolemia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_2",
+        "r1_scenario_11"
+      ],
+      "reason": "PONV prophylaxis must follow start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "ponv"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_2",
+        "r1_scenario_11"
+      ],
+      "reason": "Laparoscopy must follow start surgery (cases where it preceded or was absent were rejected).",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "laparoscopy"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_17",
+        "r1_scenario_11"
+      ],
+      "reason": "Multimodal analgesia must occur after end surgery, not merely somewhere in the case.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29",
+        "r1_scenario_28",
+        "r1_scenario_17",
+        "r1_scenario_9",
+        "r1_scenario_21",
+        "r1_scenario_11"
+      ],
+      "reason": "Nasogastric tube removal must occur after end surgery; cases with it absent or only before end surgery were rejected.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "nasogastric tube removal"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29",
+        "r1_scenario_28",
+        "r1_scenario_17",
+        "r1_scenario_9",
+        "r1_scenario_21",
+        "r1_scenario_11"
+      ],
+      "reason": "Early catheter removal must occur after end surgery; cases with it absent or only before end surgery were rejected.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "early catheter removal"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All feedback so far is negative, and the revisions I am making (Init, several Precedence rules, and Response rules for intra-/post-operative items) have not yet been confirmed by any accepted case. Several activities (fasting, preanesthesia, bowel preparation, abdominal drainage, normothermia, gut stimulation, audit) and the interactions among the new rules remain unexplored, so further rounds are needed.",
+  "behavior_sufficiently_shown": false
+}

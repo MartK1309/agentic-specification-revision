@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_80"
+      ],
+      "reason": "r3_scenario_80 was accepted and places end surgery before a later start surgery, with both ends fully followed up. NotResponse(end surgery, start surgery) forbids exactly that ordering, so it is too strict and must be removed. r3_scenario_75 (accepted) also has end surgery with no start, so end surgery is not tied to start surgery.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Every rule has been separated from its stricter forms by shown cases: Init vs. cases without admission (r1 rejections); Response(program admission, counseling) vs. RespondedExistence and ChainResponse (r1_scenario_26 rejected; r2_scenario_32 accepted with activities between); each Precedence rule vs. after-start occurrence (r2_scenario_45/46/47/48, r3_scenario_81/82/83/84 rejected), vs. ChainPrecedence (r2_scenario_34/38 accepted with intermediates) and vs. AlternatePrecedence (repeated starts r3_scenario_55/60/70 accepted); Response(start, normovolemia/ponv/laparoscopy) vs. pre-start occurrence (r2_scenario_49/50/51, r3_scenario_85/86/87 rejected), vs. ChainResponse (r2_scenario_34/36) and vs. AlternateResponse (repeated starts); Response(end, the four aftercare activities) vs. before-end/absent (r2_scenario_52/53/54, r3_scenario_88 rejected), vs. ChainResponse (r2_scenario_42, r3_scenario_80) and vs. AlternateResponse (repeated ends in r3_scenario_80); Response(laparoscopy, end surgery) vs. no later end (r2_scenario_40, r3_scenario_89) and vs. ChainResponse (r3_scenario_67 accepted with intermediates). All 21 activities appeared in shown cases, and the sole contradiction (r3_scenario_80) is resolved by the removal, so further rounds would add little.",
+  "behavior_sufficiently_shown": true
+}

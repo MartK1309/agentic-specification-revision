@@ -1,0 +1,41 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_78",
+    "scenario_80",
+    "scenario_79",
+    "scenario_75",
+    "scenario_77",
+    "scenario_76"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_80"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "RespondedExistence(Produce signed excerpt, Archive)",
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Stop, Fill in payment information)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Fill in payment information, Process payment)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All round-4 cases are consistent with the current specification: the five accepted cases (r4_78/79/75/77/76) satisfy every rule, and r4_scenario_80 is already correctly forbidden by Precedence(Send payment request, Stop) because its Stop precedes any sent request. Since no feedback justifies a change, the specification is left unchanged. Behavior is not yet fully shown, however: for every rule the accepted cases separate the weaker form from its stricter Chain/Alternate form (repetitions in r3_59, r2_41, r2_45, r3_68, r4_75/76/77 do this), except Precedence(Determine administrative expenses, Send payment request). In all accepted cases the payment request immediately follows an expense determination, so that rule has not been distinguished from ChainPrecedence(Determine administrative expenses, Send payment request). A scenario such as Fill in e-form, Determine administrative expenses, [another activity], Send payment request would settle whether the request must immediately follow the determination, so further rounds would still add value.",
+  "contradicted_judgments": []
+}

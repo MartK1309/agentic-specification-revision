@@ -1,0 +1,44 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_112",
+    "scenario_119",
+    "scenario_115",
+    "scenario_98",
+    "scenario_107",
+    "scenario_100"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_119"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "RespondedExistence(Produce signed excerpt, Archive)",
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Stop)",
+    "NotResponse(Stop, Process payment)",
+    "NotResponse(Stop, Fill in payment information)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All round-4 judgments match the current specification, so no edit is warranted. The five accepted repetition cases satisfy every Response/Precedence rule, and the single rejected case (r4_scenario_119) is correctly forbidden because its produced excerpt is never archived afterwards \u2014 confirming Response(Produce signed excerpt, Archive). However, the scenarios do not yet separate several Response rules from the stricter AlternateResponse form: Response(Process payment, Produce signed excerpt) is only separated from ChainResponse (r3_scenario_65 puts a Send payment request between process and produce), Response(Fill in payment information, Process payment) likewise (r3_scenario_82), and Response(Produce signed excerpt, Archive) (r3_scenario_87). No accepted case shows whether repeated source activity may occur before the target (e.g., two payments before one excerpt, or two excerpts before one archive), so those rules could still be too loose. A further round probing that is worthwhile.",
+  "contradicted_judgments": []
+}

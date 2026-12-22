@@ -1,0 +1,38 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_67",
+        "r3_scenario_76",
+        "r3_scenario_68",
+        "r3_scenario_87"
+      ],
+      "reason": "Expert rejects cases where a produced signed excerpt has no archiving afterward (67/68 second production, 76 archive only before production, 87 none at all). Archiving must follow each production, not merely co-occur, so the weak form becomes a Response.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_77"
+      ],
+      "reason": "Scenario 77 ends with Fill in payment information and no later Process payment and is rejected; providing payment information requires processing to follow. The existing Precedence only orders processing after information, so a Response is added to require processing after each fill-in.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Across three rounds the distinguishing behaviors have been shown: e-form starts the case (many non-form-start rejections), determination precedes/co-occurs with the request but must exist (r2_scenario_56, r3_scenario_82), payment info precedes processing and processing must be followed by production (r2_scenario_64), production is followed by sending and archiving with a gap allowed (r2_scenario_57, r3_scenario_82), stop is mutually exclusive with payment info (r3_scenario_88), and repeated activities are permitted (r2_scenario_31/41/46/36, r3_scenario_82). The production\u2192archive and fill-info\u2192process strengthenings now close the remaining rejected behaviors; remaining adjacency nuances are not indicated by any expert feedback, so further rounds would add little.",
+  "behavior_sufficiently_shown": true
+}

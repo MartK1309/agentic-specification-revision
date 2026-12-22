@@ -1,0 +1,42 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_55",
+    "scenario_49",
+    "scenario_50",
+    "scenario_39",
+    "scenario_44",
+    "scenario_56",
+    "scenario_57",
+    "scenario_34"
+  ],
+  "unacceptable": 3,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_55",
+    "scenario_56",
+    "scenario_57"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Round-2 feedback is fully consistent with the current spec: the rejected cases 55/56/57 are already forbidden (by Choice, Precedence(Send payment request,Stop), Response(Produce signed excerpt,Archive)) and the accepted cases 49/50/39/44/34 are all allowed, so no edit is justified. Behavior is not yet sufficiently shown: Response(Process payment, Produce signed excerpt) has not been separated from its stricter AlternateResponse form. No accepted case shows two Process payment steps before any Produce signed excerpt (e.g. Process, Process, Produce); the analogous info->process rule was separated by r1_scenario_6. A two-payments-before-excerpt case would resolve this.",
+  "contradicted_judgments": []
+}

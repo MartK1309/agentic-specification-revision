@@ -1,0 +1,53 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_32"
+    ],
+    "reason": "The expert accepted r1_scenario_32, a Stop-only case with no Process payment. Existence(Process payment) is the only rule forbidding it, so payment processing is not mandatory.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Process payment"
+    ],
+    "constraint": "Existence(Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_33"
+    ],
+    "reason": "The expert accepted r1_scenario_33 with a repeated Determine administrative expenses after Send payment request, calling it a permitted repetition. This rule is the only one forbidding it.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Send payment request",
+      "Determine administrative expenses"
+    ],
+    "constraint": "NotResponse(Send payment request, Determine administrative expenses)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_31"
+    ],
+    "reason": "The expert accepted r1_scenario_31 where Produce signed excerpt is followed by Send excerpt then Archive. Requiring Archive to immediately follow production is too strict; archiving must merely occur eventually after production.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "weaker",
+    "status": "applied"
+  }
+]

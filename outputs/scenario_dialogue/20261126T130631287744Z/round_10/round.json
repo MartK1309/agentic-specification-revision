@@ -1,0 +1,51 @@
+{
+  "round": 10,
+  "scenarios": [
+    "scenario_103",
+    "scenario_129",
+    "scenario_123",
+    "scenario_31",
+    "scenario_109"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All five round-10 cases are already permitted by the current specification, so the latest feedback justifies no change. Every rule is separated from its stricter/weaker forms by shown cases (e.g., 109/123 separate Register->Enter evaluation from ChainPrecedence/ChainResponse; rejected 13/33 separate Alternate forms from plain Precedence/Response; rejected 11/12/15/16/17/19/20/21/22/23/24 pin down the remaining bounds), and accepted case 1 separates NotResponse from NotCoExistence. The only unsettled item is the old r2_scenario_53 (trailing un-evaluated register), which is irreconcilable with the more recent and repeated rejections 80/82/83 encoded by AlternateResponse; no additional scenario can resolve that genuine contradiction, so further rounds would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_53",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

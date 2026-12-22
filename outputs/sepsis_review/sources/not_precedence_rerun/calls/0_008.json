@@ -1,0 +1,20 @@
+{
+  "unit_id": "not_precedence|Admission IC|IV Liquid",
+  "method": "none",
+  "action": "keep",
+  "uncertain": true,
+  "chosen_relax_index": null,
+  "chosen_relax": null,
+  "chosen_stricter_index": null,
+  "chosen_stricter": null,
+  "rationale": "1. The violating traces show two cases where IV Liquid occurs after an earlier Admission IC, but not immediately after it: in the first trace several lab activities intervene between Admission IC and IV Liquid, and in the second ER Sepsis Triage intervenes. These are rare exceptions to an otherwise near-universal ordering, but they do establish that some traces record IV Liquid after ICU admission.\n\n2. The supplied domain context contains no sentence about IV Liquid or Admission IC; there is no sentence to quote, and the context is silent on this rule.\n\n3. The context does not establish that IV Liquid after Admission IC is a permitted path, nor that the only intended restriction is non-adjacency. The offered relaxation [0] would weaken the rule to “Admission IC must not occur immediately before IV Liquid,” which neither violation would breach and which is not supported by anything in the evidence. Removing the rule is also unsupported because silence cannot rule it out. The broad pattern still supports keeping the strict precedence rule, but the evidence does not settle whether the two late-IV-Liquid cases are recording gaps/unsanctioned exceptions or a genuine permitted exception such as urgent ICU admission before fluids. Missing evidence: an explicit policy or process description stating whether IV Liquid must always precede Admission IC, or whether IV Liquid may legitimately follow ICU admission. The rule is therefore unresolved, so keep it provisionally and set uncertain true.",
+  "model": "ocg/deepseek-v4.1-flash",
+  "temperature": null,
+  "user_prompt": "Constraint:\nWhenever IV Liquid occurs, Admission IC must not have occurred before it.\n\nCases the constraint breaks on (each line is one case, activities in order):\n<ER Registration, ER Triage, ER Sepsis Triage, Leucocytes, LacticAcid, CRP, Admission NC, Admission NC, Admission IC, LacticAcid, Leucocytes, CRP, Leucocytes, LacticAcid, IV Liquid, IV Antibiotics, Leucocytes, CRP, LacticAcid, LacticAcid, Leucocytes, CRP, Admission NC, Leucocytes, Leucocytes, Release A, Return ER>\n<ER Registration, ER Triage, Leucocytes, LacticAcid, CRP, Admission IC, ER Sepsis Triage, IV Liquid, IV Antibiotics, Leucocytes, LacticAcid, CRP, CRP, LacticAcid, Leucocytes, Admission NC, Leucocytes, CRP, Release A>\n\nAvailable actions: keep, relax, remove\n\nRelax options:\n[0] Whenever IV Liquid occurs, Admission IC must not occur immediately before it.\n\nReturn your decision as action (keep, relax, remove), chosen_relax_index when relaxing and uncertain (true when the evidence does not settle the rule), and a rationale.",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 4261
+  },
+  "run": 0
+}

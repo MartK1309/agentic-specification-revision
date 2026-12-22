@@ -1,0 +1,74 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_116",
+    "scenario_121",
+    "scenario_130",
+    "scenario_126",
+    "scenario_131"
+  ],
+  "unacceptable": 1,
+  "disagreements": 1,
+  "rule_tests_shown": [],
+  "untested_rules_after": [
+    "Response(Fill in e-form, Fill in payment information)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r5_scenario_130",
+        "r1_scenario_29"
+      ],
+      "reason": "r5_scenario_130 is rejected because a repeated Fill in e-form is not later followed by payment information (nor a Stop); r1_scenario_29 rejects an e-form with no payment-information follow-up. Added so every e-form must eventually be followed by payment information. This also forbids the trailing e-form of the accepted r4_scenario_110, an inconsistency that must be re-judged.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information"
+      ],
+      "constraint": "Response(Fill in e-form, Fill in payment information)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Existence(Process payment)",
+    "NotResponse(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "NotCoExistence(Stop, Fill in payment information)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Fill in e-form, Fill in payment information)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The Stop branch has only ever appeared in rejected cases; there is no accepted case where the payment procedure is legitimately stopped without payment information. The e-form follow-up requirement (payment information vs. Stop) and the treatment of a repeated e-form at the end of a case remain unconfirmed, so more scenarios (especially a properly ordered e-form \u2192 request \u2192 Stop case) are still worth showing.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r4_scenario_110",
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Fill in e-form",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

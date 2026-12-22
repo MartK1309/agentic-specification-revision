@@ -1,0 +1,38 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_68",
+        "r3_scenario_88",
+        "r3_scenario_63",
+        "r3_scenario_73"
+      ],
+      "reason": "These cases are rejected because a produced signed excerpt has no later Archive (r3_scenario_88) or archiving occurs only before production (r3_scenario_68, r3_scenario_63, r3_scenario_73). Merely requiring Archive somewhere is too weak; every Produce signed excerpt must be followed later by Archive.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_89"
+      ],
+      "reason": "r3_scenario_89 is acceptable although Determine administrative expenses occurs again after Send payment request; the expert says this repetition is not forbidden. The current NotResponse is therefore too strict, while Precedence(Determine administrative expenses, Send payment request) still ensures an earlier determination.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Yes. The shown accepted and rejected cases now distinguish the start, case-level payment/Stop choice, the required expense-request-information-payment-excerpt-send ordering, repeated activities, and post-production Archive and Send follow-ups from stricter forms. The latest stop/repeated-expense case is addressed by removing NotResponse.",
+  "behavior_sufficiently_shown": true
+}

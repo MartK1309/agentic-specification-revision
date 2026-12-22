@@ -1,0 +1,30 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_115"
+      ],
+      "reason": "r4_scenario_115 is rejected because the candidate account is created twice: 'it may be created only once.' Init only fixes the first activity, so nothing bounds repetition now. An AtMost1 on account creation is needed and is met by every accepted case.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r4_scenario_117",
+        "r4_scenario_119"
+      ],
+      "reason": "Both are rejected because a rejection follows an admission ('no rejection may follow once an admission notification has been received'). No evaluation precedence forbids this. r4_scenario_119 has certificate upload in between, so the unbounded NotResponse form is what the feedback supports, not the immediate NotChainResponse form; no accepted case has both notifications.",
+      "action": "add",
+      "template": "NotResponse",
+      "activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Most rules are now separated from stricter alternatives by shown cases (e.g. r1_scenario_48/r2_scenario_86 vs accepted r2_scenario_80 for the immediate fee/pre-enrol link; r2_scenario_87/r2_scenario_90 for the AtMost1 bounds; r4_scenario_92/r4_scenario_97 vs r4_scenario_122/r4_scenario_127 for the alternating notification rules). But the new admission/rejection exclusivity is evidenced in one direction only: no shown case receives a rejection and later an admission, so whether the exclusion is one-way or symmetric is still open. Also unshown: whether anything may occur after enrolment, and whether certificates or test scores may be uploaded repeatedly. Further rounds would still add information.",
+  "behavior_sufficiently_shown": false
+}

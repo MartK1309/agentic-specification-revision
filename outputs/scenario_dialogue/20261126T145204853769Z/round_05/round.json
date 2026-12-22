@@ -1,0 +1,54 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_95",
+    "scenario_100",
+    "scenario_102",
+    "scenario_101",
+    "scenario_106"
+  ],
+  "unacceptable": 1,
+  "disagreements": 1,
+  "rule_tests_shown": [],
+  "untested_rules_after": [
+    "NotResponse(Stop, Fill in e-form)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r5_scenario_100"
+      ],
+      "reason": "r5_scenario_100 is rejected because a second Fill in e-form occurs after Stop with no later payment information or stop. The template language cannot express the per-instance disjunction 'payment information or stop', so add NotResponse(Stop, Fill in e-form) to forbid the observed post-stop e-form; all accepted cases keep e-forms before any Stop.",
+      "action": "add",
+      "template": "NotResponse",
+      "activities": [
+        "Stop",
+        "Fill in e-form"
+      ],
+      "constraint": "NotResponse(Stop, Fill in e-form)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "NotResponse(Stop, Fill in e-form)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet sufficient: r5_scenario_100 reveals a per-e-form condition that no current rule enforces, and we have not seen whether an e-form after Stop would be acceptable if later followed by payment information. A targeted case would distinguish a genuine post-stop ban from the unexpressible 'payment information or stop' requirement.",
+  "contradicted_judgments": []
+}

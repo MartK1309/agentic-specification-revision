@@ -1,0 +1,49 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_47"
+      ],
+      "reason": "Expert accepted a case where administrative expenses are determined again after the payment request; a request must not forbid a later determination.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_45"
+      ],
+      "reason": "Expert accepted sending the excerpt before archiving; archiving must eventually follow production, not immediately.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_46",
+        "r2_scenario_33",
+        "r2_scenario_29"
+      ],
+      "reason": "Rejected whenever a Fill in payment information entry has no later processing (earlier processing cannot serve it); each entry must be followed by payment processing.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The Stop branch has so far appeared only in rejected cases; accepted examples exercising Stop cleanly, plus confirmation of the newly added/weakened ordering rules (Fill in payment information\u2192Process payment, and the relaxed Produce\u2192Archive ordering), are still worth showing.",
+  "behavior_sufficiently_shown": false
+}

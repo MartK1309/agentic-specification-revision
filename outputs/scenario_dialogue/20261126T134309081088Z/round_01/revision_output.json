@@ -1,0 +1,46 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_31"
+      ],
+      "reason": "Scenario 31 is accepted and ends at Stop after the payment request with no Process payment at all. The global Existence(Process payment) forbids the legitimate stop branch, so it must be removed.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_32"
+      ],
+      "reason": "Scenario 32 is accepted with a second Determine administrative expenses occurring after Send payment request; the expert states the later repeated determination needs no new payment request. NotResponse forbids exactly that, so remove it.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_30"
+      ],
+      "reason": "Scenario 30 is accepted with Produce signed excerpt followed by Send excerpt and only later Archive; the expert says the relative order of sending and archiving is not fixed. ChainResponse forces Archive immediately, so relax to Response (eventual archiving).",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Not sufficient. Stop is exhibited in only one accepted case (r1_scenario_31) where Send payment request immediately precedes it, so Precedence(Send payment request, Stop) is never separated from the stricter ChainPrecedence, and behavior after Stop is unprobed. Several other rules also lack an accepted case separating them from stricter forms: Precedence(Fill in payment information, Process payment) and Precedence/Response(Produce signed excerpt, Send excerpt) are never shown with intervening or repeated activities. Further rounds exploring Stop with activities in between, and repeated payment/production steps, would still add value.",
+  "behavior_sufficiently_shown": false
+}

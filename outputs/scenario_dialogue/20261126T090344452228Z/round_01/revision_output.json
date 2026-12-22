@@ -1,0 +1,127 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_11",
+        "r1_scenario_21",
+        "r1_scenario_6",
+        "r1_scenario_20",
+        "r1_scenario_22",
+        "r1_scenario_1",
+        "r1_scenario_12"
+      ],
+      "reason": "Every rejected case is faulted for having no initial patient examination; the process must open with examining the patient.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "examine patient"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_21"
+      ],
+      "reason": "Expert rejects cases where a cast is applied without a prior X-ray; the current RespondedExistence only requires the X-ray to exist, so it is too weak and is replaced by an ordering rule on the same activities.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "apply cast",
+        "perform X ray"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "apply cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21",
+        "r1_scenario_6",
+        "r1_scenario_12"
+      ],
+      "reason": "Expert rejects cases where a cast is applied and never removed; every cast application must eventually be followed by a cast removal.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_17"
+      ],
+      "reason": "Expert rejects a case that removes a cast with no prior cast application; removal is only valid after a cast was applied.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_22"
+      ],
+      "reason": "The explanation states surgery must be followed by a rehabilitation prescription; RespondedExistence only requires existence anywhere, so it is replaced by an ordering rule on the same activities.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_11",
+        "r1_scenario_22",
+        "r1_scenario_17"
+      ],
+      "reason": "Expert rejects surgery occurring without a prior X-ray, so an X-ray must precede surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_17"
+      ],
+      "reason": "Expert rejects repositioning performed without a prior X-ray, so an X-ray must precede reposition.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform reposition"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1"
+      ],
+      "reason": "Expert rejects a second X-ray that is not preceded by its own risk check; plain Precedence allows it, so the rule is tightened on the same activities so no X-ray can recur without an intervening risk check.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Every scenario shown so far was rejected, so the expert has not yet confirmed a single acceptable case. The revised rules have not been separated from their stricter forms by any shown case, and several activities (perform reposition, remove cast, prescribe rehabilitation in a full valid flow) have never appeared in a case the expert accepted. Further rounds should show compliant end-to-end cases that exercise reposition, cast removal and rehabilitation so the expert can confirm or refine these rules.",
+  "behavior_sufficiently_shown": false
+}

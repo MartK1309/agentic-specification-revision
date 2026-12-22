@@ -1,0 +1,108 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_47",
+    "scenario_46",
+    "scenario_42",
+    "scenario_48",
+    "scenario_41",
+    "scenario_17",
+    "scenario_43",
+    "scenario_35",
+    "scenario_44",
+    "scenario_20",
+    "scenario_45",
+    "scenario_30",
+    "scenario_40",
+    "scenario_49",
+    "scenario_50",
+    "scenario_25"
+  ],
+  "unacceptable": 13,
+  "disagreements": 2,
+  "rule_tests_shown": [
+    "scenario_40",
+    "scenario_41",
+    "scenario_42",
+    "scenario_43",
+    "scenario_44",
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50"
+  ],
+  "untested_rules_after": [
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Response(Pre-enrol in the program, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "AtMost1(Pre-enrol in the program)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_42",
+        "r2_scenario_46",
+        "r2_scenario_47",
+        "r2_scenario_48",
+        "r2_scenario_40",
+        "r2_scenario_41",
+        "r2_scenario_44",
+        "r2_scenario_45",
+        "r2_scenario_20"
+      ],
+      "reason": "The expert repeatedly rejects cases because the admission notification 'has no preceding evaluation phase', and the still-allowed unacceptable r2_scenario_20 shows admission before evaluation. Precedence forces an evaluation phase to occur before any admission notification.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "constraint": "Precedence(Enter evaluation phase, Receive admission notification)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_35",
+        "r2_scenario_41",
+        "r2_scenario_44"
+      ],
+      "reason": "The expert rejects these cases because 'the candidate pre-enrols twice although pre-enrolment may occur only once', and the still-allowed unacceptable r2_scenario_35 confirms the gap. AtMost1 restricts pre-enrolment to a single occurrence.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Pre-enrol in the program"
+      ],
+      "constraint": "AtMost1(Pre-enrol in the program)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "Response(Pre-enrol in the program, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "AtMost1(Pre-enrol in the program)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "While the two new constraints (evaluation-before-admission, single pre-enrolment) are grounded in the latest feedback, several behaviors remain unprobed: whether rejection and admission notifications are mutually exclusive, whether certificate upload must precede pre-enrolment rather than only enrolment, and whether admission/rejection must follow the most recent evaluation. Also the newly added rules have not yet been validated against fresh examples. Further rounds would still add value.",
+  "contradicted_judgments": []
+}

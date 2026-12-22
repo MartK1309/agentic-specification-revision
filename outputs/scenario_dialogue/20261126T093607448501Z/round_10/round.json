@@ -1,0 +1,80 @@
+{
+  "round": 10,
+  "scenarios": [
+    "scenario_214",
+    "scenario_209",
+    "scenario_207",
+    "scenario_204",
+    "scenario_217"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "Response(program admission, counseling)",
+    "Response(end surgery, multimodal analgesia)",
+    "Init(program admission)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "The five latest scenarios are all acceptable and are already permitted by the current specification. They confirm that single later occurrences may satisfy repeated sources: r10_214 has two starts followed by one later laparoscopy; r10_217 has two laparoscopies followed by one later end surgery; r10_204 and r10_207 have two end surgeries followed by one later set of post-end activities; and r10_209 has two admissions followed later by counseling. This supports the current Response rules and rules out stricter AlternateResponse/ChainResponse variants. The remaining earlier contradictions, r5_scenario_102 and r7_scenario_163, are superseded by later accepted cases such as r6_scenario_142 and r8_scenario_185/186 that permit end surgery without start surgery and gut stimulation/audit before end surgery. Adding constraints to forbid those old cases would also forbid later accepted behavior, so no change is justified. Coverage now includes all activities, repetitions, omissions, and relevant orderings; further rounds would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r5_scenario_102",
+      "activities": [
+        "program admission",
+        "counseling",
+        "end surgery",
+        "early catheter removal",
+        "nasogastric tube removal",
+        "multimodal analgesia",
+        "early mobilization"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r7_scenario_163",
+      "activities": [
+        "program admission",
+        "abdominal drainage",
+        "gut stimulation",
+        "audit",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "counseling",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "normothermia",
+        "end surgery",
+        "early catheter removal",
+        "early mobilization",
+        "multimodal analgesia",
+        "nasogastric tube removal"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

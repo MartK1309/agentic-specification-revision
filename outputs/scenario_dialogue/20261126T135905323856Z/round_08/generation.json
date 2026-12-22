@@ -1,0 +1,468 @@
+[
+  {
+    "request": {
+      "purpose": "Rule Response(Fill in payment information, Process payment): stricter ChainResponse would forbid anything between them. Force an Archive between filling payment information and processing payment, so the expert can confirm processing need not immediately follow.",
+      "include_activities": [
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "ordered_activities": [
+        "Fill in payment information",
+        "Archive",
+        "Process payment"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_123",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_104",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": true
+        },
+        {
+          "id": "scenario_124",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_106",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_125",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Archive",
+            "Fill in payment information",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule Response(Produce signed excerpt, Send excerpt): stricter ChainResponse would require Send immediately after Produce. Force an Archive between producing the signed excerpt and sending it.",
+      "include_activities": [
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Process payment",
+        "Fill in payment information"
+      ],
+      "ordered_activities": [
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": true
+        },
+        {
+          "id": "scenario_34",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_74",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": true
+        },
+        {
+          "id": "scenario_104",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": true
+        },
+        {
+          "id": "scenario_126",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Archive",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule Precedence(Determine administrative expenses, Send payment request): stricter AlternatePrecedence would forbid a second payment request without a new determination. Force two payment requests after a single determination (stop path to keep it short).",
+      "include_activities": [
+        "Determine administrative expenses",
+        "Send payment request",
+        "Stop"
+      ],
+      "ordered_activities": [
+        "Determine administrative expenses",
+        "Send payment request",
+        "Send payment request"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_80",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Stop",
+            "Send payment request"
+          ],
+          "already_judged": true
+        },
+        {
+          "id": "scenario_102",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Send payment request",
+            "Stop"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rules Response(Process payment, Produce signed excerpt) and Response(Produce signed excerpt, Send excerpt): stricter ChainResponse forms would forbid an intervening step. Force a Determine administrative expenses between processing and producing, and again between producing and sending.",
+      "include_activities": [
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Fill in payment information"
+      ],
+      "ordered_activities": [
+        "Process payment",
+        "Determine administrative expenses",
+        "Produce signed excerpt",
+        "Determine administrative expenses",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_127",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Determine administrative expenses",
+            "Produce signed excerpt",
+            "Determine administrative expenses",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_128",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Determine administrative expenses",
+            "Produce signed excerpt",
+            "Archive",
+            "Determine administrative expenses",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_129",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Determine administrative expenses",
+            "Produce signed excerpt",
+            "Determine administrative expenses",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_130",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Determine administrative expenses",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Determine administrative expenses",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_131",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Determine administrative expenses",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Determine administrative expenses",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule Response(Produce signed excerpt, Archive): stricter ChainResponse would forbid a step between producing and archiving. Force Determine administrative expenses between the produced excerpt and the archiving, with sending placed after.",
+      "include_activities": [
+        "Produce signed excerpt",
+        "Archive",
+        "Determine administrative expenses",
+        "Process payment"
+      ],
+      "ordered_activities": [
+        "Produce signed excerpt",
+        "Determine administrative expenses",
+        "Archive"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_132",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Determine administrative expenses",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_133",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Determine administrative expenses",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_134",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Determine administrative expenses",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_135",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive",
+            "Determine administrative expenses",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_136",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Determine administrative expenses",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

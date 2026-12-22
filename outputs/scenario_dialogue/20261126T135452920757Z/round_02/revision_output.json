@@ -1,0 +1,32 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_42",
+        "r2_scenario_49",
+        "r2_scenario_37"
+      ],
+      "reason": "In all three cases payment was processed before payment information was filled in; the expert states processing requires the information to have been filled in earlier, so Process payment must be preceded by Fill in payment information.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_26"
+      ],
+      "reason": "Payment information was filled in but no payment processing ever followed; the expert states filling in payment information requires payment to be processed later, so every Fill in payment information must be eventually followed by Process payment.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Round-2 feedback exposed real gaps: processing happens before payment information (42/49/37) and payment information is filled in without any later processing (26). These require new constraints, so the specification is still being repaired. Moreover, no accepted case exercising the full payment branch (fill payment information \u2192 process payment \u2192 produce excerpt \u2192 archive \u2192 send excerpt) has been shown; all payment-branch cases so far were rejected. After applying these edits, a further round is worthwhile to confirm the payment branch is accepted and that the new ordering rules do not forbid any ordering the expert considers valid.",
+  "behavior_sufficiently_shown": false
+}

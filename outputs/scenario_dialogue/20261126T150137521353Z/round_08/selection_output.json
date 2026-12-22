@@ -1,0 +1,10 @@
+{
+  "explanation": "Selected five permitted-but-informative cases, each aimed at a stricter rule form that no already-judged case has separated yet. scenario_208 gives a minimal baseline where two payment-information entries share one prior payment request and one later processing (tests AlternatePrecedence(Send payment request, Fill in payment information) and AlternateResponse(Fill in payment information, Process payment)). scenario_213 isolates AlternateResponse(Fill in payment information, Process payment) by putting a second payment request between the two entries. scenario_218 has two consecutive excerpt productions from one processing, testing AlternatePrecedence(Process payment, Produce signed excerpt) plus AlternateResponse(Produce signed excerpt, Archive) and AlternateResponse(Produce signed excerpt, Send excerpt). scenario_222 interleaves archiving so both productions are eventually archived and sent, leaving AlternatePrecedence(Process payment, Produce signed excerpt) as the only strained rule. scenario_228 has a second Stop after a single payment request, testing AlternatePrecedence(Send payment request, Stop) and checking that archiving around Stop stays within the ended request (contrast with rejected r7_scenario_179). Chain forms of the request-to-payment-information precedence and the payment-information-to-processing response were not probed because accepted r4_scenario_118 and r8_scenario_165 already contain intervening activities there. No specification change is proposed in this step.",
+  "scenario_ids": [
+    "scenario_208",
+    "scenario_213",
+    "scenario_218",
+    "scenario_222",
+    "scenario_228"
+  ]
+}

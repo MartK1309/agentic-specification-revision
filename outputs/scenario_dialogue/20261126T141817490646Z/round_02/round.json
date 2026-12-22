@@ -1,0 +1,117 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_52",
+    "scenario_51",
+    "scenario_47",
+    "scenario_53",
+    "scenario_46",
+    "scenario_34",
+    "scenario_48",
+    "scenario_44",
+    "scenario_49",
+    "scenario_33",
+    "scenario_50",
+    "scenario_29",
+    "scenario_45",
+    "scenario_54",
+    "scenario_55",
+    "scenario_41"
+  ],
+  "unacceptable": 11,
+  "disagreements": 4,
+  "rule_tests_shown": [
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50",
+    "scenario_51",
+    "scenario_52",
+    "scenario_53",
+    "scenario_54",
+    "scenario_55"
+  ],
+  "untested_rules_after": [
+    "Existence(Process payment)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Fill in payment information, Process payment)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_47"
+      ],
+      "reason": "Expert accepted a case where administrative expenses are determined again after the payment request; a request must not forbid a later determination.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "constraint": "NotResponse(Send payment request, Determine administrative expenses)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_45"
+      ],
+      "reason": "Expert accepted sending the excerpt before archiving; archiving must eventually follow production, not immediately.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "weaker"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_46",
+        "r2_scenario_33",
+        "r2_scenario_29"
+      ],
+      "reason": "Rejected whenever a Fill in payment information entry has no later processing (earlier processing cannot serve it); each entry must be followed by payment processing.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Response(Fill in payment information, Process payment)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "RespondedExistence(Produce signed excerpt, Archive)",
+    "Existence(Process payment)",
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Stop, Fill in payment information)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Fill in payment information, Process payment)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The Stop branch has so far appeared only in rejected cases; accepted examples exercising Stop cleanly, plus confirmation of the newly added/weakened ordering rules (Fill in payment information\u2192Process payment, and the relaxed Produce\u2192Archive ordering), are still worth showing.",
+  "contradicted_judgments": []
+}

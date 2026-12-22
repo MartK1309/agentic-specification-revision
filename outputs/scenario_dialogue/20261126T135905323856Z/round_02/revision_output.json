@@ -1,0 +1,23 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_42"
+      ],
+      "reason": "r2_scenario_42 is judged acceptable yet puts Archive before Produce signed excerpt; current Response(Produce, Archive) forbids that. Since r1_scenario_21 still requires an archive whenever an excerpt is produced, weaken only the ordering to RespondedExistence (archive must occur if production occurs, but may precede it) rather than removing the requirement.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "RespondedExistence",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Most rules are separated from stricter forms by shown cases (26 for Fill->Process response/precedence, 29 for Send->Stop precedence vs chain, 12 for Process->Produce and Produce->Send precedence vs chain, 42 now for RespondedExistence vs Response on Produce->Archive). However, r2_scenario_41's remark that a payment request came after the procedure was stopped hints that activity may not continue after Stop, and no shown case exercises anything after Stop (only Stop,Stop in 29). Whether a gap between Determine and Send payment request is ever legal is also untested. These could still distinguish Precedence from ChainPrecedence / reveal a post-Stop restriction, so the behavior is not yet fully shown.",
+  "behavior_sufficiently_shown": false
+}

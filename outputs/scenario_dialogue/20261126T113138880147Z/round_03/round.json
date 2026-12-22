@@ -1,0 +1,76 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_70",
+    "scenario_90",
+    "scenario_91",
+    "scenario_65",
+    "scenario_93",
+    "scenario_85",
+    "scenario_92",
+    "scenario_76",
+    "scenario_80"
+  ],
+  "unacceptable": 7,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_90",
+    "scenario_91",
+    "scenario_92",
+    "scenario_93"
+  ],
+  "untested_rules_after": [
+    "AtMost1(Enrol in the program)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_70",
+        "r3_scenario_65"
+      ],
+      "reason": "Expert: in r3_scenario_70 and r3_scenario_65 the candidate enrols in the program a second time and states enrolling is permitted only once. No current rule bounds the number of enrolments, so an upper bound of one occurrence is added.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Enrol in the program"
+      ],
+      "constraint": "AtMost1(Enrol in the program)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Further rounds are still worthwhile. The rejected case r3_scenario_76 ('a repeat evaluation needs a registration since the previous one') cannot be captured without also forbidding the accepted single-evaluation case r3_scenario_80, since the only fitting template (AlternatePrecedence(Register for selection round, Enter evaluation phase)) requires a registration before the first evaluation too. This needs clarification and more exploration. Also, the exact ordering of the notification/rejection/admission branches and whether any End requirement exists have not been probed, and several activities have only been seen in a few orderings, so the behavior is not yet sufficiently shown.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r3_scenario_76",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

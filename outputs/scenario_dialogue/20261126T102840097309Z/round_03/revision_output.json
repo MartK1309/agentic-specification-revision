@@ -1,0 +1,23 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_65"
+      ],
+      "reason": "The expert rejects two rejection notifications with no evaluation between them, stating each rejection needs an evaluation since the previous rejection. Plain Precedence lets one evaluation justify repeated rejections, so the weaker form must be replaced by the alternating form; the accepted case r2_scenario_34 (single rejection after one evaluation) remains valid.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Most rules now have a distinguishing case (e.g., Init vs Existence by r2_scenario_54, NotResponse by r3_scenario_80, ChainResponse by r2_scenario_59, AlternatePrecedence(admission) by r2_scenario_29, AtMost1 variants by r2_scenario_55/44 and r3_scenario_83/82). But the expert's explanations for the repeated-evaluation rejections (r2_scenario_49, r3_scenario_82) say a new registration permits a fresh evaluation, while r3_scenario_82 has none and r2_scenario_34 shows registration is not required before a first evaluation. No shown case tests a second evaluation preceded by a new registration, so AtMost1(Enter evaluation phase) may be too strict and further rounds would add value.",
+  "behavior_sufficiently_shown": false
+}

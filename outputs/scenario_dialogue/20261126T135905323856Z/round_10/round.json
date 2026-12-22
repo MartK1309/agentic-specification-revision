@@ -1,0 +1,51 @@
+{
+  "round": 10,
+  "scenarios": [
+    "scenario_134",
+    "scenario_109",
+    "scenario_137",
+    "scenario_141",
+    "scenario_53"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "No change is justified this round. All five r10 cases are acceptable and are already permitted by the current specification (they only add allowed repetitions/extra occurrences: re-determining expenses, early/trailing Archive, extra payment requests). The one flagged contradiction, r2_scenario_42, is internally inconsistent: its explanation literally states a violation ('archiving must follow later... required ordering is broken') while being labeled acceptable. Weakening Response(Produce signed excerpt, Archive) to satisfy that lone label would directly violate the clearly reasoned rejections r3_scenario_44 and r3_scenario_64 and would contradict every accepted case from rounds 4-10, all of which archive after producing the excerpt. The label, not the constraint, is the anomaly, so the specification is left unchanged. Behavior is sufficiently shown: each of the 13 rules has a shown case separating it from a stricter form (Init r1_13; Choice r2_40; NotCoExistence r1_14; Send-prec-Fill r1_15; Send-prec-Stop r2_41; Determine-prec-Send r1_16; Response/Prec Fill->Process r1_17/18; Process->Produce r1_19/20; Produce->Send r1_21/22; Produce->Archive r3_44/64), so further rounds would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_42",
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

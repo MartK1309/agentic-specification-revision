@@ -1,0 +1,386 @@
+[
+  {
+    "request": {
+      "purpose": "Baseline: one complete case containing all nine activities, to observe overall ordering and the placement of Stop and Send excerpt, which no current rule constrains.",
+      "include_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Stop"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 9,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Send excerpt",
+            "Send excerpt",
+            "Send excerpt",
+            "Send excerpt",
+            "Send excerpt",
+            "Send excerpt",
+            "Send excerpt",
+            "Send excerpt",
+            "Send excerpt",
+            "Stop",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Send excerpt",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Fill in payment information",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Send excerpt",
+            "Stop",
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule RespondedExistence(Send payment request, Determine administrative expenses) against its stricter form ChainPrecedence(Determine administrative expenses, Send payment request): show Determine administrative expenses and Send payment request separated by other activities.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ],
+      "minimum_events": 6,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.5
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Process payment",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_6",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Process payment",
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Existence(Fill in e-form) against its stricter form at-most-once (Absence2): show Fill in e-form occurring twice in one case.",
+      "include_activities": [
+        "Process payment"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Fill in e-form"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 4,
+      "bound": 3.0
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_9",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_11",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule RespondedExistence(Produce signed excerpt, Archive) against its stricter form Precedence(Produce signed excerpt, Archive): show an Archive that is not immediately nor anywhere preceded by Produce signed excerpt.",
+      "include_activities": [
+        "Archive",
+        "Produce signed excerpt"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 6,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.5
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_13",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Process payment",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_16",
+          "activities": [
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Fill in e-form",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Existence(Process payment) against its stricter form at-most-once (Absence2) and show how Stop relates to the payment procedure, since no current rule constrains Stop: exhibit repeated Process payment in a case that also contains Stop.",
+      "include_activities": [
+        "Stop"
+      ],
+      "ordered_activities": [
+        "Process payment",
+        "Process payment"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 4,
+      "bound": 3.0
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_18",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Process payment",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_19",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Process payment",
+            "Process payment",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_20",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Process payment",
+            "Process payment",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_21",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Process payment",
+            "Process payment",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

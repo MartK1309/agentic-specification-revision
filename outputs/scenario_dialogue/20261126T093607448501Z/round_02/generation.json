@@ -1,0 +1,546 @@
+[
+  {
+    "request": {
+      "purpose": "Baseline complete surgical path: verify a minimal case satisfying Init, all start prerequisites, Response(start, normovolemia/PONV/laparoscopy), Response(laparoscopy, end), and all post-end responses.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "ordered_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "minimum_events": 14,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "error": "scenario generator timed out after 180s: ['docker', '--context', 'orbstack', 'run', '--rm', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-k7fdi8mm,destination=/app/model,readonly', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-k7fdi8mm,destination=/app/outputs', '--mount', 'type=tmpfs,destination=/app/pddl_output,tmpfs-size=2g', 'scenario-gen:452ac0a', '/app/model/model.json', 'topk', '-n', '5']",
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Precedence(counseling, start surgery) against stricter AlternatePrecedence: two start-surgery events with only the initial counseling before both, while all other prerequisites and post-start/post-end obligations are satisfied for a complete case.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "ordered_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "minimum_events": 15,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "error": "scenario generator timed out after 180s: ['docker', '--context', 'orbstack', 'run', '--rm', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-r8zq_0w5,destination=/app/model,readonly', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-r8zq_0w5,destination=/app/outputs', '--mount', 'type=tmpfs,destination=/app/pddl_output,tmpfs-size=2g', 'scenario-gen:452ac0a', '/app/model/model.json', 'topk', '-n', '5']",
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(start surgery, normovolemia) against stricter ChainResponse(start surgery, normovolemia): after start, PONV occurs before normovolemia, with the complete surgical and post-end obligations present.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "ponv",
+        "normovolemia",
+        "laparoscopy",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "ordered_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "ponv",
+        "normovolemia",
+        "laparoscopy",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "minimum_events": 14,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_52",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "ponv",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_53",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "ponv",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "counseling",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_54",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "ponv",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "thromboprophylaxis",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_55",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "ponv",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "carbohydrate loading",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_56",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "ponv",
+            "normovolemia",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "multimodal analgesia",
+            "early mobilization"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(start surgery, ponv) against stricter ChainResponse(start surgery, ponv): after start, normovolemia occurs before PONV, with the complete surgical and post-end obligations present.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "ordered_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "minimum_events": 14,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_57",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_58",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "counseling",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_59",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "thromboprophylaxis",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_60",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "carbohydrate loading",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_61",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "multimodal analgesia",
+            "early mobilization"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(laparoscopy, end surgery) against stricter ChainResponse(laparoscopy, end surgery): after laparoscopy, PONV and normovolemia occur before end surgery, with all other obligations satisfied.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "laparoscopy",
+        "ponv",
+        "normovolemia",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "ordered_activities": [
+        "program admission",
+        "counseling",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "laparoscopy",
+        "ponv",
+        "normovolemia",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "early mobilization"
+      ],
+      "minimum_events": 14,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_62",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "ponv",
+            "normovolemia",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_63",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "ponv",
+            "normovolemia",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "counseling",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_64",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "ponv",
+            "normovolemia",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "thromboprophylaxis",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_65",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "ponv",
+            "normovolemia",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "carbohydrate loading",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_66",
+          "activities": [
+            "program admission",
+            "counseling",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "laparoscopy",
+            "ponv",
+            "normovolemia",
+            "end surgery",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "multimodal analgesia",
+            "early mobilization"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

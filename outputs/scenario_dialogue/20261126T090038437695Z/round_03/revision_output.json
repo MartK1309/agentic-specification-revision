@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_70"
+      ],
+      "reason": "r3_scenario_70 is rejected because repositioning occurs before any X-ray, while the accepted reposition cases (r2_scenario_39, r2_scenario_34, r3_scenario_60) all have an X-ray before the reposition, so an X-ray must precede every reposition.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform reposition"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Not yet. Every other rule has been separated from its stricter form by a shown case: Init(examine patient) and AlternatePrecedence(check X ray risk, perform X ray) via r3_scenario_60 (a reposition between the second risk check and the second X-ray, accepted, which rules out ChainPrecedence) against rejected r2_scenario_54; Response(apply cast, remove cast) via accepted r3_scenario_65 (two casts before a removal) against rejected r2_scenario_57; Precedence(apply cast, remove cast) via accepted r2_scenario_44 (a second removal without a new application) against rejected r2_scenario_58; Response(perform surgery, prescribe rehabilitation) via accepted r2_scenario_48 (two surgeries, then one rehabilitation) against rejected r2_scenario_56; Precedence(perform X ray, perform surgery) and Precedence(perform X ray, apply cast) via accepted r2_scenario_34 / r3_scenario_75 against rejected r2_scenario_59 and r2_scenario_55. The newly added Precedence(perform X ray, perform reposition) has no shown case with two repositions and a single X-ray, so it has not been separated from AlternatePrecedence/ChainPrecedence on reposition. A further round should also show whether any activity may occur after prescribe rehabilitation and whether a case with reposition but no cast is acceptable.",
+  "behavior_sufficiently_shown": false
+}

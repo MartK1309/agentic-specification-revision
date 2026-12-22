@@ -1,0 +1,98 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_24"
+    ],
+    "reason": "The expert accepted a case ending with Stop that never runs Process payment, so Process payment is not universally required (the Stop branch legitimately omits it). Removing this Existence constraint stops forbidding that accepted path.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Process payment"
+    ],
+    "constraint": "Existence(Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_25"
+    ],
+    "reason": "The expert accepted a case where Determine administrative expenses repeats after Send payment request, explicitly allowing the repetition. This NotResponse ordering prohibition is therefore too strict and must be removed.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Send payment request",
+      "Determine administrative expenses"
+    ],
+    "constraint": "NotResponse(Send payment request, Determine administrative expenses)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23"
+    ],
+    "reason": "The expert accepted Produce signed excerpt followed by Send excerpt and only later Archive, noting archiving after production is fine and no archive/send order is required. Weakening the immediate-follow requirement to eventual-follow keeps Archive required per production (scenario 21 stays rejected) without forcing it right after.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_42"
+    ],
+    "reason": "r2_scenario_42 is judged acceptable yet puts Archive before Produce signed excerpt; current Response(Produce, Archive) forbids that. Since r1_scenario_21 still requires an archive whenever an excerpt is produced, weaken only the ordering to RespondedExistence (archive must occur if production occurs, but may precede it) rather than removing the requirement.",
+    "action": "change",
+    "current_template": "Response",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "RespondedExistence",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "Response(Produce signed excerpt, Archive)",
+    "constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_44",
+      "r3_scenario_64"
+    ],
+    "reason": "r3_scenario_44 and r3_scenario_64 are rejected because archiving never follows the produced excerpt, so RespondedExistence (archive may be only before production) is too weak. Response requires archiving after each produced excerpt while keeping archive optional when no excerpt is produced (r3_scenario_47, r2_scenario_29).",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "stricter",
+    "status": "applied"
+  }
+]

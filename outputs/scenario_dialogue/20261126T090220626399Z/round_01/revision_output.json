@@ -1,0 +1,98 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_7",
+        "r1_scenario_9",
+        "r1_scenario_10",
+        "r1_scenario_8",
+        "r1_scenario_6",
+        "r1_scenario_4",
+        "r1_scenario_1",
+        "r1_scenario_5",
+        "r1_scenario_2",
+        "r1_scenario_3"
+      ],
+      "reason": "Every rejected case was rejected for not starting with the patient examination (e.g. r1_scenario_7 begins with surgery, r1_scenario_9/10/6 do not start with examination). The case must begin with examining the patient.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "examine patient"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1",
+        "r1_scenario_2"
+      ],
+      "reason": "Feedback states the second X-ray lacked its own repeated preceding risk check (r1_scenario_1, r1_scenario_2). Plain Precedence lets one check cover all X-rays, so strengthen to AlternatePrecedence on the same activities so each X-ray needs a separate prior check.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_7"
+      ],
+      "reason": "Feedback notes a surgery not followed by rehabilitation: the second surgery in r1_scenario_3 and the surgery in r1_scenario_7. Every surgery, including repeated ones, must eventually be followed by a rehab prescription, so RespondedExistence is too weak; strengthen to Response.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_2"
+      ],
+      "reason": "Feedback states the applied cast in r1_scenario_2 is not removed later. An applied cast must eventually be removed, so add a response from cast application to cast removal.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_5"
+      ],
+      "reason": "Feedback states the cast removal in r1_scenario_5 has no prior cast application. Cast removal requires an earlier cast application, so add a precedence.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_7"
+      ],
+      "reason": "Feedback states the surgery in r1_scenario_7 has no prior X-ray. Surgery requires an X-ray to have occurred beforehand, so add a precedence from perform X ray to perform surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform surgery"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All ten shown cases were rejected and none is an acceptable valid treatment, so it is not yet confirmed that the revised specification accepts correct cases. After tightening the constraints (Init, per-X-ray risk check, surgery response, cast responses), we need to see a normal-looking case (e.g. examine patient, check X ray risk, perform X ray, perform reposition, apply cast, remove cast) accepted, and to see whether intermediate activities may sit between risk check and X-ray, so further rounds would still add value.",
+  "behavior_sufficiently_shown": false
+}

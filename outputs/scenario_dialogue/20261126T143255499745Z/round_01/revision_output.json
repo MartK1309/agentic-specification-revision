@@ -1,0 +1,116 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_18",
+        "r1_scenario_12"
+      ],
+      "reason": "r1_scenario_18 is rejected for starting with Determine administrative expenses and r1_scenario_12 for starting with Stop. Every case must begin with Fill in e-form.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Fill in e-form"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_13",
+        "r1_scenario_19",
+        "r1_scenario_1",
+        "r1_scenario_12"
+      ],
+      "reason": "r1_scenario_13 notes expenses determined only after the request; r1_scenario_19, r1_scenario_1 and r1_scenario_12 note the request without a prior expense determination. Send payment request requires Determine administrative expenses beforehand.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_20"
+      ],
+      "reason": "r1_scenario_20 states the signed excerpt needs 'later archiving'. RespondedExistence allows Archive before Produce; Response enforces Archive after Produce.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_20",
+        "r1_scenario_12"
+      ],
+      "reason": "r1_scenario_6 needs 'a later sending of the excerpt' and r1_scenario_20 'later ... sending'; r1_scenario_12 sends an excerpt before production. Every Produce signed excerpt must be followed by Send excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_20"
+      ],
+      "reason": "r1_scenario_6 and r1_scenario_20 both say the signed excerpt is produced without prior payment processing. Produce signed excerpt requires Process payment beforehand.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_13",
+        "r1_scenario_12"
+      ],
+      "reason": "r1_scenario_13 says filling in payment information is not followed by payment processing. Every Fill in payment information must be followed by Process payment.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_12"
+      ],
+      "reason": "r1_scenario_12 notes payment is processed before payment information. Process payment requires Fill in payment information beforehand.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_1",
+        "r1_scenario_11"
+      ],
+      "reason": "r1_scenario_19, r1_scenario_1 and r1_scenario_11 are rejected because after the e-form neither payment information is provided nor the procedure stopped. Each case needs at least one of Fill in payment information or Stop; Choice keeps the Stop alternative open.",
+      "action": "add",
+      "template": "Choice",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All eight shown cases were rejected and none was accepted, so no positive example of compliant behavior has been confirmed. Several key behaviors remain unverified: a fully compliant payment path (e-form -> determine expenses -> payment request -> payment information -> process -> produce -> archive -> send excerpt) and a Stop-terminated case (e-form -> Stop), which the feedback treats as a legitimate alternative. The new constraints (Init, the precedence/response orderings, and the Choice) also need separating examples to confirm they are neither too strict nor too weak. Further rounds would add value.",
+  "behavior_sufficiently_shown": false
+}

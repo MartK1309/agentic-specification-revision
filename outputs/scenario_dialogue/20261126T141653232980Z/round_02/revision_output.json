@@ -1,0 +1,47 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_37",
+        "r2_scenario_21",
+        "r2_scenario_17",
+        "r2_scenario_41",
+        "r2_scenario_40",
+        "r2_scenario_38",
+        "r2_scenario_39",
+        "r2_scenario_42",
+        "r2_scenario_43"
+      ],
+      "reason": "Expert rejects cases where Process payment happens without (or before) Fill in payment information; r2_scenario_37 states that processing requires the information to have been filled in first. The existing Response(Fill in payment information, Process payment) does not forbid processing first, so the ordering prerequisite is added.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_33",
+        "r2_scenario_21",
+        "r2_scenario_17",
+        "r2_scenario_41",
+        "r2_scenario_40",
+        "r2_scenario_38",
+        "r2_scenario_42",
+        "r2_scenario_43",
+        "r1_scenario_15",
+        "r1_scenario_16"
+      ],
+      "reason": "Expert repeatedly rejects cases where filling the e-form has no payment-side follow-up; r2_scenario_33 is rejected solely because the e-form is followed by neither payment information nor a stop. Add that every Fill in e-form must eventually be followed by Fill in payment information.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Stop occurs only in rejected cases, so no shown case demonstrates the accepted payment-request-then-Stop path, nor whether the new e-form follow-up rule wrongly forbids such a stopping case. Also, no shown case separates Precedence(Determine administrative expenses, Send payment request) from alternate/chain forms, and Fill in e-form is never repeated, so multiplicities and tighter orderings on the form remain untested.",
+  "behavior_sufficiently_shown": false
+}

@@ -1,0 +1,90 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_38",
+    "scenario_37",
+    "scenario_45",
+    "scenario_39",
+    "scenario_49",
+    "scenario_36",
+    "scenario_40",
+    "scenario_21",
+    "scenario_30",
+    "scenario_43",
+    "scenario_33",
+    "scenario_41",
+    "scenario_46",
+    "scenario_47",
+    "scenario_44",
+    "scenario_42",
+    "scenario_48",
+    "scenario_27",
+    "scenario_24"
+  ],
+  "unacceptable": 15,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_36",
+    "scenario_37",
+    "scenario_38",
+    "scenario_39",
+    "scenario_40",
+    "scenario_41",
+    "scenario_42",
+    "scenario_43",
+    "scenario_44",
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49"
+  ],
+  "untested_rules_after": [
+    "Precedence(antibiotic prophylaxis, start surgery)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_33",
+        "r2_scenario_36"
+      ],
+      "reason": "Scenario 33 is rejected because the antibiotic occurs after start surgery and must have come beforehand; 36 because it is absent entirely. RespondedExistence only requires it somewhere, so it still allows 33. Precedence makes it a genuine prerequisite, forbidding 33 and preserving accepted 21, 24, 27, 30.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "start surgery",
+        "antibiotic prophylaxis"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "antibiotic prophylaxis",
+        "start surgery"
+      ],
+      "replaced_constraint": "RespondedExistence(start surgery, antibiotic prophylaxis)",
+      "constraint": "Precedence(antibiotic prophylaxis, start surgery)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(program admission)",
+    "Response(program admission, counseling)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(start surgery, end surgery)",
+    "Response(laparoscopy, end surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(end surgery, early catheter removal)",
+    "Precedence(antibiotic prophylaxis, start surgery)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet sufficient. The new rule Precedence(antibiotic prophylaxis, start surgery) has not been separated from its stricter form ChainPrecedence: in every accepted case (21, 24, 27) the antibiotic sits immediately before start surgery, so we cannot tell whether intervening activities are allowed. No shown case probes whether preanesthesia, fasting or bowel preparation carry ordering requirements of their own, nor whether normothermia and abdominal drainage are tied to start or end surgery.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,35 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_88"
+      ],
+      "reason": "r3_scenario_88 is accepted: re-determining administrative expenses after the request/stop is 'not prohibited by any requirement'. NotResponse forbids exactly that after-send determination. Required ordering is still enforced by Precedence(Determine administrative expenses, Send payment request), and this removal keeps the r2 rejections (52, 54) valid, so the rule is too strict.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_87"
+      ],
+      "reason": "r3_scenario_87 (Produce, then Send excerpt, then Archive) is accepted; the expert says archiving need not come before sending and both occur later. ChainResponse forces Archive immediately after Produce and wrongly forbids this. Response still requires an archive after each production but without the strict adjacency.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The two contradictions are fixed, but one ordering is not separated from its stricter form: Fill in payment information has only ever appeared immediately after Send payment request, so no accepted case distinguishes Precedence(Send payment request, Fill in payment information) from the stricter ChainPrecedence. The newly relaxed archive ordering and the stopped branch's relation to excerpt production are also unprobed. A few targeted cases could still expose over- or under-constraint, so the behavior is not yet sufficiently shown.",
+  "behavior_sufficiently_shown": false
+}

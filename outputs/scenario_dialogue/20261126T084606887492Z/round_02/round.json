@@ -1,0 +1,48 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_55",
+    "scenario_42",
+    "scenario_52",
+    "scenario_58",
+    "scenario_56",
+    "scenario_53",
+    "scenario_54",
+    "scenario_46",
+    "scenario_32",
+    "scenario_51",
+    "scenario_57",
+    "scenario_37",
+    "scenario_27"
+  ],
+  "unacceptable": 8,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_51",
+    "scenario_52",
+    "scenario_53",
+    "scenario_54",
+    "scenario_55",
+    "scenario_56",
+    "scenario_57",
+    "scenario_58"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Response(apply cast, remove cast)",
+    "Response(perform surgery, prescribe rehabilitation)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All round-2 unacceptable cases are already forbidden and all acceptable ones permitted, so no constraint change is justified (earlier contradicted judgments is empty). Most rules are separated from stricter forms by accepted cases: Init (mixed starts), AlternatePrecedence(check X ray risk, perform X ray) by r2_27 (check not immediately before X ray) and r2_52 (one check for two X-rays), Precedence(X-ray, apply cast) and Precedence(apply cast, remove cast) by r2_32/r2_42 (delayed/second apply and second removal accepted), Precedence(X-ray, reposition) by r2_37, Precedence(X-ray, remove cast) by r2_42, Response(surgery, rehabilitation) by r2_46 (rehabilitation not immediate). However, Precedence(perform X ray, perform surgery) is never shown with surgery separated from the X-ray by intervening activities (r2_46 has it immediately after), so ChainPrecedence is not ruled out; and Response(apply cast, remove cast) is never shown with a delayed removal, so Chain/AlternateResponse are not ruled out. These two behaviors still need to be explored, so the behavior is not yet sufficiently shown.",
+  "contradicted_judgments": []
+}

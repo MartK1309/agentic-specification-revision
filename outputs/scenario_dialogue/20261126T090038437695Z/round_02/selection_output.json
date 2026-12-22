@@ -1,0 +1,10 @@
+{
+  "explanation": "Rule audit for this round: Init(examine patient) has no stricter template to test. The shown cases already separate the stricter forms of Precedence(perform X ray, apply cast), Precedence(perform X ray, perform surgery), Precedence(apply cast, remove cast), Response(perform surgery, prescribe rehabilitation), and ChainResponse(apply cast, remove cast). Two stricter forms remain unseparated: ChainPrecedence(check X ray risk, perform X ray) versus the current AlternatePrecedence, and AlternateResponse(apply cast, remove cast) versus the current Response.\n\nSelected cases:\n- scenario_60 tests ChainPrecedence(check X ray risk, perform X ray): the second risk check is separated from the second X-ray by perform reposition, which the current AlternatePrecedence permits but ChainPrecedence would forbid.\n- scenario_65 tests AlternateResponse(apply cast, remove cast): two cast applications occur before any removal. The current Response is satisfied because both applications are eventually followed by removals, while AlternateResponse would forbid the second application before the first removal.\n- scenario_70 exposes an unconstrained behavior: perform reposition occurs before any X-ray, which the current specification allows because it has no X-ray-to-reposition precedence. Earlier accepted cases only show reposition after an X-ray, so this case asks whether that prior X-ray should be required.\n- scenario_75 explores the interaction of cast removal and surgery: the cast is applied, surgery is performed, the cast is then removed, and rehabilitation follows later. This is allowed by the current Response and Precedence rules but has not been shown to the expert.\n- scenario_80 explores the opposite surgical/cast order: surgery occurs before cast application, then the cast is removed and rehabilitation is prescribed. This order is not constrained by the existing precedence rules.\n\nNo specification revision is proposed in this step.",
+  "scenario_ids": [
+    "scenario_60",
+    "scenario_65",
+    "scenario_70",
+    "scenario_75",
+    "scenario_80"
+  ]
+}

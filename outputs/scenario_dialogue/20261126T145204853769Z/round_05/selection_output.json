@@ -1,0 +1,10 @@
+{
+  "explanation": "**Explanation of the selected set**\n\nNo specification changes in this step; each request targeted a rule whose stricter form no accepted case has separated yet.\n\n- **Precedence(Send payment request, Stop) vs. AlternatePrecedence:** scenario_107 repeats *Stop* after a single payment request with only an *Archive* between, which plain Precedence allows but AlternatePrecedence would forbid. scenario_110 is the contrast case: a fresh *Send payment request* precedes the second *Stop*, so AlternatePrecedence would also accept it. Together they show whether a repeated Stop always needs a new request.\n- **Response(Produce signed excerpt, Archive) and Response(Produce signed excerpt, Send excerpt) vs. ChainResponse:** scenario_113 produces an excerpt, sends it twice, then archives \u2014 plain Response holds, ChainResponse would not, and it also probes repeated *Send excerpt* inside the gap. scenario_123 archives immediately after production but repeats the archive and sends afterwards, testing whether archiving may repeat and whether sending must immediately follow production.\n- **Coverage of repeated Fill in e-form (Choice / Response interaction):** scenario_125 fills four e-forms and covers all of them with one later payment-information fill, testing whether every e-form instance needs its own payment-info-or-stop successor or whether one later activity suffices \u2014 the point the expert raised in r5_scenario_100 and accepted in r4_scenario_84 / r4_scenario_74.\n\nEarlier probes (request between the stops, repeated *Process payment* after one payment-information entry, payment request interleaved before sending) returned only variants already covered by accepted feedback (r4_scenario_66, r5_scenario_101), so they were not selected.",
+  "scenario_ids": [
+    "scenario_107",
+    "scenario_110",
+    "scenario_113",
+    "scenario_123",
+    "scenario_125"
+  ]
+}

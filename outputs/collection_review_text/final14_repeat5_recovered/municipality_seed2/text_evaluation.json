@@ -1,0 +1,4086 @@
+{
+  "run_config": {
+    "stage": "reasoning",
+    "model": "ocg/deepseek-v4.1-flash",
+    "inference_provider": "9router",
+    "base_url": "<inference-endpoint>",
+    "grounding_methods": [
+      "none",
+      "prompt_injection"
+    ],
+    "temperature": null,
+    "reasoning_effort": "high",
+    "thinking": true,
+    "repeat": 5,
+    "stability_checkpoints": [
+      5
+    ],
+    "task_set": "full",
+    "gradable_only": false,
+    "limit": null,
+    "task_count": 80,
+    "max_traces": 20,
+    "max_events": 60,
+    "domain_context_path": "data/evaluation_collection/municipality/documentation.txt",
+    "prompt_revision": 14,
+    "defer_guidance": false,
+    "show_traces": true,
+    "show_measures": false,
+    "show_scenarios": false,
+    "git_commit": "3f6fe54-dirty",
+    "generated_at": "2026-11-15T22:49:03+00:00"
+  },
+  "inputs": {
+    "process": "municipality",
+    "seed": 2,
+    "exploratory": false,
+    "input_hashes": {
+      "reference_model.json": "5ae235928f5bb52dae0d3cd31b6e029a519dbd6e06a77be0650a34e5600a347d",
+      "documentation.txt": "09be9706f692d7747b9a9ee9e33ee0a50f46355de40ed878d8e5bdcae11a23b0",
+      "labels.json": "268cec8fa1579953d0ac869a93de52f55b9cb4b72a86c7360b5ef8a4717f0558",
+      "near_miss_seed1.json": "d4abb6b6627bc6e81738a32e5d75227bfc25bd628d5724764c9aa3cf9606238e",
+      "noisy_log_seed1.xes": "0e5fd25bf824e84fc1cea6801d52b0c734784c18dd9064b77ee729f2c37b5e55",
+      "near_miss_seed2.json": "a82260bcec9932c1d4583f9723174379180ddc0f7b0311286cc54c7aedafabad",
+      "noisy_log_seed2.xes": "0f9683433cc683903ee4ac019ca9c4e68c7d51267f22252ddc32101bcb74559b",
+      "near_miss_seed3.json": "623f12b401b41627a213f2362d4c70244c75b683820748191389c796c6cc122a",
+      "noisy_log_seed3.xes": "50b30190015e8c583ea5a9e4b0ea17f66705361f334bf25c403ea5186f47e6b3"
+    },
+    "selection_sha256": "9fccd3100504ee19efa960a7e5b5b64e130925f3b93235d4089f8bcd19b01d50",
+    "settings": {
+      "config": {
+        "stage": "reasoning",
+        "model": "ocg/deepseek-v4.1-flash",
+        "inference_provider": "9router",
+        "base_url": "<inference-endpoint>",
+        "grounding_methods": [
+          "none",
+          "prompt_injection"
+        ],
+        "temperature": null,
+        "reasoning_effort": "high",
+        "thinking": true,
+        "repeat": 3,
+        "stability_checkpoints": [
+          3
+        ],
+        "task_set": "full",
+        "gradable_only": false,
+        "limit": null,
+        "task_count": 80,
+        "max_traces": 20,
+        "max_events": 60,
+        "domain_context_path": "data/evaluation_collection/municipality/documentation.txt",
+        "prompt_revision": 14,
+        "defer_guidance": false,
+        "show_traces": true,
+        "show_measures": false,
+        "show_scenarios": false,
+        "git_commit": "3f6fe54-dirty"
+      },
+      "stub": false,
+      "evaluation_policy": "text",
+      "policy_version": 1,
+      "include_unresolved": true
+    }
+  },
+  "repeats_completed": 5,
+  "estimated_dollars": 4.277798000000001,
+  "answer_counts": {
+    "none": {
+      "keep": 393,
+      "null": 6,
+      "relax": 1
+    },
+    "prompt_injection": {
+      "stricter": 59,
+      "keep": 303,
+      "relax": 14,
+      "remove": 16,
+      "null": 8
+    }
+  },
+  "evaluation_policy": {
+    "evaluation_policy": "text",
+    "policy_version": 1,
+    "include_unresolved": true
+  },
+  "summary": {
+    "none": {
+      "primary": {
+        "rows": 58,
+        "calls": 290,
+        "failed_calls": 0,
+        "action_agreement": 0.7724137931034483,
+        "exact_agreement": 0.7724137931034483,
+        "flag_rate": 1.0,
+        "keep_baseline": {
+          "action_agreement": 0.7758620689655172,
+          "exact_agreement": 0.7758620689655172
+        },
+        "by_document_action": {
+          "keep": {
+            "rows": 45,
+            "calls": 225,
+            "failed_calls": 0,
+            "action_agreement": 0.9955555555555555,
+            "exact_agreement": 0.9955555555555555,
+            "flag_rate": 1.0,
+            "keep_baseline": {
+              "action_agreement": 1.0,
+              "exact_agreement": 1.0
+            }
+          },
+          "strengthen": {
+            "rows": 13,
+            "calls": 65,
+            "failed_calls": 0,
+            "action_agreement": 0.0,
+            "exact_agreement": 0.0,
+            "flag_rate": 1.0,
+            "keep_baseline": {
+              "action_agreement": 0.0,
+              "exact_agreement": 0.0
+            }
+          }
+        },
+        "by_document_status": {
+          "explicit": {
+            "rows": 28,
+            "calls": 140,
+            "failed_calls": 0,
+            "action_agreement": 0.5642857142857143,
+            "exact_agreement": 0.5642857142857143,
+            "flag_rate": 1.0,
+            "keep_baseline": {
+              "action_agreement": 0.5714285714285714,
+              "exact_agreement": 0.5714285714285714
+            }
+          },
+          "implied": {
+            "rows": 30,
+            "calls": 150,
+            "failed_calls": 0,
+            "action_agreement": 0.9666666666666667,
+            "exact_agreement": 0.9666666666666667,
+            "flag_rate": 1.0,
+            "keep_baseline": {
+              "action_agreement": 0.9666666666666667,
+              "exact_agreement": 0.9666666666666667
+            }
+          }
+        },
+        "answers_by_document_action": {
+          "keep": {
+            "keep": 224,
+            "relax": 1
+          },
+          "strengthen": {
+            "keep": 65
+          }
+        }
+      },
+      "unresolved": {
+        "rows": 22,
+        "calls": 110,
+        "failed_calls": 0,
+        "flag_rate": 0.9818181818181818,
+        "keep_baseline": {
+          "flag_rate": 0.0
+        },
+        "answers": {
+          "keep": 110
+        }
+      }
+    },
+    "prompt_injection": {
+      "primary": {
+        "rows": 58,
+        "calls": 290,
+        "failed_calls": 0,
+        "action_agreement": 0.903448275862069,
+        "exact_agreement": 0.903448275862069,
+        "flag_rate": 0.041379310344827586,
+        "keep_baseline": {
+          "action_agreement": 0.7758620689655172,
+          "exact_agreement": 0.7758620689655172
+        },
+        "by_document_action": {
+          "keep": {
+            "rows": 45,
+            "calls": 225,
+            "failed_calls": 0,
+            "action_agreement": 0.9244444444444444,
+            "exact_agreement": 0.9244444444444444,
+            "flag_rate": 0.044444444444444446,
+            "keep_baseline": {
+              "action_agreement": 1.0,
+              "exact_agreement": 1.0
+            }
+          },
+          "strengthen": {
+            "rows": 13,
+            "calls": 65,
+            "failed_calls": 0,
+            "action_agreement": 0.8307692307692308,
+            "exact_agreement": 0.8307692307692308,
+            "flag_rate": 0.03076923076923077,
+            "keep_baseline": {
+              "action_agreement": 0.0,
+              "exact_agreement": 0.0
+            }
+          }
+        },
+        "by_document_status": {
+          "explicit": {
+            "rows": 28,
+            "calls": 140,
+            "failed_calls": 0,
+            "action_agreement": 0.8857142857142857,
+            "exact_agreement": 0.8857142857142857,
+            "flag_rate": 0.02857142857142857,
+            "keep_baseline": {
+              "action_agreement": 0.5714285714285714,
+              "exact_agreement": 0.5714285714285714
+            }
+          },
+          "implied": {
+            "rows": 30,
+            "calls": 150,
+            "failed_calls": 0,
+            "action_agreement": 0.92,
+            "exact_agreement": 0.92,
+            "flag_rate": 0.05333333333333334,
+            "keep_baseline": {
+              "action_agreement": 0.9666666666666667,
+              "exact_agreement": 0.9666666666666667
+            }
+          }
+        },
+        "answers_by_document_action": {
+          "keep": {
+            "keep": 208,
+            "stricter": 8,
+            "remove": 4,
+            "relax": 5
+          },
+          "strengthen": {
+            "stricter": 54,
+            "keep": 10,
+            "relax": 1
+          }
+        }
+      },
+      "unresolved": {
+        "rows": 22,
+        "calls": 110,
+        "failed_calls": 0,
+        "flag_rate": 0.8,
+        "keep_baseline": {
+          "flag_rate": 0.0
+        },
+        "answers": {
+          "keep": 90,
+          "remove": 12,
+          "relax": 8
+        }
+      }
+    }
+  },
+  "units": [
+    {
+      "unit_id": "Responded Existence(Stop, Send payment request)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(Send payment request, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(Stop, Send payment request)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(Send payment request, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Chain Response(Determine administrative expenses, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Determine administrative expenses, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "remove",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(Fill in e-form, Send payment request)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Fill in e-form, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Fill in e-form, Send payment request)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Fill in e-form, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "stricter",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Process payment, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(Process payment, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(Process payment, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(Process payment, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Produce signed excerpt, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Produce signed excerpt, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Produce signed excerpt, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Produce signed excerpt, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "stricter",
+        "keep",
+        "stricter",
+        "stricter",
+        "keep"
+      ],
+      "action_hits": 3,
+      "exact_hits": 3,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Precedence(Archive, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": "relax",
+      "document_targets": [
+        "Responded Existence(Send excerpt, Archive)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(Archive, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": "relax",
+      "document_targets": [
+        "Responded Existence(Send excerpt, Archive)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "relax",
+        "relax",
+        "relax",
+        "relax",
+        "relax"
+      ]
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(Fill in e-form, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Fill in e-form, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Determine administrative expenses)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Determine administrative expenses)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Send excerpt, Fill in payment information)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Send excerpt, Fill in payment information)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Fill in payment information)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Fill in payment information)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Send excerpt, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Send excerpt, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Response(Produce signed excerpt, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Produce signed excerpt, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Produce signed excerpt, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Produce signed excerpt, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Response(Stop, Fill in payment information)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Stop, Fill in payment information)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Stop, Fill in payment information)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Stop, Fill in payment information)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Response(Produce signed excerpt, Archive)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "relax"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Produce signed excerpt, Archive)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Stop, Fill in payment information)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Stop, Fill in payment information)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Stop, Fill in payment information)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Stop, Fill in payment information)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Fill in payment information, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Fill in payment information, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Fill in payment information, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Fill in payment information, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "AtMost3(Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "AtMost3(Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Fill in e-form)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Fill in e-form)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(Archive, Send payment request)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Archive, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Archive, Send payment request)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Archive, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Process payment, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Process payment, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Process payment, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Process payment, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in payment information, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in payment information, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in payment information, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in payment information, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Init(Fill in e-form)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Init(Fill in e-form)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Init(Fill in e-form)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Init(Fill in e-form)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Fill in e-form, Determine administrative expenses)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Fill in e-form, Determine administrative expenses)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Fill in e-form, Determine administrative expenses)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Fill in e-form, Determine administrative expenses)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "remove",
+        "keep",
+        "remove",
+        "keep"
+      ],
+      "action_hits": 3,
+      "exact_hits": 3,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Send excerpt, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(Produce signed excerpt, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(Send excerpt, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(Produce signed excerpt, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Stop, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Stop, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Stop, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Stop, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "stricter",
+        "stricter",
+        "keep",
+        "stricter"
+      ],
+      "action_hits": 3,
+      "exact_hits": 3,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Precedence(Send excerpt, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Send excerpt, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Send excerpt, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Send excerpt, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Determine administrative expenses, Send payment request)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Determine administrative expenses, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Determine administrative expenses, Send payment request)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Determine administrative expenses, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "stricter",
+        "keep",
+        "keep",
+        "keep",
+        "stricter"
+      ],
+      "action_hits": 3,
+      "exact_hits": 3,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Send payment request, Determine administrative expenses)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(Send payment request, Determine administrative expenses)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(Archive, Determine administrative expenses)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Archive, Determine administrative expenses)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(Archive, Determine administrative expenses)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(Archive, Determine administrative expenses)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Process payment, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Process payment, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Process payment, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Process payment, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "relax",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Send payment request)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Send payment request)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Send payment request)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Send payment request)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(Send excerpt, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Send excerpt, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "keep",
+        "remove",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "remove",
+        "remove",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Existence(Determine administrative expenses)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Existence(Determine administrative expenses)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Existence(Determine administrative expenses)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Existence(Determine administrative expenses)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "remove",
+        "keep",
+        "remove"
+      ],
+      "action_hits": 3,
+      "exact_hits": 3,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Send payment request, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Send payment request, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Send payment request, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Send payment request, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Send payment request)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Send payment request)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "AtMost2(Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "AtMost2(Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "relax",
+        "keep",
+        "remove",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "AtMost3(Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "AtMost3(Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Precedence(Produce signed excerpt, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Produce signed excerpt, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Produce signed excerpt, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Produce signed excerpt, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "relax"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in payment information, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in payment information, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in payment information, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in payment information, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Determine administrative expenses)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Determine administrative expenses)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Determine administrative expenses)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Determine administrative expenses)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Fill in payment information, Archive)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Fill in payment information, Archive)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Fill in payment information, Archive)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Fill in payment information, Archive)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Process payment, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Process payment, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Process payment, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Process payment, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Process payment, Archive)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Process payment, Archive)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Process payment, Archive)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Process payment, Archive)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Stop, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Stop, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Stop, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Stop, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "relax",
+        "relax",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 3,
+      "exact_hits": 3,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Send payment request, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Send payment request, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Send payment request, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Send payment request, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Send payment request, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Send payment request, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Send payment request, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Send payment request, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Fill in payment information, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Fill in payment information, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Fill in payment information, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Fill in payment information, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Response(Fill in payment information, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Fill in payment information, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Fill in payment information, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Fill in payment information, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Process payment, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Process payment, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Process payment, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Process payment, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "keep",
+        "stricter"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Response(Fill in payment information, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Fill in payment information, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Fill in payment information, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Fill in payment information, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Archive)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Archive)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in e-form, Archive)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in e-form, Archive)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Stop, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Stop, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Stop, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Stop, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "relax",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in payment information, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in payment information, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Fill in payment information, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Fill in payment information, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Fill in payment information)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Fill in payment information)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Determine administrative expenses, Fill in payment information)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Determine administrative expenses, Fill in payment information)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Response(Send excerpt, Stop)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Send excerpt, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Send excerpt, Stop)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Send excerpt, Stop)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "keep",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Response(Fill in payment information, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Fill in payment information, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(Fill in payment information, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(Fill in payment information, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Existence(Send payment request)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Existence(Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Existence(Send payment request)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Existence(Send payment request)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Response(Stop, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Stop, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Stop, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Stop, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "relax",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Precedence(Send payment request, Fill in payment information)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Send payment request, Fill in payment information)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(Send payment request, Fill in payment information)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(Send payment request, Fill in payment information)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(Process payment, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Process payment, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Process payment, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Process payment, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Send payment request, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Send payment request, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Fill in payment information, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Fill in payment information, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "remove",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Fill in payment information, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Fill in payment information, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Precedence(Stop, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Stop, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Precedence(Stop, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Not Precedence(Stop, Produce signed excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(Fill in e-form, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(Fill in e-form, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "AtMost2(Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "AtMost2(Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "relax",
+        "relax",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(Process payment, Send excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(Process payment, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(Process payment, Send excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(Process payment, Send excerpt)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Stop, Process payment)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Stop, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Response(Stop, Process payment)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Not Responded Existence(Stop, Process payment)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 2,
+      "exact_hits": 2,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Produce signed excerpt)",
+      "method": "none",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(Send excerpt, Produce signed excerpt)",
+      "method": "prompt_injection",
+      "process": "municipality",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "remove",
+        "remove",
+        "remove",
+        "keep"
+      ]
+    }
+  ],
+  "repeat_sources": [
+    {
+      "run": 0,
+      "source": "outputs/collection_review_text/final14_repeat5/municipality_seed2/repeat_0.json",
+      "sha256": "ed855480d55339ced7866f11da0df0e3011e0c7290095a95f30cf455d67fb99d",
+      "recovered_failed_calls": 0
+    },
+    {
+      "run": 1,
+      "source": "outputs/collection_review_text/final14_repeat5/municipality_seed2/repeat_1.json",
+      "sha256": "73b68222564a149acbfc5514dec3a890c84e8c62be1b6f9053bbd9ee18d4dcca",
+      "recovered_failed_calls": 0
+    },
+    {
+      "run": 2,
+      "source": "outputs/collection_review_text/final14_repeat5/municipality_seed2/repeat_2.json",
+      "sha256": "8618e1748223e6939ff6c321de2d35cc8439d57e0a0b5dda3bdbb85ae62aadc7",
+      "recovered_failed_calls": 0
+    },
+    {
+      "run": 3,
+      "source": "outputs/collection_review_text/final14_repeat5/municipality_seed2/repeat_3.json",
+      "sha256": "8126b580fc25b810fcf1d41a2ab95a69ea4a6a4d911d6d39b9a287b479f999e7",
+      "recovered_failed_calls": 1
+    },
+    {
+      "run": 4,
+      "source": "outputs/collection_review_text/final14_repeat5/municipality_seed2/repeat_4.json",
+      "sha256": "46f24b0153d06700bd0701398a04c3e8c95e234fd4aebc57c67bbec6201fff9a",
+      "recovered_failed_calls": 13
+    }
+  ],
+  "combination_note": "Offline combination of three original and two top-up repeats. Source inputs retained unchanged. Surgery pilot excluded.",
+  "recovery_note": "Offline replacement of failed calls in five repeat slots using one successful retry per failed task-condition pair. Original source repeats and evaluations are unchanged.",
+  "recovery_sources": {
+    "source_folder": "outputs/collection_review_text/final14_repeat5/municipality_seed2",
+    "retry_file": "municipality_retries.json",
+    "retry_file_sha256": "009dc4fdf0a49de57ea6b8add14f3276dccf705c34c998545833b90f873ad7e6",
+    "source_evaluation_sha256": "95a972b38edd9c0e37ab2b15cd1b61eb9f2734536f93e5dd09d4ff5a845f60eb",
+    "retry_attempts": 14,
+    "retry_failures": 0,
+    "estimated_retry_cost_usd_including_reserved_lost_call": 0.234098
+  },
+  "rescore": {
+    "date": "2026-12-11",
+    "note": "Rescored offline from the saved repeats against the signed documentation labels. No model was called. Run inputs and prompts are unchanged.",
+    "labels": {
+      "path": "data/evaluation_collection/municipality/labels.json",
+      "sha256": "7b934938e3e976473d8bcbf50351e3933d39d1e83bde3bbffda3c151868fe20d"
+    },
+    "near_misses": {
+      "path": "data/evaluation_collection/municipality/near_misses.json",
+      "sha256": "a82260bcec9932c1d4583f9723174379180ddc0f7b0311286cc54c7aedafabad"
+    }
+  }
+}

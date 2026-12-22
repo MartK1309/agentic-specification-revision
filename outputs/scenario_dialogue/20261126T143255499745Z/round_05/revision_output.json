@@ -1,0 +1,19 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r5_scenario_42",
+        "r5_scenario_107"
+      ],
+      "reason": "r5_scenario_42 is rejected because a second Send payment request follows Stop, continuing beyond the stopped path. After a Stop, no further Send payment request may occur. r5_scenario_107 shows repeated Stops are allowed, so the prohibition should target later payment requests, not all later activities.",
+      "action": "add",
+      "template": "NotResponse",
+      "activities": [
+        "Stop",
+        "Send payment request"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The shown cases cover all activities and the key alternatives/orderings: mandatory start, expense-before-request, payment-information versus Stop with mutual exclusion, payment-information-before-processing, processing/excerpt/archive/send ordering, allowed repetitions of e-form, expenses, payment cycles and Stops, and the rejected restart with a payment request after Stop. The latest feedback also separates the stopped path from normal continuation.",
+  "behavior_sufficiently_shown": true
+}

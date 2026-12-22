@@ -1,0 +1,251 @@
+[
+  {
+    "request": {
+      "purpose": "Separation test for Precedence(Create a candidate account, Register for selection round) against its stricter form ChainPrecedence: show cases where other activities (e.g. Upload certificates, Upload admission test score) occur between account creation and registration, which Precedence allows but ChainPrecedence would forbid.",
+      "include_activities": [
+        "Create a candidate account",
+        "Upload certificates",
+        "Register for selection round"
+      ],
+      "ordered_activities": [
+        "Create a candidate account",
+        "Upload certificates",
+        "Register for selection round"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Receive rejection notification",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Separation test for Precedence(Upload admission test score, Enter evaluation phase) against its stricter form ChainPrecedence: because ChainResponse(Register for selection round, Enter evaluation phase) makes Register immediately precede evaluation, show score uploads earlier with Register (and possibly other steps) in between.",
+      "include_activities": [
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "ordered_activities": [
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Receive rejection notification",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Separation test for Precedence(Receive admission notification, Pre-enrol in the program) against its stricter form ChainPrecedence: show cases where Pay subscription fee (and other steps such as Upload certificates) occur between the admission notification and pre-enrolment.",
+      "include_activities": [
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "ordered_activities": [
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Receive rejection notification",
+        "Enrol in the program"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Separation test for Precedence(Upload certificates, Enrol in the program) against stricter ChainPrecedence/AlternatePrecedence: show certificates uploaded long before enrolment with notification, fee payment and pre-enrolment in between, and probe whether certificates may even come after pre-enrolment.",
+      "include_activities": [
+        "Upload certificates",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Upload certificates",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Receive rejection notification"
+      ],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore the rejection branch and minimal cases: check that a case may end after Enter evaluation phase without any notification, that no case combines Receive admission notification with a later Receive rejection notification (NotResponse), and that Pay subscription fee / Pre-enrol / Enrol are optional.",
+      "include_activities": [
+        "Receive rejection notification"
+      ],
+      "ordered_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_6",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Upload certificates"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

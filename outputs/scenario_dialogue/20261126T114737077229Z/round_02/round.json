@@ -1,0 +1,89 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_48",
+    "scenario_47",
+    "scenario_43",
+    "scenario_49",
+    "scenario_42",
+    "scenario_29",
+    "scenario_44",
+    "scenario_37",
+    "scenario_45",
+    "scenario_38",
+    "scenario_46",
+    "scenario_33",
+    "scenario_41",
+    "scenario_50",
+    "scenario_51",
+    "scenario_31"
+  ],
+  "unacceptable": 11,
+  "disagreements": 2,
+  "rule_tests_shown": [
+    "scenario_41",
+    "scenario_42",
+    "scenario_43",
+    "scenario_44",
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50",
+    "scenario_51"
+  ],
+  "untested_rules_after": [
+    "Precedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_42"
+      ],
+      "reason": "The expert accepted a case that ends after pre-enrolment with no enrolment, so pre-enrolment must not oblige a later enrolment. Precedence(Pre-enrol, Enrol) already forbids enrolment without prior pre-enrolment (r2_scenario_48), so no weaker replacement is added.",
+      "action": "remove",
+      "template": "Response",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "constraint": "Response(Pre-enrol in the program, Enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_38"
+      ],
+      "reason": "A rejection notification before any evaluation phase was rejected as lacking the required prior evaluation; no current rule constrains the rejection notification.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "constraint": "Precedence(Enter evaluation phase, Receive rejection notification)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "Init(Create a candidate account)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The rejection branch is barely explored: the only rejection case also contains an admission notification, so it is unknown whether rejection and admission may coexist, whether rejection may occur with no later admission, and whether rejection is compatible with later pre-enrolment/enrolment. The newly added rejection-precedence rule also still needs confirmation, and the admission-precedes-enrolment rule has never been tested by a case lacking that link.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,330 @@
+[
+  {
+    "request": {
+      "purpose": "Separate RespondedExistence(Send payment request, Determine administrative expenses) from stricter Response: show Determine administrative expenses only before Send payment request, with no later Determine.",
+      "include_activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "ordered_activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Determine administrative expenses",
+            "Fill in e-form",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Determine administrative expenses",
+            "Fill in e-form",
+            "Send payment request",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Determine administrative expenses",
+            "Fill in e-form",
+            "Archive",
+            "Send payment request"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Separate RespondedExistence(Produce signed excerpt, Archive) from stricter Response: show Archive before Produce signed excerpt only, with no later Archive.",
+      "include_activities": [
+        "Archive",
+        "Produce signed excerpt"
+      ],
+      "ordered_activities": [
+        "Archive",
+        "Produce signed excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_6",
+          "activities": [
+            "Fill in e-form",
+            "Archive",
+            "Produce signed excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "Archive",
+            "Produce signed excerpt",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "Archive",
+            "Fill in e-form",
+            "Produce signed excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "Archive",
+            "Fill in e-form",
+            "Produce signed excerpt",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "Archive",
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Produce signed excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Fill in payment information",
+        "Process payment",
+        "Send excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Separate Existence(Fill in e-form) from stricter AtMostOnce or Init forms: Fill in e-form occurs twice, with other events around it, testing repetition and possible non-initial occurrence.",
+      "include_activities": [
+        "Fill in e-form"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Fill in e-form"
+      ],
+      "minimum_events": 3,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Fill in payment information",
+        "Process payment",
+        "Send excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore a complete case containing every activity, including Stop, to see overall ordering and where Stop can appear relative to payment, excerpt and archive activities.",
+      "include_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Stop"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": 9,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_12",
+          "activities": [
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Stop",
+            "Fill in e-form",
+            "Send excerpt",
+            "Process payment",
+            "Fill in payment information",
+            "Produce signed excerpt",
+            "Archive",
+            "Send payment request",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Separate RespondedExistence/Response from stricter ChainResponse for Send payment request to Determine administrative expenses: place Fill in payment information between them so the response is not immediate.",
+      "include_activities": [
+        "Send payment request",
+        "Fill in payment information",
+        "Determine administrative expenses"
+      ],
+      "ordered_activities": [
+        "Send payment request",
+        "Fill in payment information",
+        "Determine administrative expenses"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_13",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "Send payment request",
+            "Fill in payment information",
+            "Determine administrative expenses",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_16",
+          "activities": [
+            "Send payment request",
+            "Fill in e-form",
+            "Fill in payment information",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

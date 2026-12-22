@@ -1,0 +1,104 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_86",
+    "scenario_96",
+    "scenario_95",
+    "scenario_98",
+    "scenario_97",
+    "scenario_77",
+    "scenario_91",
+    "scenario_80",
+    "scenario_65",
+    "scenario_100",
+    "scenario_99",
+    "scenario_90",
+    "scenario_70",
+    "scenario_93",
+    "scenario_94",
+    "scenario_92"
+  ],
+  "unacceptable": 11,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_90",
+    "scenario_91",
+    "scenario_92",
+    "scenario_93",
+    "scenario_94",
+    "scenario_95",
+    "scenario_96",
+    "scenario_97",
+    "scenario_98",
+    "scenario_99",
+    "scenario_100"
+  ],
+  "untested_rules_after": [
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Stop)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_90"
+      ],
+      "reason": "The expert rejects 'Fill in e-form, Stop' because 'Stopping requires a prior payment request'. No current rule links Stop to Send payment request, so Stop must be allowed only after a prior payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Stop"
+      ],
+      "constraint": "Precedence(Send payment request, Stop)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_46",
+        "r3_scenario_90"
+      ],
+      "reason": "Stop excludes Fill in payment information, which Process payment requires beforehand, so requiring Process payment in every case makes every Stop case impossible. Remove the unconditional existence so the Stop branch stays satisfiable.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ],
+      "constraint": "Existence(Process payment)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Produce signed excerpt, Archive)",
+    "NotResponse(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Choice(Fill in payment information, Stop)",
+    "Response(Produce signed excerpt, Archive)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Send payment request, Stop)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No. The Stop alternative has never been validated: no accepted case contains Stop, and the new Precedence(Send payment request, Stop) plus the removal of Existence(Process payment) open a Stop termination path (e.g. Fill in e-form, Send payment request, Stop) that still needs expert confirmation. Some rules also lack a separating case, notably the repetition/ordering behaviour around Stop and whether Determine administrative expenses must precede Stop. Regarding the flagged contradiction r2_scenario_57 (Fill in payment information with no request), I deliberately kept Precedence(Send payment request, Fill in payment information): weakening it would either forbid the latest accepted case r3_scenario_86 (explicitly permitted trailing payment request) or re-admit rejected r3_scenario_98 and r2_scenario_41/51/36, so a new round should clarify that ordering.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_57",
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

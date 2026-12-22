@@ -1,0 +1,54 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_119",
+    "scenario_124",
+    "scenario_118",
+    "scenario_105",
+    "scenario_110",
+    "scenario_101"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_124"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Produce signed excerpt, Archive)",
+    "NotResponse(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Choice(Fill in payment information, Stop)",
+    "Response(Produce signed excerpt, Archive)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Send payment request, Stop)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Round-4 feedback requires no change: the five accepted cases (119, 118, 105, 110, 101) are all permitted by the current rules, and rejected case 124 (e-form, Stop, Send payment request) is already blocked by Precedence(Send payment request, Stop), so no rule needs editing. The one standing contradiction is r2_scenario_57 (accepted yet forbidden because it fills in payment information with no prior payment request). I deliberately do not loosen Precedence(Send payment request, Fill in payment information): the cases that motivated it (51, 41, 36, 98) explicitly say providing payment information requires a prior payment request, so 57 contradicts that repeated requirement and looks like an oversight; and the only available weakening, NotPrecedence(Fill in payment information, Send payment request), would instead forbid the deliberately accepted r3_scenario_86 (request, ...info..., ...repeated request). Since no template can allow both 57 and 86 while still blocking info-before-request, changing would merely swap one accepted-but-forbidden case for another. Behavior is not yet sufficiently shown: one decisive case containing Fill in payment information but no Send payment request anywhere (otherwise fully conformant) would confirm whether a prior request is truly mandatory, resolving the 57-vs-86 tension.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_57",
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

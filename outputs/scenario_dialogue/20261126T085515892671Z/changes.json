@@ -1,0 +1,144 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_1",
+      "r1_scenario_22"
+    ],
+    "reason": "Expert states a risk check must precede each X-ray; the repeated X-ray in r1_scenario_1 is accepted by plain Precedence. AlternatePrecedence requires a fresh risk check since the previous X-ray, so the old form is replaced rather than supplemented.",
+    "action": "change",
+    "current_template": "Precedence",
+    "current_activities": [
+      "check X ray risk",
+      "perform X ray"
+    ],
+    "new_template": "AlternatePrecedence",
+    "new_activities": [
+      "check X ray risk",
+      "perform X ray"
+    ],
+    "replaced_constraint": "Precedence(check X ray risk, perform X ray)",
+    "constraint": "AlternatePrecedence(check X ray risk, perform X ray)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11",
+      "r1_scenario_17",
+      "r1_scenario_22",
+      "r1_scenario_24",
+      "r1_scenario_1",
+      "r1_scenario_6"
+    ],
+    "reason": "Every rejected case is faulted for not beginning with patient examination (r1_scenario_17 even has no examination at all), so each case must start with examine patient.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "examine patient"
+    ],
+    "constraint": "Init(examine patient)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_6",
+      "r1_scenario_23"
+    ],
+    "reason": "Expert: a cast is applied before any X-ray but cast application requires a prior X-ray, so the X-ray must have occurred before apply cast.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "perform X ray",
+      "apply cast"
+    ],
+    "constraint": "Precedence(perform X ray, apply cast)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_14"
+    ],
+    "reason": "Expert rejects repositioning before any X-ray, so perform reposition can only occur after an X-ray has occurred.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "constraint": "Precedence(perform X ray, perform reposition)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_24"
+    ],
+    "reason": "Expert rejects surgery occurring without a prior X-ray, so perform surgery can only occur after an X-ray has occurred.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "perform X ray",
+      "perform surgery"
+    ],
+    "constraint": "Precedence(perform X ray, perform surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11",
+      "r1_scenario_24"
+    ],
+    "reason": "Expert requires every surgery to be followed later by a rehabilitation prescription; the current RespondedExistence only needs a rehabilitation somewhere, so it is strengthened to Response on the same activities.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "perform surgery",
+      "prescribe rehabilitation"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "perform surgery",
+      "prescribe rehabilitation"
+    ],
+    "replaced_constraint": "RespondedExistence(perform surgery, prescribe rehabilitation)",
+    "constraint": "Response(perform surgery, prescribe rehabilitation)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23",
+      "r1_scenario_14"
+    ],
+    "reason": "Expert requires that an applied cast is removed later, so every apply cast must be followed by remove cast.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "apply cast",
+      "remove cast"
+    ],
+    "constraint": "Response(apply cast, remove cast)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_14"
+    ],
+    "reason": "Expert rejects cast removal before any cast application, so remove cast can only occur after apply cast has occurred.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "apply cast",
+      "remove cast"
+    ],
+    "constraint": "Precedence(apply cast, remove cast)",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_107",
+    "scenario_102",
+    "scenario_37",
+    "scenario_116",
+    "scenario_112",
+    "scenario_115"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_116"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Create a candidate account)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All six latest feedback items are consistent with the current specification, so no constraint is added, removed, or changed. The accepted cases still permitted (107 double score upload, 102 stopping after score, 112 double certificate upload, 37 full path, 115 rejection-before-admission) are all allowed, and the sole rejected case (116 admission-then-rejection) is already forbidden by NotResponse(admission,rejection). Rule-by-rule, every constraint is separated from its stricter form by an accepted case (e.g., 72 for Create->Register, 91 for Score->Eval, 38 for Reg->Eval, 37 for Admission->Pre-enrol/Enrol, Cert->Enrol, 76 for Eval->Rejection) or has no stricter applicable form (Init, ChainResponse, NotResponse), with Precedence(Pay->Pre-enrol) subsumed by ChainResponse(Pay->Pre-enrol). All ten activities appear in the shown cases, and additional rounds would add little new behavior.",
+  "contradicted_judgments": []
+}

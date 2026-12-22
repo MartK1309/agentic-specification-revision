@@ -1,0 +1,37 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_86",
+    "scenario_89",
+    "scenario_77",
+    "scenario_83",
+    "scenario_80"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "Response(program admission, counseling)",
+    "Response(end surgery, multimodal analgesia)",
+    "Init(program admission)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All five latest cases (86, 89, 77, 83, 80) were accepted and are consistent with the current specification, and no earlier accepted case is contradicted, so no edit is warranted. Checking each rule against stricter forms: Response(admission,counseling) is separated from AlternateResponse by r2_scenario_39; the four Response(end surgery,\u00b7) rules by r3_scenario_67 (first end's follow-ups come after a second end); RespondedExistence(start surgery, antibiotic prophylaxis) from Response by r4_scenario_86 (no new dose for the second start); and the four Precedence(\u00b7, start surgery) rules from Alternate/ChainPrecedence by r4_scenario_86/77/83/80 (one earlier occurrence covers two starts). However, Response(start surgery, normovolemia), Response(start surgery, ponv), Response(start surgery, laparoscopy) and Response(laparoscopy, end surgery) have not been separated from AlternateResponse: every accepted multi-surgery case gave each start/laparoscopy its own occurrence, so it is still untested whether a single shared occurrence may serve two closely spaced starts or laparoscopies. That behavior is worth one more round, so the behavior is not yet sufficiently shown.",
+  "contradicted_judgments": []
+}

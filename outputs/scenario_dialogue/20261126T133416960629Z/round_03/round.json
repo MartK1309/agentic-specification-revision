@@ -1,0 +1,108 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_80",
+    "scenario_78",
+    "scenario_74",
+    "scenario_79",
+    "scenario_82",
+    "scenario_63",
+    "scenario_71",
+    "scenario_65",
+    "scenario_75",
+    "scenario_81",
+    "scenario_73",
+    "scenario_67",
+    "scenario_76",
+    "scenario_77",
+    "scenario_69"
+  ],
+  "unacceptable": 13,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_73",
+    "scenario_74",
+    "scenario_75",
+    "scenario_76",
+    "scenario_77",
+    "scenario_78",
+    "scenario_79",
+    "scenario_80",
+    "scenario_81",
+    "scenario_82"
+  ],
+  "untested_rules_after": [
+    "Init(Fill in e-form)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_80",
+        "r3_scenario_78",
+        "r3_scenario_79",
+        "r3_scenario_63",
+        "r3_scenario_71",
+        "r3_scenario_65",
+        "r3_scenario_76",
+        "r3_scenario_77"
+      ],
+      "reason": "These rejections state that stopping the payment procedure occurred with no payment request sent beforehand, and that stopping requires a prior payment request. The current spec has no such ordering, so Stop must be preceded by Send payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Stop"
+      ],
+      "constraint": "Precedence(Send payment request, Stop)"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_80",
+        "r3_scenario_78",
+        "r3_scenario_82",
+        "r3_scenario_63",
+        "r3_scenario_71",
+        "r3_scenario_65",
+        "r3_scenario_76",
+        "r3_scenario_77"
+      ],
+      "reason": "These rejections state that payment was processed without payment information ever being filled in, and that processing requires the information to have been provided already. The current spec lacks this ordering, so Process payment must be preceded by Fill in payment information.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Precedence(Fill in payment information, Process payment)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not sufficient yet. All Stop-containing scenarios shown so far are rejected, so no acceptable case demonstrates the valid Stop path (a Stop occurring after a legitimate payment request, without payment information). With the new Precedence(Send payment request, Stop) and Precedence(Fill in payment information, Process payment) rules, we still need to confirm a Stop path is acceptable and explore whether anything may/must occur after Stop. The other rules (Init, Choice, NotCoExistence, the Determine/Send, Process/Produce, Produce/Archive/Send orderings, and the payment-info precedences/responses) are separated from stricter forms by previous rejected and accepted cases.",
+  "contradicted_judgments": []
+}

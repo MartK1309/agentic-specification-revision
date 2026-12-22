@@ -1,0 +1,131 @@
+{
+  "note": "Offline only. Not shown to either agent.",
+  "revisions": [
+    {
+      "after_round": 0,
+      "satisfiable": true,
+      "sound": false,
+      "complete": false,
+      "equivalent": false,
+      "shortest_case_model_allows_gold_forbids": [],
+      "shortest_case_gold_allows_model_forbids": [
+        "program admission",
+        "program admission",
+        "counseling"
+      ],
+      "gold_total": 14,
+      "gold_forced": 1,
+      "gold_missing": [
+        "Init(program admission)",
+        "Response(program admission, counseling)",
+        "Precedence(counseling, start surgery)",
+        "Precedence(carbohydrate loading, start surgery)",
+        "Precedence(thromboprophylaxis, start surgery)",
+        "Precedence(antibiotic prophylaxis, start surgery)",
+        "Response(start surgery, normovolemia)",
+        "Response(start surgery, ponv)",
+        "Response(start surgery, laparoscopy)",
+        "Response(laparoscopy, end surgery)",
+        "Response(end surgery, multimodal analgesia)",
+        "Response(end surgery, nasogastric tube removal)",
+        "Response(end surgery, early catheter removal)"
+      ],
+      "outside_gold": [
+        "ChainResponse(end surgery, early mobilization)",
+        "AtMost1(program admission)",
+        "NotResponse(end surgery, start surgery)"
+      ],
+      "outside_gold_but_forced_with_flagged": [],
+      "flagged_total": 7,
+      "flagged_in_model": [],
+      "flagged_recommended": [],
+      "set_overlap": {
+        "rules": 6,
+        "gold_rules": 14,
+        "shared": 0,
+        "jaccard": 0.0,
+        "sorensen_dice": 0.0,
+        "meet_min": 0.0
+      },
+      "rules": [
+        "RespondedExistence(program admission, counseling)",
+        "RespondedExistence(start surgery, antibiotic prophylaxis)",
+        "RespondedExistence(end surgery, multimodal analgesia)",
+        "ChainResponse(end surgery, early mobilization)",
+        "AtMost1(program admission)",
+        "NotResponse(end surgery, start surgery)"
+      ],
+      "equivalent_with_flagged_in_model": false
+    },
+    {
+      "after_round": 1,
+      "satisfiable": true,
+      "sound": false,
+      "complete": false,
+      "equivalent": false,
+      "shortest_case_model_allows_gold_forbids": [
+        "program admission",
+        "counseling",
+        "laparoscopy"
+      ],
+      "shortest_case_gold_allows_model_forbids": [
+        "program admission",
+        "program admission",
+        "counseling"
+      ],
+      "gold_total": 14,
+      "gold_forced": 13,
+      "gold_missing": [
+        "Response(laparoscopy, end surgery)"
+      ],
+      "outside_gold": [
+        "ChainResponse(end surgery, early mobilization)",
+        "AtMost1(program admission)",
+        "NotResponse(end surgery, start surgery)",
+        "ChainResponse(program admission, counseling)"
+      ],
+      "outside_gold_but_forced_with_flagged": [],
+      "flagged_total": 7,
+      "flagged_in_model": [],
+      "flagged_recommended": [],
+      "set_overlap": {
+        "rules": 17,
+        "gold_rules": 14,
+        "shared": 11,
+        "jaccard": 0.55,
+        "sorensen_dice": 0.7096774193548387,
+        "meet_min": 0.7857142857142857
+      },
+      "rules": [
+        "RespondedExistence(start surgery, antibiotic prophylaxis)",
+        "ChainResponse(end surgery, early mobilization)",
+        "AtMost1(program admission)",
+        "NotResponse(end surgery, start surgery)",
+        "Init(program admission)",
+        "ChainResponse(program admission, counseling)",
+        "Precedence(counseling, start surgery)",
+        "Precedence(carbohydrate loading, start surgery)",
+        "Precedence(thromboprophylaxis, start surgery)",
+        "Precedence(antibiotic prophylaxis, start surgery)",
+        "Response(start surgery, normovolemia)",
+        "Response(start surgery, ponv)",
+        "Response(start surgery, laparoscopy)",
+        "Response(start surgery, end surgery)",
+        "Response(end surgery, multimodal analgesia)",
+        "Response(end surgery, nasogastric tube removal)",
+        "Response(end surgery, early catheter removal)"
+      ],
+      "equivalent_with_flagged_in_model": false
+    }
+  ],
+  "flagged_rules": [
+    "Precedence(preanesthesia, start surgery)",
+    "Precedence(fasting, start surgery)",
+    "Precedence(bowel preparation, start surgery)",
+    "Response(start surgery, abdominal drainage)",
+    "Response(start surgery, normothermia)",
+    "Response(end surgery, gut stimulation)",
+    "Response(end surgery, audit)"
+  ],
+  "expert_errors": []
+}

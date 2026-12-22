@@ -1,0 +1,64 @@
+{
+  "round": 10,
+  "scenarios": [
+    "scenario_210",
+    "scenario_205",
+    "scenario_60",
+    "scenario_109",
+    "scenario_176"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Create a candidate account)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Round-10 feedback (r10_210, r10_205, r10_60, r10_109, r10_176) is all acceptable and already permitted by the current specification, so no edit is warranted from it. The two contradictions are irreconcilable artifacts, not fixable gaps: (1) r3_scenario_58's trailing registration conflicts directly with r5_scenario_119/r5_scenario_102/r4_scenario_88; no template distinguishes a case with more registrations ending unevaluated from one with fewer, so weakening AlternateResponse (Register, Enter evaluation) to admit r3_58 would wrongly accept three cases the expert rejected. I keep the rule, favoring the three later, consistent rejections. (2) r3_scenario_64 cannot be forbidden without also forbidding the accepted r8_scenario_173 (same ordering), and its own explanation states no requirement is violated, so it is a labelling artifact. Every remaining rule is separated from its stricter forms by at least one shown case (e.g., ChainResponse(pay,preenrol) vs r3_74; NotResponse vs r3_75; the three AlternatePrecedence rules vs r2_30/r3_81/r3_82; AlternateResponse vs r8_173 and r5_119). The only open point is the self-contradiction between round-3 and round-5 answers about a trailing registration, which no new scenario can resolve, so further rounds would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r3_scenario_58",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_64",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

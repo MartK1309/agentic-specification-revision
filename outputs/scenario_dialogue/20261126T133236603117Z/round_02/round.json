@@ -1,0 +1,66 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_9",
+    "scenario_45",
+    "scenario_39",
+    "scenario_54",
+    "scenario_58",
+    "scenario_35"
+  ],
+  "unacceptable": 2,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_58"
+  ],
+  "untested_rules_after": [
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_54",
+        "r2_scenario_39",
+        "r2_scenario_58"
+      ],
+      "reason": "r2_scenario_54 is rejected because a second registration occurs before any evaluation, yet Response permits it; r2_scenario_39 confirms interleaved register/eval pairs are acceptable, and r2_scenario_58 shows every registration needs a later evaluation. AlternateResponse forbids an extra registration before the pending evaluation while allowing other activities in between.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternateResponse",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "replaced_constraint": "Response(Register for selection round, Enter evaluation phase)",
+      "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All ten activities appear across accepted and rejected cases that exercise different orders, repetitions and omissions; each remaining rule is separated from its stricter variants by accepted cases (e.g., non-adjacent Register\u2013Enter evaluation, non-adjacent Enter evaluation\u2013notification, rejection before admission, certificate upload without enrolment). With the AlternateResponse fix, further rounds would add little.",
+  "contradicted_judgments": []
+}

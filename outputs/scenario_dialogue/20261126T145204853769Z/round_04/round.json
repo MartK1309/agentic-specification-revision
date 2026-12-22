@@ -1,0 +1,50 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_74",
+    "scenario_89",
+    "scenario_91",
+    "scenario_93",
+    "scenario_66",
+    "scenario_92",
+    "scenario_94",
+    "scenario_90",
+    "scenario_69",
+    "scenario_84",
+    "scenario_79"
+  ],
+  "unacceptable": 6,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_89",
+    "scenario_90",
+    "scenario_91",
+    "scenario_92",
+    "scenario_93",
+    "scenario_94"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Process payment, Produce signed excerpt)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No change is justified: all round-4 rejected cases (89,91,93,92,94,90) are already forbidden by existing rules and all accepted cases (74,66,69,84,79) satisfy them, so the specification is consistent with the latest feedback. However, not every rule is separated from its stricter form. Determine\u2192Send precedence is separated (r4_scenario_74 inserts an e-form), and the Response rules are separated by accepted repeated-activity cases, but no accepted case inserts an unrelated activity between Send payment request and Fill in payment information, between Fill in payment information and Process payment, or between Send payment request and Stop. Those separations from ChainPrecedence are still worth showing, so behavior is not yet fully demonstrated.",
+  "contradicted_judgments": []
+}

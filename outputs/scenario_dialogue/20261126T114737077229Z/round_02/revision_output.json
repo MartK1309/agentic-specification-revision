@@ -1,0 +1,30 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_42"
+      ],
+      "reason": "The expert accepted a case that ends after pre-enrolment with no enrolment, so pre-enrolment must not oblige a later enrolment. Precedence(Pre-enrol, Enrol) already forbids enrolment without prior pre-enrolment (r2_scenario_48), so no weaker replacement is added.",
+      "action": "remove",
+      "template": "Response",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_38"
+      ],
+      "reason": "A rejection notification before any evaluation phase was rejected as lacking the required prior evaluation; no current rule constrains the rejection notification.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The rejection branch is barely explored: the only rejection case also contains an admission notification, so it is unknown whether rejection and admission may coexist, whether rejection may occur with no later admission, and whether rejection is compatible with later pre-enrolment/enrolment. The newly added rejection-precedence rule also still needs confirmation, and the admission-precedes-enrolment rule has never been tested by a case lacking that link.",
+  "behavior_sufficiently_shown": false
+}

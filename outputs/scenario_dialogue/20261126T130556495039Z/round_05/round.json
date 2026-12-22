@@ -1,0 +1,37 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_126",
+    "scenario_127",
+    "scenario_132",
+    "scenario_116",
+    "scenario_138"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "AtMost1(Create a candidate account)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All five round-5 cases (126, 127, 132, 116, 138) were accepted and none is listed as forbidden by the current specification, so no constraint is shown to be too strict and no rejection justifies tightening or adding a rule. Each rule has a distinguishing accepted case: 126 shows stopping after account creation is allowed (no End needed), 132/138/64/84/107 confirm the AlternateResponse/AlternatePrecedence forms for registration-evaluation and evaluation-notification, 116 shows Precedence(admission, pre-enrol) rather than a stricter chain (payment intervenes), and 127/116 confirm certificate-before-enrol and payment-directly-before-pre-enrol. All ten activities have appeared across rounds, and behaviour is sufficiently illustrated.",
+  "contradicted_judgments": []
+}

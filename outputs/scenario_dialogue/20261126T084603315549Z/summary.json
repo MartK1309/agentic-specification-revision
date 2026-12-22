@@ -1,0 +1,178 @@
+{
+  "stop_reason": "all_judgments_agree_all_rules_tested_and_analyst_sufficient",
+  "completed_rounds": 3,
+  "rounds": [
+    {
+      "round": 1,
+      "scenarios": [
+        "scenario_35",
+        "scenario_31",
+        "scenario_1",
+        "scenario_34",
+        "scenario_27",
+        "scenario_26",
+        "scenario_16",
+        "scenario_29",
+        "scenario_28",
+        "scenario_32",
+        "scenario_21",
+        "scenario_6",
+        "scenario_33",
+        "scenario_30",
+        "scenario_11"
+      ],
+      "unacceptable": 7,
+      "disagreements": 3,
+      "rule_tests_shown": [
+        "scenario_26",
+        "scenario_27",
+        "scenario_28",
+        "scenario_29",
+        "scenario_30",
+        "scenario_31",
+        "scenario_32",
+        "scenario_33",
+        "scenario_34",
+        "scenario_35"
+      ],
+      "untested_rules_after": [
+        "Precedence(perform X ray, perform reposition)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r1_scenario_33"
+          ],
+          "reason": "Expert accepted two consecutive repositionings after one X-ray and stated repositioning may be repeated. AlternatePrecedence forbids the second reposition; Precedence keeps the required prior X-ray but permits repetition.",
+          "action": "change",
+          "current_template": "AlternatePrecedence",
+          "current_activities": [
+            "perform X ray",
+            "perform reposition"
+          ],
+          "new_template": "Precedence",
+          "new_activities": [
+            "perform X ray",
+            "perform reposition"
+          ],
+          "replaced_constraint": "AlternatePrecedence(perform X ray, perform reposition)",
+          "constraint": "Precedence(perform X ray, perform reposition)",
+          "direction": "weaker"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_34"
+          ],
+          "reason": "Expert accepted a case containing only examine patient and said no other activity is required to occur, so an X-ray must not be mandatory.",
+          "action": "remove",
+          "template": "Existence",
+          "activities": [
+            "perform X ray"
+          ],
+          "constraint": "Existence(perform X ray)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_35"
+          ],
+          "reason": "Expert accepted a case where the patient is examined again after the X-ray, saying late re-examination is permitted, so examining after an X-ray must not be forbidden.",
+          "action": "remove",
+          "template": "NotResponse",
+          "activities": [
+            "perform X ray",
+            "examine patient"
+          ],
+          "constraint": "NotResponse(perform X ray, examine patient)"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(examine patient)",
+        "AlternatePrecedence(check X ray risk, perform X ray)",
+        "Precedence(perform X ray, apply cast)",
+        "Response(apply cast, remove cast)",
+        "Precedence(apply cast, remove cast)",
+        "Precedence(perform X ray, perform surgery)",
+        "Response(perform surgery, prescribe rehabilitation)",
+        "Precedence(perform X ray, perform reposition)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "The remaining confirmed rules are supported by rejected cases (26, 27, 28, 29, 30, 31, 32), but Precedence(perform X ray, perform surgery) has not been separated from its stricter forms: every accepted case has surgery immediately after an X-ray, and no shown case has two surgeries or a surgery separated from its X-ray by another activity. Repositioning order is exercised by only one accepted case. These distinctions are worth showing, so the behavior is not yet sufficiently shown.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 2,
+      "scenarios": [
+        "scenario_46",
+        "scenario_51",
+        "scenario_41",
+        "scenario_56",
+        "scenario_60",
+        "scenario_36"
+      ],
+      "unacceptable": 1,
+      "disagreements": 0,
+      "rule_tests_shown": [
+        "scenario_60"
+      ],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(examine patient)",
+        "AlternatePrecedence(check X ray risk, perform X ray)",
+        "Precedence(perform X ray, apply cast)",
+        "Response(apply cast, remove cast)",
+        "Precedence(apply cast, remove cast)",
+        "Precedence(perform X ray, perform surgery)",
+        "Response(perform surgery, prescribe rehabilitation)",
+        "Precedence(perform X ray, perform reposition)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "All round-2 judgments are consistent with the current constraints (the five acceptable cases are permitted; r2_scenario_60, which the expert rejects, is already forbidden by Precedence(perform X ray, perform reposition)), so no edit is justified. However, behavior is not yet fully shown: the two Response rules (apply cast\u2192remove cast, perform surgery\u2192prescribe rehabilitation) have been separated from ChainResponse (r2_scenario_51) but never from AlternateResponse, since no accepted case contains two applications before a single follow-up (apply, apply, remove or surgery, surgery, rehab). Interleavings such as repositioning or further actions after a cast is applied are also unexplored and could show whether these rules must be tightened.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 3,
+      "scenarios": [
+        "scenario_61",
+        "scenario_69",
+        "scenario_74",
+        "scenario_73",
+        "scenario_65"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(examine patient)",
+        "AlternatePrecedence(check X ray risk, perform X ray)",
+        "Precedence(perform X ray, apply cast)",
+        "Response(apply cast, remove cast)",
+        "Precedence(apply cast, remove cast)",
+        "Precedence(perform X ray, perform surgery)",
+        "Response(perform surgery, prescribe rehabilitation)",
+        "Precedence(perform X ray, perform reposition)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "All five latest scenarios are acceptable and consistent with the current specification, which forbids none of them and contradicts no earlier judgment; no change is justified. Each rule has been separated from its stricter forms by shown cases: Init by rejected r1_scenario_26; AlternatePrecedence(check X ray risk, perform X ray) by r1_scenario_1 (vs Chain) and r1_scenario_27 (vs weaker Precedence); Precedence(perform X ray, apply cast) by r3_scenario_73 (vs Chain) and r3_scenario_61 (vs Alternate); Response(apply cast, remove cast) by r2_scenario_51 (vs Chain) and r3_scenario_61 (vs Alternate); Precedence(apply cast, remove cast) by r3_scenario_65 (vs Alternate); Precedence(perform X ray, perform surgery) by r3_scenario_73 (vs Chain) and r3_scenario_69 (vs Alternate); Response(perform surgery, prescribe rehabilitation) by r3_scenario_69 (vs Alternate) and r3_scenario_73 (vs Chain); Precedence(perform X ray, perform reposition) by r1_scenario_33 (vs Alternate) and r1_scenario_6 (vs Chain). All eight activities have appeared in accepted or rejected cases, and every stated rejection is respected.",
+      "contradicted_judgments": []
+    }
+  ],
+  "distinct_scenarios_shown": 26,
+  "runtime_seconds": 445.8,
+  "usage_totals": {
+    "input_tokens": 72890,
+    "output_tokens": 41040,
+    "requests": 12
+  },
+  "tokens_spent": 103174,
+  "token_limit": 2000000,
+  "estimated_dollars_at_peak_rates": 0.0711
+}

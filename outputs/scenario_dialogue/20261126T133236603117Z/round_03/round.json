@@ -1,0 +1,41 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_59",
+    "scenario_61",
+    "scenario_65",
+    "scenario_55",
+    "scenario_70",
+    "scenario_60"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_55"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "The round-3 feedback is fully consistent with the current specification: all four accepted cases (59, 61, 65, 70) are permitted, and the only case it forbids (55, consecutive registrations with no evaluation between) was judged unacceptable, so no edit is warranted. Each rule has a rejected case establishing its lower bound (e.g., 17 Init, 18 AtMost1-Create, 19 AltPrecedence-Register/Eval, 20 Precedence-score/eval, 21/22 AltPrecedence-eval/notifications, 23 NotResponse, 24 admission/pre-enrol, 25 ChainResponse-pay, 26 pay/pre-enrol, 27 AtMost1-pre-enrol, 28 pre-enrol/enrol, 29 certs/enrol, 30 AtMost1-enrol, 54/55 AlternateResponse), and wherever a stricter template exists an accepted case separates it (e.g., 16, 31, 35, 3, 1 show non-adjacent orderings). All ten activities appear across accepted and rejected cases, so no new behavior remains worth showing.",
+  "contradicted_judgments": []
+}

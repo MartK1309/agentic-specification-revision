@@ -1,0 +1,253 @@
+[
+  {
+    "request": {
+      "purpose": "Rule Existence(Fill in e-form): test the stricter form Init(Fill in e-form). Show cases where an activity occurs before Fill in e-form, so the expert can judge whether the e-form must start the case.",
+      "include_activities": [
+        "Fill in e-form",
+        "Process payment",
+        "Fill in payment information"
+      ],
+      "ordered_activities": [
+        "Process payment",
+        "Fill in e-form"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Fill in payment information",
+            "Process payment",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Determine administrative expenses",
+        "Send payment request",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule RespondedExistence(Send payment request, Determine administrative expenses): test the stricter form Response(Determine administrative expenses, Send payment request). Show a case where administrative expenses are determined but no payment request is sent.",
+      "include_activities": [
+        "Determine administrative expenses",
+        "Fill in payment information"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Fill in payment information",
+            "Fill in e-form",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Fill in payment information"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Send payment request",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule RespondedExistence(Send payment request, Determine administrative expenses): test the stricter form Precedence(Determine administrative expenses, Send payment request). Show Send payment request occurring before Determine administrative expenses.",
+      "include_activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "ordered_activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_6",
+          "activities": [
+            "Send payment request",
+            "Determine administrative expenses",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "Send payment request",
+            "Fill in e-form",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule RespondedExistence(Produce signed excerpt, Archive): test the stricter form Response(Archive, Produce signed excerpt). Show Archive occurring without Produce signed excerpt, and also cover Send excerpt and Stop.",
+      "include_activities": [
+        "Archive",
+        "Send excerpt",
+        "Stop"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_8",
+          "activities": [
+            "Fill in e-form",
+            "Send excerpt",
+            "Stop",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "Fill in e-form",
+            "Send excerpt",
+            "Archive",
+            "Stop"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Produce signed excerpt"
+      ],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule RespondedExistence(Produce signed excerpt, Archive): test the stricter form Precedence(Produce signed excerpt, Archive). Show Archive occurring before Produce signed excerpt.",
+      "include_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "ordered_activities": [
+        "Archive",
+        "Produce signed excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "Fill in e-form",
+            "Archive",
+            "Produce signed excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "Archive",
+            "Produce signed excerpt",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_13",
+          "activities": [
+            "Archive",
+            "Fill in e-form",
+            "Produce signed excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

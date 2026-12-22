@@ -1,0 +1,252 @@
+[
+  {
+    "request": {
+      "purpose": "Rule Response(program admission, counseling) tested against the stricter ChainResponse(program admission, counseling): place another preparation step (fasting) between admission and counseling. Response permits this, but immediate succession would forbid it.",
+      "include_activities": [],
+      "ordered_activities": [
+        "program admission",
+        "fasting",
+        "counseling"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_28",
+          "activities": [
+            "program admission",
+            "fasting",
+            "counseling"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_29",
+          "activities": [
+            "program admission",
+            "fasting",
+            "counseling",
+            "carbohydrate loading"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule Response(start surgery, normovolemia) tested against the stricter ChainResponse(start surgery, normovolemia): force ponv between start surgery and normovolemia so normovolemia is not the immediate successor. Response permits this; immediate succession would forbid it.",
+      "include_activities": [],
+      "ordered_activities": [
+        "start surgery",
+        "ponv",
+        "normovolemia"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_30",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "counseling",
+            "start surgery",
+            "ponv",
+            "normovolemia",
+            "laparoscopy"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_31",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "counseling",
+            "start surgery",
+            "ponv",
+            "laparoscopy",
+            "normovolemia"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule Precedence(counseling, start surgery) tested against the stricter AlternatePrecedence(counseling, start surgery): a second start surgery occurs without a new counseling between the two starts. Precedence permits it; AlternatePrecedence would forbid it.",
+      "include_activities": [],
+      "ordered_activities": [
+        "counseling",
+        "start surgery",
+        "start surgery"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_32",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "counseling",
+            "start surgery",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "ponv"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_33",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "counseling",
+            "start surgery",
+            "start surgery",
+            "laparoscopy",
+            "ponv",
+            "normovolemia"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule Response(start surgery, laparoscopy) tested against the stricter ChainResponse(start surgery, laparoscopy): force normovolemia between start surgery and laparoscopy so laparoscopy is not the immediate successor. Response permits this; immediate succession would forbid it.",
+      "include_activities": [],
+      "ordered_activities": [
+        "start surgery",
+        "normovolemia",
+        "laparoscopy"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_34",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "counseling",
+            "start surgery",
+            "normovolemia",
+            "laparoscopy",
+            "ponv"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_35",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "counseling",
+            "start surgery",
+            "normovolemia",
+            "ponv",
+            "laparoscopy"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rules Precedence(carbohydrate loading, start surgery), Precedence(thromboprophylaxis, start surgery) and Precedence(antibiotic prophylaxis, start surgery) tested against the stricter AlternatePrecedence forms: a second start surgery occurs after a fresh counseling but without repeating carbohydrate loading, thromboprophylaxis or antibiotic prophylaxis. Plain Precedence permits this; AlternatePrecedence would forbid it.",
+      "include_activities": [],
+      "ordered_activities": [
+        "start surgery",
+        "counseling",
+        "start surgery"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_36",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "counseling",
+            "start surgery",
+            "counseling",
+            "start surgery",
+            "laparoscopy",
+            "normovolemia",
+            "ponv"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_37",
+          "activities": [
+            "program admission",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "antibiotic prophylaxis",
+            "counseling",
+            "start surgery",
+            "counseling",
+            "start surgery",
+            "laparoscopy",
+            "ponv",
+            "normovolemia"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

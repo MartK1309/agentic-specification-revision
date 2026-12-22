@@ -1,0 +1,61 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_25",
+        "r2_scenario_27",
+        "r2_scenario_31"
+      ],
+      "reason": "Expert rejects cases where payment is processed before any payment information is filled (scenario_25 first Process before Fill; 27/31 process with no fill). Processing must have a prior Fill in payment information.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_29",
+        "r2_scenario_30",
+        "r2_scenario_32"
+      ],
+      "reason": "Expert rejects cases that fill payment information but never process payment afterward. Every Fill in payment information must eventually be followed by Process payment.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_14",
+        "r2_scenario_27",
+        "r2_scenario_28",
+        "r2_scenario_31"
+      ],
+      "reason": "Expert says stopping the procedure requires a prior payment request. Stop may only occur if Send payment request has already happened.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_28"
+      ],
+      "reason": "Expert rejects sending the excerpt before it is produced. Send excerpt requires a prior Produce signed excerpt.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The shown cases cover the main happy path (scenario_9/15/20) and several violations, but the new rules (Stop requiring a prior payment request; Fill requiring eventual Process; Produce before Send) have not been probed at their boundaries. In particular, no acceptable case yet shows a legal stop path (e.g., e-form, determine expenses, send request, stop) or a repeated send/precedence order, so additional rounds could distinguish whether these are the correct forms.",
+  "behavior_sufficiently_shown": false
+}

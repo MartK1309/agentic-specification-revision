@@ -1,0 +1,46 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_90",
+    "scenario_94",
+    "scenario_113",
+    "scenario_114",
+    "scenario_115",
+    "scenario_112",
+    "scenario_89",
+    "scenario_110",
+    "scenario_99"
+  ],
+  "unacceptable": 4,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_112",
+    "scenario_113",
+    "scenario_114",
+    "scenario_115"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Existence(Process payment)",
+    "NotResponse(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "NotCoExistence(Stop, Fill in payment information)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Fill in payment information, Process payment)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No change is supported by the round-4 feedback: the four rejected cases (112, 113, 114, 115) are all already excluded by existing constraints (Precedence(Fill in payment information, Process payment), Response(Produce signed excerpt, Archive), Response(Fill in payment information, Process payment), and NotCoExistence(Stop, Fill in payment information)), and the five accepted cases (89, 90, 94, 99, 110) are all still permitted, consistent with the empty contradicted-judgment list. So the specification remains as is. However, the behavior is not yet fully shown: the activity Stop has appeared only in rejected scenarios, and the only stopped path the current rules still allow (e-form -> Determine administrative expenses -> Send payment request -> Stop, with no payment information) has never been confirmed acceptable. That valid termination path for Stop is worth showing in a further round.",
+  "contradicted_judgments": []
+}

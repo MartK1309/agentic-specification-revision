@@ -1,0 +1,18 @@
+[tool.ruff.lint]
+# Scripts put sys.path.insert before their imports so they run directly.
+ignore = ["E402"]
+extend-select = ["I"]
+
+[tool.ruff.lint.isort]
+# imports sit in one block with no blank lines between groups; run `ruff check --select I --fix <path>`
+known-first-party = ["src"]
+lines-after-imports = 1
+no-lines-before = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[tool.pyright]
+# basedpyright defaults to its strictest mode; standard matches the pyright check this repo passes
+typeCheckingMode = "standard"
+extraPaths = [".", "third_party/scenario_generator"]
+venvPath = "."
+venv = ".venv"
+exclude = ["**/__pycache__", "**/.*", "outputs"]

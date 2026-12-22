@@ -1,0 +1,58 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_63",
+    "scenario_95",
+    "scenario_68",
+    "scenario_89",
+    "scenario_77",
+    "scenario_84",
+    "scenario_54"
+  ],
+  "unacceptable": 3,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_63",
+    "scenario_68"
+  ],
+  "untested_rules_after": [
+    "AtMost1(Create a candidate account)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_77"
+      ],
+      "reason": "Expert rejected a case where the candidate account is created twice, stating the account may be created only once. Init only forces the start activity but allows repetition, so an AtMost1 rule is needed. This resolves the contradicted judgment r4_scenario_77.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ],
+      "constraint": "AtMost1(Create a candidate account)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Create a candidate account)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Each rule is separated from its stricter forms by accepted cases (e.g., r2_scenario_42 and r2_scenario_31 separate ChainPrecedence rules; r3_scenario_58 and r3_scenario_73 separate Chain forms; r3_scenario_73 and r4_scenario_95 require alternate strength; r4_scenario_89 confirms multiple rounds; r3_scenario_73 and r4_scenario_95 separate chain from alternate for notification rules), while Init and the AtMost1 rules have no stricter form. r2_scenario_44/r2_scenario_45 show AtMost1 violations, and r2_scenario_42 shows pre-enrolment may end a case. The newly added AtMost1(Create) is directly validated by rejected r4_scenario_77 and has no stricter form. No remaining behavior needs further scenarios.",
+  "contradicted_judgments": []
+}

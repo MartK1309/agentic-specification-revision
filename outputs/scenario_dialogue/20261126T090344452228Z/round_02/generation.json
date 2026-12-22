@@ -1,0 +1,362 @@
+[
+  {
+    "request": {
+      "purpose": "Test rule Precedence(perform X ray, apply cast) against its stricter form ChainPrecedence: show an X-ray and a later cast application with another examination in between (cast later removed), so the case is valid only if adjacency is not required.",
+      "include_activities": [],
+      "ordered_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "examine patient",
+        "apply cast",
+        "remove cast"
+      ],
+      "minimum_events": 6,
+      "planner": "topk",
+      "plan_count": 4,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_51",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "apply cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_52",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "apply cast",
+            "examine patient",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_53",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "apply cast",
+            "check X ray risk",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_54",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "apply cast",
+            "prescribe rehabilitation",
+            "remove cast"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Precedence(perform X ray, perform surgery) against its stricter form ChainPrecedence: show X-ray, then repositioning, then surgery, then rehabilitation, so surgery is not immediately preceded by the X-ray.",
+      "include_activities": [],
+      "ordered_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform reposition",
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "minimum_events": 6,
+      "planner": "topk",
+      "plan_count": 4,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_55",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_56",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform surgery",
+            "examine patient",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_57",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform surgery",
+            "check X ray risk",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_58",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform surgery",
+            "prescribe rehabilitation",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Precedence(perform X ray, perform reposition) against its stricter form ChainPrecedence: show an X-ray, then a repeated examination, then repositioning, so repositioning is not immediately preceded by the X-ray.",
+      "include_activities": [],
+      "ordered_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "examine patient",
+        "perform reposition"
+      ],
+      "minimum_events": 5,
+      "planner": "topk",
+      "plan_count": 4,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_59",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "perform reposition"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_60",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "examine patient",
+            "perform reposition"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_61",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "check X ray risk",
+            "perform reposition"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_62",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "perform reposition",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Precedence(apply cast, remove cast) against its stricter form AlternatePrecedence: show one cast application followed by two cast removals, which Precedence permits but AlternatePrecedence forbids.",
+      "include_activities": [],
+      "ordered_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "apply cast",
+        "remove cast",
+        "remove cast"
+      ],
+      "minimum_events": 6,
+      "planner": "topk",
+      "plan_count": 4,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_63",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_26",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "examine patient",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_64",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "check X ray risk",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_65",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "prescribe rehabilitation",
+            "remove cast"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule AlternatePrecedence(check X ray risk, perform X ray) against its stricter form ChainPrecedence: show a risk check, then another examination, then the X-ray, so the X-ray is not immediately preceded by the check.",
+      "include_activities": [],
+      "ordered_activities": [
+        "examine patient",
+        "check X ray risk",
+        "examine patient",
+        "perform X ray"
+      ],
+      "minimum_events": 4,
+      "planner": "topk",
+      "plan_count": 4,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_66",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_67",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "examine patient",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_68",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "prescribe rehabilitation",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_69",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "check X ray risk",
+            "perform X ray"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

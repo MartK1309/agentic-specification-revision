@@ -1,0 +1,94 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_26",
+        "r1_scenario_28",
+        "r1_scenario_30"
+      ],
+      "reason": "Cases starting with payment processing, excerpt production or payment request are rejected because they do not begin with the e-form; the accepted case begins with the e-form.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Fill in e-form"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_30",
+        "r1_scenario_28",
+        "r1_scenario_26",
+        "r1_scenario_13",
+        "r1_scenario_24",
+        "r1_scenario_4",
+        "r1_scenario_7"
+      ],
+      "reason": "Every rejection notes payment processed before payment information was filled in, and the later information does not cure earlier processing; payment information must precede processing.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_26",
+        "r1_scenario_13",
+        "r1_scenario_24",
+        "r1_scenario_7"
+      ],
+      "reason": "Rejected cases process payment and never produce a signed excerpt later; the accepted case produces the excerpt after processing.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "The expert rejects producing a signed excerpt that has no prior payment processing, so processing must already have occurred.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "The expert notes the produced excerpt is not followed by sending the excerpt; a produced excerpt must eventually be sent (consistent with the accepted case).",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29",
+        "r1_scenario_13",
+        "r1_scenario_24",
+        "r1_scenario_27",
+        "r1_scenario_30"
+      ],
+      "reason": "Rejections state the e-form has neither payment information nor a stop; each case must include at least one of filling in payment information or stopping the payment procedure.",
+      "action": "add",
+      "template": "Choice",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Only one case (r1_scenario_1) has been accepted, and several rules are not yet separated from their stricter forms: in that case Fill in payment information / Process payment and Process payment / Produce signed excerpt happen adjacently, so Precedence/Response versus ChainPrecedence/ChainResponse remains untested. More importantly, the Stop branch of the Choice rule has never been shown, so it is unresolved whether a case that stops the payment procedure (and therefore has no Process payment) is acceptable despite Existence(Process payment); repetition of Send payment request and multiple e-form fills are also untested. These are behaviors worth showing, so further rounds would add information.",
+  "behavior_sufficiently_shown": false
+}

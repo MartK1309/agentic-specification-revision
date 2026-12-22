@@ -1,0 +1,41 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_93",
+    "scenario_87",
+    "scenario_94",
+    "scenario_84",
+    "scenario_91",
+    "scenario_80",
+    "scenario_92"
+  ],
+  "unacceptable": 2,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_93",
+    "scenario_94"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All round-4 feedback is consistent with the current specification: both unacceptable cases (r4_scenario_93 via Choice(Fill in payment information, Stop); r4_scenario_94 via NotCoExistence(Fill in payment information, Stop)) are correctly forbidden, and all acceptable cases (r4_scenario_84/87/80/91/92) are permitted, including repeated send/produce/Stop and both archive-before-send and send-before-archive. No editing is justified. However, sufficiency is not met: for several Precedence rules the consequent has only been seen immediately after its prerequisite, so they are not yet distinguished from stricter ChainPrecedence forms \u2014 Precedence(Determine administrative expenses, Send payment request), Precedence(Send payment request, Fill in payment information), Precedence(Send payment request, Stop), and Precedence(Fill in payment information, Process payment). Interleaving cases and Stop combined with excerpt-side activities remain worth showing, so further rounds would add value.",
+  "contradicted_judgments": []
+}

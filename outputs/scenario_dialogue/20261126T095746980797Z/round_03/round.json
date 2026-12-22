@@ -1,0 +1,101 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_94",
+    "scenario_85",
+    "scenario_92",
+    "scenario_91",
+    "scenario_101",
+    "scenario_102",
+    "scenario_81",
+    "scenario_98",
+    "scenario_71",
+    "scenario_76",
+    "scenario_99",
+    "scenario_96",
+    "scenario_104",
+    "scenario_95",
+    "scenario_100",
+    "scenario_97",
+    "scenario_86",
+    "scenario_103",
+    "scenario_93"
+  ],
+  "unacceptable": 12,
+  "disagreements": 2,
+  "rule_tests_shown": [
+    "scenario_91",
+    "scenario_92",
+    "scenario_93",
+    "scenario_94",
+    "scenario_95",
+    "scenario_96",
+    "scenario_97",
+    "scenario_98",
+    "scenario_99",
+    "scenario_100",
+    "scenario_101",
+    "scenario_102",
+    "scenario_103",
+    "scenario_104"
+  ],
+  "untested_rules_after": [
+    "Response(end surgery, early mobilization)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_91"
+      ],
+      "reason": "Expert accepts r3_scenario_91, where end surgery is followed later by early mobilization but not immediately (nasogastric tube removal, catheter removal and multimodal analgesia come first). ChainResponse forbids this accepted case, so the immediate-succession requirement must be weakened to eventual succession on the same activities.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+      "constraint": "Response(end surgery, early mobilization)",
+      "direction": "weaker"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_92"
+      ],
+      "reason": "Expert accepts r3_scenario_92, in which an end surgery is followed by a further start surgery later in the same case. NotResponse(end surgery, start surgery) forbids this accepted case, so the negative succession rule must be removed; no rejected case depends on it (all other rejections are explained by Init, the Precedence rules, or the post-end Response rules).",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ],
+      "constraint": "NotResponse(end surgery, start surgery)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Response(program admission, counseling)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Init(program admission)",
+    "Response(laparoscopy, end surgery)",
+    "Response(end surgery, early mobilization)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Every rule in the current specification is now separated from its stricter form by a shown case, or has no stricter form: Init(program admission) and Response(laparoscopy, end surgery) are pinned by rejected r3_103 and rejected r3_104; the four Precedence rules before start surgery are separated from chain forms by accepted r3_76/r3_85 (counseling, carbohydrate loading, thromboprophylaxis or antibiotic not immediately before start), and the repeated rejections of wrong-order cases (r3_93, r3_95, r3_96, r3_97) confirm them; Response(start surgery, normovolemia/ponv/laparoscopy) are separated from chain forms by accepted r3_81 and by rejected r3_98, r3_99, r3_100 showing the ordering is genuinely required; Response(end surgery, multimodal analgesia/NG removal/catheter removal) are separated from chain forms by accepted r3_81/r3_85 and confirmed by rejected r3_94, r3_101, r3_102; Response(program admission, counseling) is separated from a chain form by accepted r2_39. The remaining activities (fasting, preanesthesia, bowel preparation, normothermia, abdominal drainage, gut stimulation, audit) have been shown both present and absent and the expert already commented they are optional extras. The two residual conflicts (r3_91, r3_92) are exactly the over-strict rules being repaired here, so further rounds would add little.",
+  "contradicted_judgments": []
+}

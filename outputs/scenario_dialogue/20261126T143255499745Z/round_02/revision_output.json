@@ -1,0 +1,87 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_48",
+        "r2_scenario_49",
+        "r2_scenario_46",
+        "r2_scenario_47",
+        "r2_scenario_30",
+        "r2_scenario_26",
+        "r2_scenario_21",
+        "r2_scenario_50",
+        "r2_scenario_35"
+      ],
+      "reason": "All these cases are rejected with the same defect: payment information is filled in although no payment request was sent before it. Filling in payment information therefore requires a prior Send payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_44",
+        "r2_scenario_35"
+      ],
+      "reason": "r2_scenario_44 is rejected because 'the stop has no preceding payment request' and r2_scenario_35 because 'neither is preceded by a payment request'. Stop therefore requires an earlier Send payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_35"
+      ],
+      "reason": "r2_scenario_35 is rejected because stopping the procedure and providing payment information both occur 'even though they are mutually exclusive'. The two must never co-occur; with the existing Choice rule this means exactly one of the two alternatives occurs.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_21"
+      ],
+      "reason": "r2_scenario_21 is rejected because 'the payment processing is never followed by production of a signed excerpt'. The current rule only forces production to come after processing; every Process payment must also be followed eventually by Produce signed excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_46"
+      ],
+      "reason": "r2_scenario_46 archives before the signed excerpt is produced, and the expert states 'archiving must follow production'. Archive therefore requires an earlier Produce signed excerpt.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_47"
+      ],
+      "reason": "r2_scenario_47 is rejected because 'the excerpt is sent before a signed excerpt was produced'. Send excerpt therefore requires an earlier Produce signed excerpt.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    }
+  ],
+  "sufficiency_reason": "No accepted case so far exercises the payment branch end-to-end (e-form \u2192 determine expenses \u2192 send payment request \u2192 fill in payment information \u2192 process payment \u2192 produce signed excerpt \u2192 archive \u2192 send excerpt); acceptance only comes from the stop branch (r2_scenario_39). The new exclusivity/ordering rules (NotCoExistence with Choice, Precedence of Send payment request over Fill in payment information and over Stop, Response from Process payment to Produce signed excerpt, precedences from Produce signed excerpt to Archive/Send excerpt) have not been separated from their stricter forms by any accepted case, and repetition behavior (several payment requests, several e-forms, repeated produce/archive/send, repeated Process payment) is still unexplored.",
+  "behavior_sufficiently_shown": false
+}

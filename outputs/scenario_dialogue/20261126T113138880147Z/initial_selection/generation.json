@@ -1,0 +1,444 @@
+[
+  {
+    "request": {
+      "purpose": "Full happy-path coverage of all ten-domain activities except rejection: account, registration, evaluation, test score, certificates, admission notification, fee, pre-enrolment, enrolment. Checks overall ordering and which activities are mandatory.",
+      "include_activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Upload admission test score",
+        "Upload certificates",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 9,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Enrol in the program",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload admission test score",
+            "Upload certificates",
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Register for selection round",
+            "Enrol in the program",
+            "Enter evaluation phase",
+            "Upload admission test score",
+            "Upload certificates",
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Enter evaluation phase",
+            "Enrol in the program",
+            "Register for selection round",
+            "Upload admission test score",
+            "Upload certificates",
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Upload admission test score",
+            "Enrol in the program",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Receive admission notification",
+            "Upload certificates",
+            "Enrol in the program",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Upload admission test score",
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Receive rejection notification"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests rule Response(Pay subscription fee, Pre-enrol in the program) against its stricter form ChainResponse(Pay subscription fee, Pre-enrol in the program): the fee is followed by another activity before pre-enrolment, which Response allows but ChainResponse would forbid.",
+      "include_activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "ordered_activities": [
+        "Pay subscription fee",
+        "Upload certificates",
+        "Pre-enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.5
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_6",
+          "activities": [
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Upload certificates",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Upload certificates",
+            "Pre-enrol in the program",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Upload certificates",
+            "Receive admission notification",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "Pay subscription fee",
+            "Upload certificates",
+            "Pre-enrol in the program",
+            "Receive admission notification",
+            "Create a candidate account"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Upload certificates",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Receive rejection notification"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests rule NotChainResponse(Receive admission notification, Receive rejection notification) against its stricter form NotResponse(Receive admission notification, Receive rejection notification): rejection occurs later, after an intervening activity, which is currently allowed but NotResponse would forbid.",
+      "include_activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ],
+      "ordered_activities": [
+        "Receive admission notification",
+        "Upload certificates",
+        "Receive rejection notification"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.5
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "Receive admission notification",
+            "Create a candidate account",
+            "Upload certificates",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "Receive admission notification",
+            "Upload certificates",
+            "Create a candidate account",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_13",
+          "activities": [
+            "Receive admission notification",
+            "Create a candidate account",
+            "Receive admission notification",
+            "Upload certificates",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "Receive admission notification",
+            "Create a candidate account",
+            "Receive rejection notification",
+            "Upload certificates",
+            "Receive rejection notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "Receive admission notification",
+            "Create a candidate account",
+            "Upload certificates",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explores repetition and ordering never yet shown: repeated selection rounds and repeated evaluation phases, plus a rejection followed by a later admission (opposite notification order).",
+      "include_activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "ordered_activities": [
+        "Register for selection round",
+        "Register for selection round"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_16",
+          "activities": [
+            "Enter evaluation phase",
+            "Create a candidate account",
+            "Register for selection round",
+            "Register for selection round"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "Enter evaluation phase",
+            "Create a candidate account",
+            "Register for selection round",
+            "Register for selection round",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_18",
+          "activities": [
+            "Enter evaluation phase",
+            "Create a candidate account",
+            "Register for selection round",
+            "Register for selection round",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_19",
+          "activities": [
+            "Enter evaluation phase",
+            "Create a candidate account",
+            "Register for selection round",
+            "Register for selection round",
+            "Receive admission notification",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_20",
+          "activities": [
+            "Enter evaluation phase",
+            "Create a candidate account",
+            "Register for selection round",
+            "Register for selection round",
+            "Receive admission notification",
+            "Create a candidate account"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Shows the cheapest cases the specification permits, to reveal whether activities like registration, evaluation or enrolment are truly optional and how weak Existence(Create a candidate account) is.",
+      "include_activities": [
+        "Create a candidate account"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_21",
+          "activities": [
+            "Create a candidate account"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_22",
+          "activities": [
+            "Create a candidate account",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_23",
+          "activities": [
+            "Receive admission notification",
+            "Create a candidate account"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_24",
+          "activities": [
+            "Create a candidate account",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_25",
+          "activities": [
+            "Create a candidate account",
+            "Receive admission notification",
+            "Create a candidate account"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

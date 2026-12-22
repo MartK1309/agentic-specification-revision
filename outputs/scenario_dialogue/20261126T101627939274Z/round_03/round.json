@@ -1,0 +1,76 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_73",
+    "scenario_58",
+    "scenario_71",
+    "scenario_70",
+    "scenario_80",
+    "scenario_81",
+    "scenario_54",
+    "scenario_77",
+    "scenario_59",
+    "scenario_64",
+    "scenario_78",
+    "scenario_75",
+    "scenario_82",
+    "scenario_74",
+    "scenario_79",
+    "scenario_76",
+    "scenario_69",
+    "scenario_72"
+  ],
+  "unacceptable": 14,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_70",
+    "scenario_71",
+    "scenario_72",
+    "scenario_73",
+    "scenario_74",
+    "scenario_75",
+    "scenario_76",
+    "scenario_77",
+    "scenario_78",
+    "scenario_79",
+    "scenario_80",
+    "scenario_81",
+    "scenario_82"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Create a candidate account)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No change is justified this round. Every rejected round-3 case is already forbidden by existing constraints (e.g., 73 by Precedence(Receive admission, Pre-enrol); 74 by ChainResponse(Pay, Pre-enrol); 71 by Precedence(Upload certificates, Enrol); 79 by Precedence(Pre-enrol, Enrol); 80/81/82 by the AlternatePrecedence rules; 75 by NotResponse(admission, rejection); 76/77/78 by AtMost1; 70 by Precedence(Upload score, Enter eval); 72 by Precedence(Pay, Pre-enrol)), so those rejections confirm the current spec. r3_scenario_64 is contradictory: its own explanation says 'No requirement is violated', and no template can forbid it (one evaluation) while permitting the accepted r3_scenario_54/r3_scenario_58 (same prefix plus a second Register+Enter eval), since forbidding 64 would also forbid those accepted cases; so it does not justify a specification change. Behavior is NOT yet sufficiently shown: no accepted scenario contains 'Receive rejection notification', so AlternatePrecedence(Enter evaluation phase, Receive rejection notification) is never separated from a stricter (chain) form; and the only accepted enrolment case (59) has certificates immediately before enrolment, so Precedence(Upload certificates, Enrol in the program) is not separated from a stricter chain form. Further rounds presenting valid cases with rejection notifications (and with certificates not adjacent to enrolment) would be informative.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r3_scenario_64",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

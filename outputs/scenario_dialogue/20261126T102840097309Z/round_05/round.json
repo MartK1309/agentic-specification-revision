@@ -1,0 +1,121 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_108",
+    "scenario_126",
+    "scenario_123",
+    "scenario_122",
+    "scenario_131",
+    "scenario_133",
+    "scenario_134",
+    "scenario_98",
+    "scenario_111",
+    "scenario_132",
+    "scenario_127",
+    "scenario_117",
+    "scenario_129",
+    "scenario_124",
+    "scenario_130",
+    "scenario_103",
+    "scenario_128",
+    "scenario_125"
+  ],
+  "unacceptable": 13,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_122",
+    "scenario_123",
+    "scenario_124",
+    "scenario_125",
+    "scenario_126",
+    "scenario_127",
+    "scenario_128",
+    "scenario_129",
+    "scenario_130",
+    "scenario_131",
+    "scenario_132",
+    "scenario_133",
+    "scenario_134"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Response(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No edit is justified by the latest feedback: all round-5 acceptable cases (108, 98, 111, 117, 103) are permitted and all round-5 unacceptable cases are already forbidden by the current specification. The four earlier contradicted acceptances (r2_scenario_34, r3_scenario_68/71/74) all enter evaluation with no prior selection-round registration; honoring them would require deleting AlternatePrecedence(Register->Enter) and Response(Register->Enter), yet those constraints are mandatory to forbid r5_scenario_133 (second evaluation without a new registration) and r5_scenario_134 (registration with no following evaluation). The rounds-4/5 rejections r4_scenario_95/92/84/86 firmly require a new registration before each evaluation, so the newest feedback supersedes those older accepts. Behavior is not yet sufficiently shown: the registration requirement now forbids the only complete accepted happy paths (68/71/74), and no currently-valid case combines a proper Register->Enter->admission sequence with the full downstream Pay->Pre-enrol->Enrol and certificate chain, nor demonstrates that admission and rejection may validly coexist (rejection first) under the registration rules. A future fully-valid end-to-end case and those downstream boundary cases would still add value.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_34",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_68",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_71",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_74",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_80",
+    "scenario_81",
+    "scenario_87",
+    "scenario_82",
+    "scenario_92"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Round 5 scenarios r5_scenario_80, r5_scenario_81, r5_scenario_87, r5_scenario_82 and r5_scenario_92 are all judged acceptable and are already permitted: the Stop path has a prior Send payment request and no payment information, repeated Determine administrative expenses / Send payment request / Stop and an early Archive are not restricted, and the doubled payment cycle satisfies every Response and Precedence rule. No addition, removal or change is therefore justified. Note that r2_scenario_42 is listed as an acceptable case now forbidden, but its own explanation states the archive-after-production requirement is broken, and it is structurally identical to r3_scenario_44 and r3_scenario_64 (no Archive after Produce signed excerpt), which the expert rejected; weakening Response(Produce signed excerpt, Archive) would re-allow those rejected cases, so the specification is kept unchanged and that contradictory label should be treated as an error. Behavior is sufficiently shown: each of the thirteen rules has at least one shown case that separates it from a stricter form (e.g. r2_scenario_40 for Choice, r1_scenario_14 for NotCoExistence, r1_scenario_17 for Response(Fill in payment information, Process payment), r1_scenario_21/r3_scenario_44 for Response(Produce signed excerpt, Send excerpt/Archive), and the rejections of r1_scenario_13/15/16/18/19/20/22 for Init and the remaining Precedence rules), and repetitions plus the optional Stop path have been explored, so further rounds would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_42",
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

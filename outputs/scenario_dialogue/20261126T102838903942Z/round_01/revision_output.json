@@ -1,0 +1,144 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_13",
+        "r1_scenario_52"
+      ],
+      "reason": "r1_scenario_13 rejects a second evaluation that has no new registration since the first; each evaluation phase therefore needs a distinct preceding registration, so the plain precedence is strengthened to alternation on the same activities.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_52"
+      ],
+      "reason": "r1_scenario_3 rejects two consecutive registrations with no evaluation between them, and r1_scenario_52 rejects a registration that is never followed by an evaluation; a registration must be followed by an evaluation with no other registration in between.",
+      "action": "add",
+      "template": "AlternateResponse",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3"
+      ],
+      "reason": "r1_scenario_3 rejects a rejection notification that occurs without any preceding evaluation phase.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_54",
+        "r1_scenario_56",
+        "r1_scenario_55",
+        "r1_scenario_13"
+      ],
+      "reason": "All four rejected cases contain an admission notification with no preceding evaluation phase.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_54",
+        "r1_scenario_56",
+        "r1_scenario_13",
+        "r1_scenario_21",
+        "r1_scenario_48"
+      ],
+      "reason": "Pre-enrolment occurs without a prior subscription-fee payment in every one of these rejected cases, so pre-enrolment requires the fee to have been paid before.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_48"
+      ],
+      "reason": "r1_scenario_48 states the payment is not directly followed by pre-enrolment because certificate upload intervenes, so the fee payment must be immediately followed by pre-enrolment.",
+      "action": "add",
+      "template": "ChainResponse",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21"
+      ],
+      "reason": "r1_scenario_21 is rejected because the candidate pre-enrols twice, although pre-enrolment may occur only once.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_56",
+        "r1_scenario_31"
+      ],
+      "reason": "r1_scenario_56 rejects enrolment occurring before pre-enrolment and r1_scenario_31 notes no prior pre-enrolment before enrolment, so enrolment requires prior pre-enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_31",
+        "r1_scenario_54",
+        "r1_scenario_56",
+        "r1_scenario_13",
+        "r1_scenario_21",
+        "r1_scenario_55"
+      ],
+      "reason": "Every one of these rejected cases enrols without any uploaded certificates, so certificates must be uploaded before enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload certificates",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_31"
+      ],
+      "reason": "r1_scenario_31 is rejected because the candidate enrols twice, although enrolment may occur only once.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Enrol in the program"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Every scenario shown so far was judged unacceptable, so no accepted case yet demonstrates a valid end-to-end flow. Whole paths are still unshown: the rejection branch (only seen once, inside a forbidden case), the role of Upload certificates and Pay subscription fee (only in r1_scenario_48), and any case where registration and evaluation legitimately alternate. The new alternation rules in particular need separating examples (e.g. a valid alternate flow vs. a repeated registration/evaluation).",
+  "behavior_sufficiently_shown": false
+}

@@ -1,0 +1,112 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_26",
+    "scenario_21",
+    "scenario_32",
+    "scenario_33",
+    "scenario_25",
+    "scenario_1",
+    "scenario_31",
+    "scenario_30",
+    "scenario_12",
+    "scenario_22",
+    "scenario_27",
+    "scenario_29",
+    "scenario_28",
+    "scenario_23",
+    "scenario_6",
+    "scenario_24",
+    "scenario_11",
+    "scenario_16"
+  ],
+  "unacceptable": 10,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_21",
+    "scenario_22",
+    "scenario_23",
+    "scenario_24",
+    "scenario_25",
+    "scenario_26",
+    "scenario_27",
+    "scenario_28",
+    "scenario_29",
+    "scenario_30",
+    "scenario_31",
+    "scenario_32",
+    "scenario_33"
+  ],
+  "untested_rules_after": [
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Stop)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_32"
+      ],
+      "reason": "The expert accepted r1_scenario_32, a Stop-only case with no Process payment. Existence(Process payment) is the only rule forbidding it, so payment processing is not mandatory.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ],
+      "constraint": "Existence(Process payment)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_33"
+      ],
+      "reason": "The expert accepted r1_scenario_33 with a repeated Determine administrative expenses after Send payment request, calling it a permitted repetition. This rule is the only one forbidding it.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "constraint": "NotResponse(Send payment request, Determine administrative expenses)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_31"
+      ],
+      "reason": "The expert accepted r1_scenario_31 where Produce signed excerpt is followed by Send excerpt then Archive. Requiring Archive to immediately follow production is too strict; archiving must merely occur eventually after production.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "weaker"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Several rules were exercised, but the Stop-related behavior is still under-explored: no shown case separates Precedence(Send payment request, Stop) from a stricter form (e.g., stop occurring before the request, stop immediately after the request, or stop with repeated requests), so further rounds could still refine or confirm that rule. Behavior around the Stop path is worth showing.",
+  "contradicted_judgments": []
+}

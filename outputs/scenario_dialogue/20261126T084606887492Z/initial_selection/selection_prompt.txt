@@ -1,0 +1,40 @@
+Generate and select 5 new scenarios for the next expert review from the current specification. Scenarios already judged by the expert cannot be selected again. Use the expert's earlier feedback to decide which behavior is still worth showing, such as activities, orders or repetitions the expert has not yet seen under the current specification. In your answer, write the explanation for the selected set before the scenario IDs. Do not revise the specification in this step. You have at most 5 generation requests.
+Also go through the current specification rule by rule. A stricter template may fit the process better than a rule in the specification. For example, Precedence(A, B) allows B to occur again without a new A, while AlternatePrecedence(A, B) forbids that. Response(A, B) allows other activities between A and B, while ChainResponse(A, B) forbids that. Show cases that the current specification allows but a stricter form of one of its rules would forbid, so that the expert's judgment shows which form holds. Prefer rules whose stricter forms no shown case has separated yet. In the purpose of each such generation request, name the rule and the stricter form it tests.
+{
+  "process_context": "This process follows the treatment of a fracture for one patient.",
+  "activities": [
+    "examine patient",
+    "check X ray risk",
+    "perform X ray",
+    "perform reposition",
+    "apply cast",
+    "remove cast",
+    "perform surgery",
+    "prescribe rehabilitation"
+  ],
+  "current_specification": [
+    {
+      "constraint": "Precedence(check X ray risk, perform X ray)",
+      "meaning": "perform X ray can occur only if check X ray risk has already occurred before it. check X ray risk may occur without perform X ray."
+    },
+    {
+      "constraint": "RespondedExistence(apply cast, perform X ray)",
+      "meaning": "If apply cast occurs, then perform X ray also occurs."
+    },
+    {
+      "constraint": "RespondedExistence(perform surgery, prescribe rehabilitation)",
+      "meaning": "If perform surgery occurs, then prescribe rehabilitation also occurs."
+    }
+  ],
+  "all_feedback": [],
+  "activities_never_shown_to_expert": [
+    "examine patient",
+    "check X ray risk",
+    "perform X ray",
+    "perform reposition",
+    "apply cast",
+    "remove cast",
+    "perform surgery",
+    "prescribe rehabilitation"
+  ]
+}

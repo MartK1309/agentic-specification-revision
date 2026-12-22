@@ -1,0 +1,94 @@
+{
+  "round": 10,
+  "scenarios": [
+    "scenario_211",
+    "scenario_198",
+    "scenario_112",
+    "scenario_167",
+    "scenario_177"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Round-10 feedback is uniformly acceptable and the current specification already admits all five new cases (the system lists no latest case as forbidden), so it justifies no edit. Rule-by-rule check: Init/Existence/AtMost1 of \"Create a candidate account\" are pinned by the many one-account-start cases (e.g., r6_scenario_155). NotResponse(admission,rejection) is separated from NotCoExistence by accepted r6_scenario_150 (rejections then admission). ChainResponse/Precedence(pay,pre-enrol) are shown by accepted r3_scenario_68 and rejected r5_scenario_123. Precedence(admission,pre-enrol) is separated from ChainPrecedence by r9_scenario_202 (Pay between admission and pre-enrol). Precedence(pre-enrol,enrol) and Precedence(upload cert,enrol) are shown by r6_scenario_150 and rejected r5_scenario_128. Precedence(upload score,eval) shown by rejected r5_scenario_127. AlternatePrecedence(eval,admission) by r6_scenario_145, AlternatePrecedence(eval,rejection) by r6_scenario_150 vs rejected r3_scenario_65. AtMost1(pre-enrol) shown by r2_scenario_44, AtMost1(enrol) by r3_scenario_83. AlternatePrecedence(register,eval) is separated from weaker Precedence by r5_scenario_133 (two evals after one registration, rejected) and from ChainPrecedence by r4_scenario_89 (score between registration and eval). AlternateResponse(register,eval) is separated from ChainResponse by r4_scenario_89 and from Response by r6_scenario_141. The four flagged contradictions (r2_scenario_34, r3_scenario_68/71/74) omit registration before evaluation, which the expert later explicitly and repeatedly rejected (r4_scenario_84/92/95); this is an internal conflict in the feedback that cannot be removed without violating those more recent rejections (and r5_scenario_133), so I keep the current rules. No behavior remains that is worth showing.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_34",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_68",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_71",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_74",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

@@ -1,0 +1,1694 @@
+{
+  "process_context": "This process follows one municipal civil registration request. The activity Stop refers to stopping the payment procedure.",
+  "activities": [
+    "Fill in e-form",
+    "Determine administrative expenses",
+    "Send payment request",
+    "Fill in payment information",
+    "Process payment",
+    "Produce signed excerpt",
+    "Archive",
+    "Send excerpt",
+    "Stop"
+  ],
+  "current_specification": [
+    {
+      "constraint": "Existence(Fill in e-form)",
+      "meaning": "Activity Fill in e-form occurs at least once."
+    },
+    {
+      "constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+      "meaning": "If Produce signed excerpt occurs, then Archive also occurs."
+    },
+    {
+      "constraint": "NotResponse(Send payment request, Determine administrative expenses)",
+      "meaning": "Once Send payment request occurs, Determine administrative expenses must not occur afterward."
+    },
+    {
+      "constraint": "Init(Fill in e-form)",
+      "meaning": "Every case starts with activity Fill in e-form."
+    },
+    {
+      "constraint": "Precedence(Fill in payment information, Process payment)",
+      "meaning": "Process payment can occur only if Fill in payment information has already occurred before it. Fill in payment information may occur without Process payment."
+    },
+    {
+      "constraint": "Response(Process payment, Produce signed excerpt)",
+      "meaning": "Every Process payment is eventually followed by Produce signed excerpt."
+    },
+    {
+      "constraint": "Precedence(Process payment, Produce signed excerpt)",
+      "meaning": "Produce signed excerpt can occur only if Process payment has already occurred before it. Process payment may occur without Produce signed excerpt."
+    },
+    {
+      "constraint": "Response(Produce signed excerpt, Send excerpt)",
+      "meaning": "Every Produce signed excerpt is eventually followed by Send excerpt."
+    },
+    {
+      "constraint": "Choice(Fill in payment information, Stop)",
+      "meaning": "At least one of Fill in payment information and Stop occurs."
+    },
+    {
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "meaning": "Every Produce signed excerpt is eventually followed by Archive."
+    },
+    {
+      "constraint": "NotCoExistence(Fill in payment information, Stop)",
+      "meaning": "Fill in payment information and Stop must not both occur in the same case."
+    },
+    {
+      "constraint": "Precedence(Send payment request, Fill in payment information)",
+      "meaning": "Fill in payment information can occur only if Send payment request has already occurred before it. Send payment request may occur without Fill in payment information."
+    },
+    {
+      "constraint": "Response(Fill in payment information, Process payment)",
+      "meaning": "Every Fill in payment information is eventually followed by Process payment."
+    },
+    {
+      "constraint": "Precedence(Produce signed excerpt, Send excerpt)",
+      "meaning": "Send excerpt can occur only if Produce signed excerpt has already occurred before it. Produce signed excerpt may occur without Send excerpt."
+    },
+    {
+      "constraint": "Precedence(Send payment request, Stop)",
+      "meaning": "Stop can occur only if Send payment request has already occurred before it. Send payment request may occur without Stop."
+    },
+    {
+      "constraint": "Precedence(Determine administrative expenses, Send payment request)",
+      "meaning": "Send payment request can occur only if Determine administrative expenses has already occurred before it. Determine administrative expenses may occur without Send payment request."
+    }
+  ],
+  "latest_feedback_ids": [
+    "r8_scenario_194",
+    "r8_scenario_195",
+    "r8_scenario_205",
+    "r8_scenario_165",
+    "r8_scenario_202"
+  ],
+  "all_feedback": [
+    {
+      "feedback_id": "r1_scenario_27",
+      "round": 1,
+      "activities": [
+        "Fill in e-form",
+        "Process payment",
+        "Send payment request"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "After the e-form is filled in, neither payment information is provided nor the payment procedure stopped. Payment is also processed without prior payment information and is not followed by a signed excerpt; the payment request is sent with no prior determination of administrative expenses."
+    },
+    {
+      "feedback_id": "r1_scenario_29",
+      "round": 1,
+      "activities": [
+        "Fill in e-form"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case ends right after filling in the e-form. No payment information is provided and the payment procedure is not stopped, so the required follow-up to filling in the e-form is missing."
+    },
+    {
+      "feedback_id": "r1_scenario_30",
+      "round": 1,
+      "activities": [
+        "Send payment request",
+        "Fill in e-form",
+        "Process payment",
+        "Determine administrative expenses"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case starts with a payment request instead of filling in the e-form. The e-form also has no payment information or stop, payment is processed without prior payment information, and administrative expenses are determined after the payment request rather than before it."
+    },
+    {
+      "feedback_id": "r1_scenario_28",
+      "round": 1,
+      "activities": [
+        "Produce signed excerpt",
+        "Fill in e-form",
+        "Process payment",
+        "Archive"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case starts by producing a signed excerpt rather than filling in the e-form. That excerpt has no prior payment processing and is not followed by sending the excerpt. The e-form also has no payment information or stop, and payment is processed without prior payment information."
+    },
+    {
+      "feedback_id": "r1_scenario_26",
+      "round": 1,
+      "activities": [
+        "Process payment"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case begins with payment processing instead of filling in the e-form. Payment is processed without any prior payment information and no signed excerpt is produced later."
+    },
+    {
+      "feedback_id": "r1_scenario_13",
+      "round": 1,
+      "activities": [
+        "Fill in e-form",
+        "Process payment",
+        "Fill in e-form"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The e-form fills have neither payment information nor a stop. Payment is also processed without prior payment information and is not followed later by producing a signed excerpt."
+    },
+    {
+      "feedback_id": "r1_scenario_1",
+      "round": 1,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The case starts with the e-form, provides payment information after the payment request, determines expenses before that request, processes payment after the information, and then produces, archives, and sends the signed excerpt in the required order."
+    },
+    {
+      "feedback_id": "r1_scenario_24",
+      "round": 1,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Process payment",
+        "Send payment request"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The e-form is followed by neither payment information nor a stop. Payment is then processed before any payment information is filled in, and no signed excerpt follows the payment processing."
+    },
+    {
+      "feedback_id": "r1_scenario_4",
+      "round": 1,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Process payment",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The first payment processing occurs before payment information is filled in, although processing payment requires that payment information has already been provided. The later payment information does not cure this prior processing."
+    },
+    {
+      "feedback_id": "r1_scenario_7",
+      "round": 1,
+      "activities": [
+        "Fill in e-form",
+        "Fill in e-form",
+        "Fill in e-form",
+        "Fill in e-form",
+        "Fill in e-form",
+        "Fill in e-form",
+        "Process payment",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Stop"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment is processed before any payment information is filled in, violating the requirement that payment information must already be present. Payment processing is also not followed later by production of a signed excerpt."
+    },
+    {
+      "feedback_id": "r2_scenario_60",
+      "round": 2,
+      "activities": [
+        "Fill in payment information",
+        "Fill in e-form",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case starts with filling in payment information rather than filling in the electronic form, but the process must begin with filling in the e-form."
+    },
+    {
+      "feedback_id": "r2_scenario_46",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Stop"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment information is provided and the payment procedure is also stopped at the end. Providing payment information and stopping the payment procedure are mutually exclusive."
+    },
+    {
+      "feedback_id": "r2_scenario_57",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The e-form is first, payment information is provided, payment is processed afterward, the signed excerpt is produced after processing, and both archiving and sending occur after production. All order constraints hold."
+    },
+    {
+      "feedback_id": "r2_scenario_63",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Produce signed excerpt",
+        "Archive",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A signed excerpt is produced before any payment processing occurs, but producing an excerpt requires prior payment processing."
+    },
+    {
+      "feedback_id": "r2_scenario_61",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Process payment",
+        "Fill in payment information",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment is processed before payment information is filled in, but processing payment requires the information to already be filled in."
+    },
+    {
+      "feedback_id": "r2_scenario_58",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment information is filled in, but payment is never processed later, even though filling in payment information requires payment to be processed later."
+    },
+    {
+      "feedback_id": "r2_scenario_59",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Determine administrative expenses",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Administrative expenses are determined after the payment request is sent, but expenses must be determined before a payment request is sent."
+    },
+    {
+      "feedback_id": "r2_scenario_51",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Send payment request",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment information is filled in before any payment request is sent, but providing payment information requires a prior payment request."
+    },
+    {
+      "feedback_id": "r2_scenario_41",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Fill in payment information",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment information is filled in before the payment request is sent; providing payment information requires a prior payment request."
+    },
+    {
+      "feedback_id": "r2_scenario_56",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The e-form is first, the payment request precedes payment information, payment is processed after the information, and the excerpt is produced after processing with archiving and sending afterward. Order constraints hold."
+    },
+    {
+      "feedback_id": "r2_scenario_62",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Process payment",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A second payment processing occurs that is not followed by production of a signed excerpt, but every payment processing must be followed later by excerpt production."
+    },
+    {
+      "feedback_id": "r2_scenario_36",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment information is filled in before the payment request is sent; providing payment information requires a prior payment request."
+    },
+    {
+      "feedback_id": "r2_scenario_31",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The e-form is first, expenses are determined before the request, payment information follows the request, both payment processings are followed by the later excerpt production, and archiving and sending occur after production."
+    },
+    {
+      "feedback_id": "r2_scenario_64",
+      "round": 2,
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Send excerpt",
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The excerpt is sent before a signed excerpt is produced, but an excerpt can only be sent after a signed excerpt has been produced."
+    },
+    {
+      "feedback_id": "r3_scenario_86",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Send payment request"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form; the request precedes payment information; payment information is followed by processing; and the signed excerpt is followed by archiving and sending. The extra payment request at the end is a permitted repetition."
+    },
+    {
+      "feedback_id": "r3_scenario_96",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The archive step occurs before the signed excerpt is produced. Since archiving must follow each produced signed excerpt, this case lacks a later archive for the excerpt."
+    },
+    {
+      "feedback_id": "r3_scenario_95",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "After the second signed excerpt is produced there is no later send-excerpt step. The only sending occurs before that production, so the production is not followed by sending."
+    },
+    {
+      "feedback_id": "r3_scenario_98",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment information is filled in before any payment request is sent. Providing payment information requires a prior payment request, so this order is wrong."
+    },
+    {
+      "feedback_id": "r3_scenario_97",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Stop",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The payment procedure is stopped and payment information is filled in later. These are mutually exclusive, and the stopped procedure must not continue with payment information or later payment steps."
+    },
+    {
+      "feedback_id": "r3_scenario_77",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The e-form is followed by payment information and processing; each signed-excerpt production has a later archive and a later send-excerpt step. Repeating production and archiving is allowed."
+    },
+    {
+      "feedback_id": "r3_scenario_91",
+      "round": 3,
+      "activities": [
+        "Send payment request",
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case begins with sending a payment request instead of filling in the electronic form. The process must start with the e-form."
+    },
+    {
+      "feedback_id": "r3_scenario_80",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form; the repeated e-form is allowed, and the later payment information can satisfy the form requirement. Payment information follows a request and is followed by processing, excerpt production, archiving, and sending."
+    },
+    {
+      "feedback_id": "r3_scenario_65",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Fill in e-form",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form and the repeated e-form is allowed. The existing payment information can satisfy the form requirement because no later position is required for it; processing and the excerpt steps are properly ordered."
+    },
+    {
+      "feedback_id": "r3_scenario_100",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Send excerpt",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A send-excerpt step occurs before any signed excerpt is produced. An excerpt can only be sent after a signed excerpt has been produced."
+    },
+    {
+      "feedback_id": "r3_scenario_99",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Fill in payment information",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The second payment information entry has no later payment processing. Whenever payment information is filled in, processing must follow later."
+    },
+    {
+      "feedback_id": "r3_scenario_90",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Stop"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The payment procedure is stopped without any prior payment request. Stopping requires a prior payment request."
+    },
+    {
+      "feedback_id": "r3_scenario_70",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form; both payment information entries follow a request and are before the later processing step. Processing then leads to excerpt production, archiving, and sending in order."
+    },
+    {
+      "feedback_id": "r3_scenario_93",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Process payment",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The second payment processing step has no later signed excerpt produced. Every payment processing step must be followed by production of a signed excerpt."
+    },
+    {
+      "feedback_id": "r3_scenario_94",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Produce signed excerpt",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The first signed excerpt is produced before any payment processing. Producing an excerpt requires prior payment processing."
+    },
+    {
+      "feedback_id": "r3_scenario_92",
+      "round": 3,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Process payment",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The first payment processing occurs before any payment information is filled in. Processing requires that payment information has already been provided."
+    },
+    {
+      "feedback_id": "r4_scenario_119",
+      "round": 4,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The e-form is followed by stopping the payment procedure, the stop occurs after a payment request, and administrative expenses are determined before that request. All stated orderings are satisfied."
+    },
+    {
+      "feedback_id": "r4_scenario_124",
+      "round": 4,
+      "activities": [
+        "Fill in e-form",
+        "Stop",
+        "Send payment request"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The payment procedure is stopped before any payment request is sent, but stopping requires a prior payment request. This breaks that ordering requirement."
+    },
+    {
+      "feedback_id": "r4_scenario_118",
+      "round": 4,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Archive",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Payment request precedes payment information, payment is processed after information is given, and a signed excerpt is produced, then archived and sent. The earlier archives are not restricted, since archiving need not follow excerpt production exclusively."
+    },
+    {
+      "feedback_id": "r4_scenario_105",
+      "round": 4,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The payment request comes before payment information; processing, excerpt production, archiving and sending follow in the required order. The single payment information occurrence also satisfies the repeated e-form filling."
+    },
+    {
+      "feedback_id": "r4_scenario_110",
+      "round": 4,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Payment request, information, processing, excerpt production, archiving and sending all follow the required order. Sending the excerpt a second time is a permitted repetition."
+    },
+    {
+      "feedback_id": "r4_scenario_101",
+      "round": 4,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Fill in e-form",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Payment information is provided after the payment request, processing and excerpt production precede archiving and sending, and the second e-form filling is covered by the payment information already provided."
+    },
+    {
+      "feedback_id": "r5_scenario_125",
+      "round": 5,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in e-form",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Begins with the e-form; a payment request precedes the stop, so stopping is properly after a request. Both form fills can be satisfied by the single later stop, and only stopping occurs (no payment information), so the exclusive choice is respected. Refilling the form is permitted, and nothing is paid, processed, or sent."
+    },
+    {
+      "feedback_id": "r5_scenario_130",
+      "round": 5,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Stop",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form; both stops come after the payment request, so each stop has its required prior request. Only stopping happens, with no payment information, so the exclusive choice holds. Stopping may legitimately be repeated, and the case ends without payment processing, a produced excerpt, or sending."
+    },
+    {
+      "feedback_id": "r5_scenario_137",
+      "round": 5,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Begins with the e-form; payment information follows the request and payment processing follows it. A produced excerpt comes after processing, and each produced excerpt is later followed by archiving and sending, with sending after production. The single processing occurring before both excerpts suffices, and no stop occurs together with payment information."
+    },
+    {
+      "feedback_id": "r5_scenario_75",
+      "round": 5,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form; payment information follows the request, and processing follows the information and precedes both produced excerpts. Both excerpts are later followed by archiving and sending, and sending comes after production. One processing before both excerpts is enough, and no stopping accompanies the payment information."
+    },
+    {
+      "feedback_id": "r5_scenario_142",
+      "round": 5,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Archive",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Begins with the e-form; the stop follows the payment request, so the request prerequisite is met and the form's need for a stop is satisfied. Only stopping happens, with no payment information, processing, produced excerpt, or sending. Archiving even though no excerpt was produced is permitted here."
+    },
+    {
+      "feedback_id": "r6_scenario_157",
+      "round": 6,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Archive",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form, then administrative expenses are determined before the payment request is sent. After the request the payment procedure is stopped, which is permitted since it requires a prior payment request. The case ends with no payment information, no payment processing, no signed excerpt and no excerpt sent, matching the stop path. The intervening Archive is allowed here."
+    },
+    {
+      "feedback_id": "r6_scenario_155",
+      "round": 6,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Begins with filling the e-form and determines administrative expenses before sending the payment request. It then stops the payment procedure, which requires a prior payment request and is satisfied. The case ends without payment information, payment processing, signed excerpt or excerpt send, consistent with the stop path."
+    },
+    {
+      "feedback_id": "r6_scenario_149",
+      "round": 6,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A payment request is sent without any prior determination of administrative expenses, violating the requirement that expenses be determined before a payment request is sent. The later payment and excerpt activities do not cure this missing prerequisite."
+    },
+    {
+      "feedback_id": "r6_scenario_145",
+      "round": 6,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The payment request is sent even though administrative expenses were never determined beforehand. This breaks the requirement that expenses are determined before a payment request is sent."
+    },
+    {
+      "feedback_id": "r6_scenario_154",
+      "round": 6,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Archive",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case sends a payment request with no preceding determination of administrative expenses, which violates the requirement that expenses be determined before a payment request is sent. The rest of the flow (payment info, processing, excerpt, archiving, sending) is fine, but the missing expense determination makes it unacceptable."
+    },
+    {
+      "feedback_id": "r7_scenario_172",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Archive",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Begins with e-form; expenses determined before the request; the e-form is answered by later payment info, which is then processed, followed by a signed excerpt, and producing the excerpt is followed by archiving and sending. The early archive is allowed."
+    },
+    {
+      "feedback_id": "r7_scenario_122",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Archive",
+        "Send payment request",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Begins with e-form; expenses precede the request; Stop comes after a payment request and the request ends with no payment info, processing or signed excerpt, and no excerpt sent. Archiving is permitted in this path."
+    },
+    {
+      "feedback_id": "r7_scenario_187",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Fill in payment information",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A second filling of payment information occurs but no payment processing follows it; every payment-information entry must be followed later by payment processing."
+    },
+    {
+      "feedback_id": "r7_scenario_188",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Send excerpt",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "An excerpt is sent before any signed excerpt has been produced; an excerpt may only be sent after a signed excerpt is produced."
+    },
+    {
+      "feedback_id": "r7_scenario_181",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Process payment",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The second payment processing step is not followed by production of a signed excerpt; every payment processing must be followed later by producing a signed excerpt."
+    },
+    {
+      "feedback_id": "r7_scenario_183",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The second signed excerpt is not followed by sending an excerpt; whenever a signed excerpt is produced, archiving and sending the excerpt must follow later."
+    },
+    {
+      "feedback_id": "r7_scenario_189",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Stop",
+        "Send payment request"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The payment procedure is stopped before any payment request is sent; stopping requires a prior payment request."
+    },
+    {
+      "feedback_id": "r7_scenario_186",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Payment information is filled in before a payment request is sent; providing payment information requires a prior payment request."
+    },
+    {
+      "feedback_id": "r7_scenario_179",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Stop",
+        "Determine administrative expenses"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "After the payment procedure is stopped the request ends; determining administrative expenses again after Stop goes beyond the ended request, which only allows archiving to remain possible."
+    },
+    {
+      "feedback_id": "r7_scenario_185",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Stop",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "Both stopping the payment procedure and filling in payment information occur, which are mutually exclusive; additionally payment, processing, excerpt and sending all follow the Stop after the request should have ended."
+    },
+    {
+      "feedback_id": "r7_scenario_182",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Produce signed excerpt",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A signed excerpt is produced before any payment processing occurred; producing a signed excerpt requires prior payment processing."
+    },
+    {
+      "feedback_id": "r7_scenario_164",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Begins with e-form; expenses precede the requests (repeated requests allowed); payment info follows the request, then processing, signed excerpt, archive and send, all correctly ordered."
+    },
+    {
+      "feedback_id": "r7_scenario_161",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Send payment request",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Expenses are determined before the requests (repeated requests allowed); Stop occurs after a payment request, and the e-form is answered by that stop. Everything is in order."
+    },
+    {
+      "feedback_id": "r7_scenario_190",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Stop"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "A payment request is sent with no prior determination of administrative expenses; expenses must be determined before a payment request is sent."
+    },
+    {
+      "feedback_id": "r7_scenario_180",
+      "round": 7,
+      "activities": [
+        "Determine administrative expenses",
+        "Fill in e-form",
+        "Send payment request",
+        "Stop"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The process does not begin with filling in the electronic form; it starts with determining administrative expenses."
+    },
+    {
+      "feedback_id": "r7_scenario_175",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Fill in e-form",
+        "Send payment request",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "The re-filled e-form is answered by the later Stop (one stop can cover both entries); expenses precede the request and Stop follows the request. Acceptable."
+    },
+    {
+      "feedback_id": "r7_scenario_184",
+      "round": 7,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The signed excerpt is followed by sending but archiving occurred before it, not after; whenever a signed excerpt is produced, both archiving and sending must follow later."
+    },
+    {
+      "feedback_id": "r8_scenario_194",
+      "round": 8,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send payment request",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form and payment information is provided after a payment request. Both payment processings have prior payment information and are later followed by production of the signed excerpt. The excerpt is then sent and archived afterwards. The extra payment request is a permitted repetition and violates no ordering requirement."
+    },
+    {
+      "feedback_id": "r8_scenario_195",
+      "round": 8,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form, expenses are determined before the payment request, payment information follows a prior request, payment is processed after the information, the signed excerpt is produced after payment, and archiving and sending follow the excerpt. All stated orders and occurrences hold."
+    },
+    {
+      "feedback_id": "r8_scenario_205",
+      "round": 8,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Archive",
+        "Archive",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form. A payment request is sent before stopping, so stopping has the required prior request. No payment information is provided, which is consistent with stopping (they are mutually exclusive), and archiving can occur here even though no signed excerpt was produced."
+    },
+    {
+      "feedback_id": "r8_scenario_165",
+      "round": 8,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form and expenses precede the payment request. Payment information follows a prior request and is later followed by payment processing. Processing precedes production of the signed excerpt, and archiving and sending follow the excerpt. The repeated payment request is allowed and breaks no order."
+    },
+    {
+      "feedback_id": "r8_scenario_202",
+      "round": 8,
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "explanation": "Starts with the e-form, expenses precede the payment request, payment information follows the request, and payment is processed after the information. The signed excerpt is produced after payment, and both archiving (repeated) and sending occur later. No stated requirement fixes an order between archiving and sending, so this is fine."
+    }
+  ],
+  "earlier_changes": [
+    {
+      "round": 1,
+      "feedback_ids": [
+        "r1_scenario_26",
+        "r1_scenario_28",
+        "r1_scenario_30"
+      ],
+      "reason": "Cases starting with payment processing, excerpt production or payment request are rejected because they do not begin with the e-form; the accepted case begins with the e-form.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Fill in e-form"
+      ],
+      "constraint": "Init(Fill in e-form)",
+      "status": "applied"
+    },
+    {
+      "round": 1,
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_30",
+        "r1_scenario_28",
+        "r1_scenario_26",
+        "r1_scenario_13",
+        "r1_scenario_24",
+        "r1_scenario_4",
+        "r1_scenario_7"
+      ],
+      "reason": "Every rejection notes payment processed before payment information was filled in, and the later information does not cure earlier processing; payment information must precede processing.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Precedence(Fill in payment information, Process payment)",
+      "status": "applied"
+    },
+    {
+      "round": 1,
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_26",
+        "r1_scenario_13",
+        "r1_scenario_24",
+        "r1_scenario_7"
+      ],
+      "reason": "Rejected cases process payment and never produce a signed excerpt later; the accepted case produces the excerpt after processing.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ],
+      "constraint": "Response(Process payment, Produce signed excerpt)",
+      "status": "applied"
+    },
+    {
+      "round": 1,
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "The expert rejects producing a signed excerpt that has no prior payment processing, so processing must already have occurred.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ],
+      "constraint": "Precedence(Process payment, Produce signed excerpt)",
+      "status": "applied"
+    },
+    {
+      "round": 1,
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "The expert notes the produced excerpt is not followed by sending the excerpt; a produced excerpt must eventually be sent (consistent with the accepted case).",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "constraint": "Response(Produce signed excerpt, Send excerpt)",
+      "status": "applied"
+    },
+    {
+      "round": 1,
+      "feedback_ids": [
+        "r1_scenario_29",
+        "r1_scenario_13",
+        "r1_scenario_24",
+        "r1_scenario_27",
+        "r1_scenario_30"
+      ],
+      "reason": "Rejections state the e-form has neither payment information nor a stop; each case must include at least one of filling in payment information or stopping the payment procedure.",
+      "action": "add",
+      "template": "Choice",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ],
+      "constraint": "Choice(Fill in payment information, Stop)",
+      "status": "applied"
+    },
+    {
+      "round": 2,
+      "feedback_ids": [
+        "r2_scenario_56"
+      ],
+      "reason": "Accepted case 56 sends the payment request without ever determining administrative expenses, so requiring Determine whenever Send occurs is too strict. Determine remains optional; the existing NotResponse rule still blocks determining expenses after a request.",
+      "action": "remove",
+      "template": "RespondedExistence",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "constraint": "RespondedExistence(Send payment request, Determine administrative expenses)",
+      "status": "applied"
+    },
+    {
+      "round": 2,
+      "feedback_ids": [
+        "r2_scenario_57"
+      ],
+      "reason": "Accepted case 57 has Send excerpt between Produce signed excerpt and Archive, so immediate archiving is too strict. Archive must still follow production, but Response captures this while allowing intervening activities.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "weaker",
+      "status": "applied"
+    },
+    {
+      "round": 2,
+      "feedback_ids": [
+        "r2_scenario_46"
+      ],
+      "reason": "Expert states providing payment information and stopping the payment procedure are mutually exclusive; case 46 containing both must be rejected. Combined with the existing Choice, this forces exactly one of the two.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ],
+      "constraint": "NotCoExistence(Fill in payment information, Stop)",
+      "status": "applied"
+    },
+    {
+      "round": 2,
+      "feedback_ids": [
+        "r2_scenario_51",
+        "r2_scenario_41",
+        "r2_scenario_36"
+      ],
+      "reason": "These rejected cases fill in payment information before any payment request is sent, and the expert states providing payment information requires a prior payment request. Accepted cases 1, 56 and 31 send the request before the information.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ],
+      "constraint": "Precedence(Send payment request, Fill in payment information)",
+      "status": "applied"
+    },
+    {
+      "round": 2,
+      "feedback_ids": [
+        "r2_scenario_58"
+      ],
+      "reason": "Rejected case 58 fills in payment information but never processes payment; the expert states providing payment information requires payment to be processed later. Accepted cases always process payment after the information.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Response(Fill in payment information, Process payment)",
+      "status": "applied"
+    },
+    {
+      "round": 2,
+      "feedback_ids": [
+        "r2_scenario_64"
+      ],
+      "reason": "Rejected case 64 sends the excerpt before producing a signed excerpt; the expert states an excerpt can only be sent after a signed excerpt has been produced. The existing Response rule keeps the later-send requirement.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Send excerpt)",
+      "status": "applied"
+    },
+    {
+      "round": 3,
+      "feedback_ids": [
+        "r3_scenario_90"
+      ],
+      "reason": "The expert rejects 'Fill in e-form, Stop' because 'Stopping requires a prior payment request'. No current rule links Stop to Send payment request, so Stop must be allowed only after a prior payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Stop"
+      ],
+      "constraint": "Precedence(Send payment request, Stop)",
+      "status": "applied"
+    },
+    {
+      "round": 3,
+      "feedback_ids": [
+        "r2_scenario_46",
+        "r3_scenario_90"
+      ],
+      "reason": "Stop excludes Fill in payment information, which Process payment requires beforehand, so requiring Process payment in every case makes every Stop case impossible. Remove the unconditional existence so the Stop branch stays satisfiable.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ],
+      "constraint": "Existence(Process payment)",
+      "status": "applied"
+    },
+    {
+      "round": 6,
+      "feedback_ids": [
+        "r6_scenario_149",
+        "r6_scenario_145",
+        "r6_scenario_154"
+      ],
+      "reason": "All three rejected cases send the payment request with no preceding determination of administrative expenses, and the expert states expenses must be determined before a request is sent. Accepted 157/155 determine expenses before sending. Add ordering so Send requires an earlier Determine; combined with existing NotResponse(Send, Determine), expenses occur before the first request and never after.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ],
+      "constraint": "Precedence(Determine administrative expenses, Send payment request)",
+      "status": "applied"
+    }
+  ],
+  "earlier_judgments_contradicted_by_current_specification": [
+    {
+      "feedback_id": "r2_scenario_57",
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r2_scenario_56",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_86",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Send payment request"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_77",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_80",
+      "activities": [
+        "Fill in e-form",
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_65",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Fill in e-form",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_70",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r4_scenario_101",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Fill in e-form",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r5_scenario_125",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in e-form",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r5_scenario_130",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Stop",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r5_scenario_137",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r5_scenario_75",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r5_scenario_142",
+      "activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Archive",
+        "Stop"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ],
+  "latest_cases_forbidden_by_current_specification": []
+}

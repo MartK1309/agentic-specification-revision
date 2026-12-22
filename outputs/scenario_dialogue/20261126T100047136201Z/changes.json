@@ -1,0 +1,259 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_1",
+      "r1_scenario_5"
+    ],
+    "reason": "Expert states the pathway begins with program admission; scenario 5 starting with bowel preparation and scenario 1 starting with counseling were both rejected.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "Init(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_1",
+      "r1_scenario_10"
+    ],
+    "reason": "Expert requires every program admission to be later followed by counseling (non-operated patient's care is admission then counseling); reversed order in scenario 1 and lone admission in scenario 10 were rejected, so the responded-existence form is too weak.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "replaced_constraint": "RespondedExistence(program admission, counseling)",
+    "constraint": "Response(program admission, counseling)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_2",
+      "r1_scenario_9",
+      "r1_scenario_5"
+    ],
+    "reason": "Expert states antibiotic prophylaxis must already have been given before surgery starts; in scenarios 2, 9 and 5 it appears after start surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "antibiotic prophylaxis",
+      "start surgery"
+    ],
+    "constraint": "Precedence(antibiotic prophylaxis, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11",
+      "r1_scenario_2",
+      "r1_scenario_9"
+    ],
+    "reason": "Expert requires counseling to have already occurred before start surgery; it is absent there (and only precedes via admission ordering in other cases).",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "counseling",
+      "start surgery"
+    ],
+    "constraint": "Precedence(counseling, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_5",
+      "r1_scenario_11",
+      "r1_scenario_2",
+      "r1_scenario_9"
+    ],
+    "reason": "Expert lists carbohydrate loading among the steps that must already have occurred before start surgery; it is missing in all rejected surgery cases.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "carbohydrate loading",
+      "start surgery"
+    ],
+    "constraint": "Precedence(carbohydrate loading, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_5",
+      "r1_scenario_11",
+      "r1_scenario_2",
+      "r1_scenario_9"
+    ],
+    "reason": "Expert lists thromboprophylaxis among the steps that must already have occurred before start surgery; it is missing in all rejected surgery cases.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "thromboprophylaxis",
+      "start surgery"
+    ],
+    "constraint": "Precedence(thromboprophylaxis, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11",
+      "r1_scenario_5"
+    ],
+    "reason": "Expert states start surgery must be followed by normovolemia; it is missing after start surgery in scenarios 11 and 5.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "normovolemia"
+    ],
+    "constraint": "Response(start surgery, normovolemia)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11",
+      "r1_scenario_5"
+    ],
+    "reason": "Expert states start surgery must be followed by ponv; it is missing after start surgery in scenarios 11 and 5.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "ponv"
+    ],
+    "constraint": "Response(start surgery, ponv)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11",
+      "r1_scenario_5"
+    ],
+    "reason": "Expert states start surgery must be followed by laparoscopy; it is missing after start surgery in scenarios 11 and 5.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "laparoscopy"
+    ],
+    "constraint": "Response(start surgery, laparoscopy)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11"
+    ],
+    "reason": "Expert states start surgery must be followed by end surgery; the lone start surgery case was rejected because end surgery never occurs.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "end surgery"
+    ],
+    "constraint": "Response(start surgery, end surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_12",
+      "r1_scenario_3"
+    ],
+    "reason": "Expert requires every end surgery to be followed by multimodal analgesia; the lone end surgery case is rejected and the responded-existence form allows analgesia anywhere, so it must be strengthened.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "replaced_constraint": "RespondedExistence(end surgery, multimodal analgesia)",
+    "constraint": "Response(end surgery, multimodal analgesia)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_12",
+      "r1_scenario_3"
+    ],
+    "reason": "Expert states every end surgery must be followed by nasogastric tube removal; missing in both rejected post-end cases.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "nasogastric tube removal"
+    ],
+    "constraint": "Response(end surgery, nasogastric tube removal)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_12",
+      "r1_scenario_3"
+    ],
+    "reason": "Expert states every end surgery must be followed by early mobilization; missing in both rejected post-end cases.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "constraint": "Response(end surgery, early mobilization)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_12",
+      "r1_scenario_3"
+    ],
+    "reason": "Expert states every end surgery must be followed by early catheter removal; missing in both rejected post-end cases.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "early catheter removal"
+    ],
+    "constraint": "Response(end surgery, early catheter removal)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_13"
+    ],
+    "reason": "Expert rejected a case where a laparoscopy occurs but no end of surgery follows it (and no start surgery triggers the existing rules). Response(laparoscopy, end surgery) makes every laparoscopy be followed by end surgery, forbidding this case while keeping accepted cases r2_scenario_23 (laparoscopy then end surgery) and r2_scenario_31 (end surgery without laparoscopy).",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "laparoscopy",
+      "end surgery"
+    ],
+    "constraint": "Response(laparoscopy, end surgery)",
+    "status": "applied"
+  }
+]

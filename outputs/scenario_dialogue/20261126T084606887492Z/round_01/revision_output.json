@@ -1,0 +1,137 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_24",
+        "r1_scenario_26",
+        "r1_scenario_1",
+        "r1_scenario_19",
+        "r1_scenario_11"
+      ],
+      "reason": "Every rejected case was faulted for not starting with an examination; the expert states the case must begin with patient examination.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "examine patient"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1"
+      ],
+      "reason": "Expert: with two X-rays, the second needs its own preceding risk check. Plain Precedence permits one check for many X-rays, so it is too weak; AlternatePrecedence forces a distinct prior check before each X-ray.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_25"
+      ],
+      "reason": "A lone cast application is rejected because no X-ray precedes it. RespondedExistence only demands that an X-ray occur somewhere, so it is strengthened to a prior-X-ray requirement for applying a cast.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "apply cast",
+        "perform X ray"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "apply cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16"
+      ],
+      "reason": "Repositioning occurred with no prior X-ray, which the expert calls a breach of the prior-X-ray requirement.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform reposition"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_26",
+        "r1_scenario_19",
+        "r1_scenario_11"
+      ],
+      "reason": "All four cases show surgery performed without any prior X-ray, repeatedly cited by the expert as unacceptable.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16"
+      ],
+      "reason": "Cast removal occurred without any prior X-ray, which the expert lists as breaking the prior-X-ray requirement.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16"
+      ],
+      "reason": "Cast removal appeared with no preceding cast application; expert requires removal to be preceded by an application.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_25"
+      ],
+      "reason": "Both cases are rejected because the applied cast is never removed later in the case; expert requires the removal to follow.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_11"
+      ],
+      "reason": "Expert: rehabilitation prescribed before surgery does not count, so surgery must be followed later by rehabilitation. RespondedExistence only requires occurrence, so it is strengthened to Response.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The current round only produced rejections; the newly added rules (Init, per-treatment prior X-ray, cast apply/remove linkage, rehabilitation after surgery) have not yet been exercised by any accepted or borderline case. In particular, orderings involving remove cast, perform reposition, and rehabilitation relative to surgery/reposition still need to be shown, so further rounds are warranted.",
+  "behavior_sufficiently_shown": false
+}

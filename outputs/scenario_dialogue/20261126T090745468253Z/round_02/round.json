@@ -1,0 +1,33 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_29",
+    "scenario_33",
+    "scenario_1",
+    "scenario_38",
+    "scenario_45",
+    "scenario_24"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_45"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform surgery)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform reposition)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All round-2 feedback is consistent with the current specification: every acceptable case (29, 33, 1, 38, 24) is permitted and the only rejected case (45, reposition before X ray) is correctly excluded, so no constraint change is justified. Each rule is also separated from its stricter forms by shown cases: Init by r1_scenario_14; AlternatePrecedence(check,X ray) by r1_scenario_15/13; Precedence(X ray,apply cast) by r1_scenario_16; Response(apply,remove) by r1_scenario_17 and r2_scenario_1; Precedence(apply,remove) by r1_scenario_18 and r2_scenario_24; Precedence(X ray,surgery) by r1_scenario_19 and r1_scenario_12; Response(surgery,rehab) by r1_scenario_20 and r2_scenario_38; Precedence(X ray,reposition) by r2_scenario_45 and r1_scenario_21/r2_scenario_24. Repetition of reposition, cast, surgery and examination, and the examine-only case, are all covered, so further rounds would add little.",
+  "contradicted_judgments": []
+}

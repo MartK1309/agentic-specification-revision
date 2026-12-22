@@ -1,0 +1,263 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_11",
+      "r1_scenario_15",
+      "r1_scenario_27"
+    ],
+    "reason": "Expert states antibiotic prophylaxis must already have taken place before surgery starts and rejects cases where it comes after start surgery; a mere co-occurrence rule is too weak, so the ordering requirement replaces it.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "start surgery",
+      "antibiotic prophylaxis"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "antibiotic prophylaxis",
+      "start surgery"
+    ],
+    "replaced_constraint": "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "constraint": "Precedence(antibiotic prophylaxis, start surgery)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_11",
+      "r1_scenario_15"
+    ],
+    "reason": "Surgery must not start unless counseling has already occurred; r1_scenario_27 rejects a start without prior counseling and the other cases note the missing preoperative steps.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "counseling",
+      "start surgery"
+    ],
+    "constraint": "Precedence(counseling, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_11",
+      "r1_scenario_15"
+    ],
+    "reason": "Surgery must not start unless carbohydrate loading has already occurred; the expert lists carbohydrate loading among the required prior steps.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "carbohydrate loading",
+      "start surgery"
+    ],
+    "constraint": "Precedence(carbohydrate loading, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_11",
+      "r1_scenario_15"
+    ],
+    "reason": "Surgery must not start unless thromboprophylaxis has already occurred; the expert lists thromboprophylaxis among the required prior steps.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "thromboprophylaxis",
+      "start surgery"
+    ],
+    "constraint": "Precedence(thromboprophylaxis, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_15"
+    ],
+    "reason": "Expert requires normovolemia to occur after the start of surgery and rejects cases that stop at start surgery without it.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "normovolemia"
+    ],
+    "constraint": "Response(start surgery, normovolemia)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_15"
+    ],
+    "reason": "Expert requires PONV prophylaxis to occur after the start of surgery and rejects cases that stop at start surgery without it.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "ponv"
+    ],
+    "constraint": "Response(start surgery, ponv)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_15"
+    ],
+    "reason": "Expert requires laparoscopy to occur after the start of surgery and rejects cases lacking it after the start.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "laparoscopy"
+    ],
+    "constraint": "Response(start surgery, laparoscopy)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_15"
+    ],
+    "reason": "Expert requires end surgery to occur after the start of surgery and rejects cases that stop at start surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "end surgery"
+    ],
+    "constraint": "Response(start surgery, end surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21"
+    ],
+    "reason": "The expert rejects laparoscopy that is not followed later by end surgery, so end surgery must eventually follow every laparoscopy.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "laparoscopy",
+      "end surgery"
+    ],
+    "constraint": "Response(laparoscopy, end surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_6"
+    ],
+    "reason": "The expert states the pathway begins with program admission and rejects a case consisting only of counseling, so every case must start with program admission.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "Init(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_28"
+    ],
+    "reason": "Expert says multimodal analgesia must follow later after end surgery, not merely co-occur, so the weaker co-occurrence rule is replaced by a response requirement.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "replaced_constraint": "RespondedExistence(end surgery, multimodal analgesia)",
+    "constraint": "Response(end surgery, multimodal analgesia)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_28"
+    ],
+    "reason": "Expert requires nasogastric tube removal to occur later after end surgery; every case reaching end surgery must eventually contain it.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "nasogastric tube removal"
+    ],
+    "constraint": "Response(end surgery, nasogastric tube removal)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_28"
+    ],
+    "reason": "Expert requires early mobilization to occur later after end surgery; every case reaching end surgery must eventually contain it.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "constraint": "Response(end surgery, early mobilization)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_28"
+    ],
+    "reason": "Expert requires early catheter removal to occur later after end surgery; every case reaching end surgery must eventually contain it.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "early catheter removal"
+    ],
+    "constraint": "Response(end surgery, early catheter removal)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_82"
+    ],
+    "reason": "The expert rejects a case ending with a program admission that is not followed later by counseling, stating every program admission must be followed later by counseling. The co-occurrence form allows this case, so it is tightened to a response requirement; accepted case r3_scenario_72 (all admissions before the single counseling) remains valid.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "replaced_constraint": "RespondedExistence(program admission, counseling)",
+    "constraint": "Response(program admission, counseling)",
+    "direction": "stricter",
+    "status": "applied"
+  }
+]

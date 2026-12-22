@@ -1,0 +1,83 @@
+{
+  "model": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, perform reposition)"
+  ],
+  "scenarios": [
+    {
+      "id": "scenario_101",
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "apply cast",
+        "apply cast",
+        "remove cast"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    },
+    {
+      "id": "scenario_104",
+      "activities": [
+        "examine patient",
+        "perform reposition",
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "allowed_by_current_model": false,
+      "rule_test": true
+    },
+    {
+      "id": "scenario_93",
+      "activities": [
+        "examine patient",
+        "examine patient",
+        "examine patient",
+        "examine patient"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    },
+    {
+      "id": "scenario_85",
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform reposition",
+        "perform reposition"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    },
+    {
+      "id": "scenario_96",
+      "activities": [
+        "examine patient",
+        "check X ray risk"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    },
+    {
+      "id": "scenario_86",
+      "activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform reposition",
+        "check X ray risk",
+        "perform reposition"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    }
+  ]
+}

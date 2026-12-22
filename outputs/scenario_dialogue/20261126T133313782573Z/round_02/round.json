@@ -1,0 +1,78 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_48",
+    "scenario_46",
+    "scenario_41",
+    "scenario_51",
+    "scenario_40",
+    "scenario_34",
+    "scenario_42",
+    "scenario_38",
+    "scenario_43",
+    "scenario_32",
+    "scenario_44",
+    "scenario_45",
+    "scenario_49",
+    "scenario_47",
+    "scenario_39",
+    "scenario_50",
+    "scenario_28",
+    "scenario_20"
+  ],
+  "unacceptable": 12,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_39",
+    "scenario_40",
+    "scenario_41",
+    "scenario_42",
+    "scenario_43",
+    "scenario_44",
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50",
+    "scenario_51"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_40"
+      ],
+      "reason": "Scenario 40 is judged acceptable and ends at pre-enrolment with no subsequent enrolment. The expert accepts a candidate who pre-enrols but does not enrol, so Response(Pre-enrol, Enrol) is too strict and must be removed. Enrolment still requires prior pre-enrolment via the existing Precedence(Pre-enrol, Enrol).",
+      "action": "remove",
+      "template": "Response",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "constraint": "Response(Pre-enrol in the program, Enrol in the program)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet. The rule Precedence(Enter evaluation phase, Receive rejection notification) has no shown case separating it from a stricter ChainPrecedence: the only accepted rejection case (scenario 34) has the rejection immediately after the evaluation, and the rejected case (44) has it before. Whether a rejection may arrive later (not immediately after evaluation) is untested and worth showing. Other unexplored behavior includes co-occurrence of rejection and admission, repeats of test-score upload, and certificate upload timing relative to evaluation.",
+  "contradicted_judgments": []
+}

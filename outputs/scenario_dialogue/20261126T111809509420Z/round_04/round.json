@@ -1,0 +1,41 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_86",
+    "scenario_94",
+    "scenario_93",
+    "scenario_63",
+    "scenario_82",
+    "scenario_65"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_94"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "AtMost1(Pre-enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All five acceptable latest cases (r4_scenario_86, _93, _63, _82, _65) are already permitted, and the one unacceptable case (r4_scenario_94) is already forbidden by NotResponse(admission\u2192rejection). Thus the feedback justifies no change. Across rounds the rules have been separated from stricter forms (admission not immediately before pre-enrol/enrol; multi-registration/evaluation cases) and optional/repeated certificate uploads and both terminal branches have been exercised, so no behavior worth showing remains and further rounds would add little.",
+  "contradicted_judgments": []
+}

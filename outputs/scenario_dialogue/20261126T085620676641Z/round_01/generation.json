@@ -1,0 +1,320 @@
+[
+  {
+    "request": {
+      "purpose": "Rule Precedence(apply cast, remove cast): test its stricter AlternatePrecedence form, which would forbid two cast removals after a single application with no intervening cold application.",
+      "include_activities": [],
+      "ordered_activities": [
+        "apply cast",
+        "remove cast",
+        "remove cast"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_26",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_27",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "apply cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_28",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "remove cast",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_29",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "check X ray risk",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_30",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "check X ray risk",
+            "remove cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule AlternatePrecedence(check X ray risk, perform X ray): test its stricter ChainPrecedence form, which would forbid any other activity between the risk check and the X-ray.",
+      "include_activities": [],
+      "ordered_activities": [
+        "check X ray risk",
+        "prescribe rehabilitation",
+        "perform X ray"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_31",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_32",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_33",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "check X ray risk",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_34",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "apply cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_35",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule Response(perform surgery, prescribe rehabilitation): show a rehabilitation prescription placed before surgery that must not discharge the obligation, i.e. surgery still needs a later prescription.",
+      "include_activities": [],
+      "ordered_activities": [
+        "prescribe rehabilitation",
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_36",
+          "activities": [
+            "examine patient",
+            "prescribe rehabilitation",
+            "check X ray risk",
+            "perform X ray",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_37",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "prescribe rehabilitation",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_35",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_38",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "perform surgery",
+            "prescribe rehabilitation",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_39",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "perform surgery",
+            "check X ray risk",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Coverage: longer combined cases containing every activity, with repeated cast cycle, repositioning, surgery and rehabilitation, so the expert can judge the full treatment flow.",
+      "include_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform reposition",
+        "apply cast",
+        "remove cast",
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 8,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_40",
+          "activities": [
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform surgery",
+            "apply cast",
+            "remove cast",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Coverage: short minimal cases that omit major activities (no X-ray, rehabilitation without surgery, risk check without X-ray) to check which sparse cases the current specification still permits.",
+      "include_activities": [],
+      "ordered_activities": [],
+      "minimum_events": 2,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_41",
+          "activities": [
+            "examine patient",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

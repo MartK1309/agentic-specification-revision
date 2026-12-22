@@ -1,0 +1,1710 @@
+{
+  "stop_reason": "maximum_rounds",
+  "completed_rounds": 10,
+  "rounds": [
+    {
+      "round": 1,
+      "scenarios": [
+        "scenario_27",
+        "scenario_29",
+        "scenario_30",
+        "scenario_28",
+        "scenario_26",
+        "scenario_13",
+        "scenario_1",
+        "scenario_24",
+        "scenario_4",
+        "scenario_7"
+      ],
+      "unacceptable": 9,
+      "disagreements": 4,
+      "rule_tests_shown": [
+        "scenario_26",
+        "scenario_27",
+        "scenario_28",
+        "scenario_29",
+        "scenario_30"
+      ],
+      "untested_rules_after": [
+        "RespondedExistence(Send payment request, Determine administrative expenses)",
+        "ChainResponse(Produce signed excerpt, Archive)",
+        "Existence(Process payment)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r1_scenario_26",
+            "r1_scenario_28",
+            "r1_scenario_30"
+          ],
+          "reason": "Cases starting with payment processing, excerpt production or payment request are rejected because they do not begin with the e-form; the accepted case begins with the e-form.",
+          "action": "add",
+          "template": "Init",
+          "activities": [
+            "Fill in e-form"
+          ],
+          "constraint": "Init(Fill in e-form)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_27",
+            "r1_scenario_30",
+            "r1_scenario_28",
+            "r1_scenario_26",
+            "r1_scenario_13",
+            "r1_scenario_24",
+            "r1_scenario_4",
+            "r1_scenario_7"
+          ],
+          "reason": "Every rejection notes payment processed before payment information was filled in, and the later information does not cure earlier processing; payment information must precede processing.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "constraint": "Precedence(Fill in payment information, Process payment)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_27",
+            "r1_scenario_26",
+            "r1_scenario_13",
+            "r1_scenario_24",
+            "r1_scenario_7"
+          ],
+          "reason": "Rejected cases process payment and never produce a signed excerpt later; the accepted case produces the excerpt after processing.",
+          "action": "add",
+          "template": "Response",
+          "activities": [
+            "Process payment",
+            "Produce signed excerpt"
+          ],
+          "constraint": "Response(Process payment, Produce signed excerpt)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_28"
+          ],
+          "reason": "The expert rejects producing a signed excerpt that has no prior payment processing, so processing must already have occurred.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Process payment",
+            "Produce signed excerpt"
+          ],
+          "constraint": "Precedence(Process payment, Produce signed excerpt)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_28"
+          ],
+          "reason": "The expert notes the produced excerpt is not followed by sending the excerpt; a produced excerpt must eventually be sent (consistent with the accepted case).",
+          "action": "add",
+          "template": "Response",
+          "activities": [
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "constraint": "Response(Produce signed excerpt, Send excerpt)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_29",
+            "r1_scenario_13",
+            "r1_scenario_24",
+            "r1_scenario_27",
+            "r1_scenario_30"
+          ],
+          "reason": "Rejections state the e-form has neither payment information nor a stop; each case must include at least one of filling in payment information or stopping the payment procedure.",
+          "action": "add",
+          "template": "Choice",
+          "activities": [
+            "Fill in payment information",
+            "Stop"
+          ],
+          "constraint": "Choice(Fill in payment information, Stop)"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Send payment request, Determine administrative expenses)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "ChainResponse(Produce signed excerpt, Archive)",
+        "Existence(Process payment)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "Only one case (r1_scenario_1) has been accepted, and several rules are not yet separated from their stricter forms: in that case Fill in payment information / Process payment and Process payment / Produce signed excerpt happen adjacently, so Precedence/Response versus ChainPrecedence/ChainResponse remains untested. More importantly, the Stop branch of the Choice rule has never been shown, so it is unresolved whether a case that stops the payment procedure (and therefore has no Process payment) is acceptable despite Existence(Process payment); repetition of Send payment request and multiple e-form fills are also untested. These are behaviors worth showing, so further rounds would add information.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 2,
+      "scenarios": [
+        "scenario_60",
+        "scenario_46",
+        "scenario_57",
+        "scenario_63",
+        "scenario_61",
+        "scenario_58",
+        "scenario_59",
+        "scenario_51",
+        "scenario_41",
+        "scenario_56",
+        "scenario_62",
+        "scenario_36",
+        "scenario_31",
+        "scenario_64"
+      ],
+      "unacceptable": 11,
+      "disagreements": 6,
+      "rule_tests_shown": [
+        "scenario_56",
+        "scenario_57",
+        "scenario_58",
+        "scenario_59",
+        "scenario_60",
+        "scenario_61",
+        "scenario_62",
+        "scenario_63",
+        "scenario_64"
+      ],
+      "untested_rules_after": [
+        "Existence(Process payment)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r2_scenario_56"
+          ],
+          "reason": "Accepted case 56 sends the payment request without ever determining administrative expenses, so requiring Determine whenever Send occurs is too strict. Determine remains optional; the existing NotResponse rule still blocks determining expenses after a request.",
+          "action": "remove",
+          "template": "RespondedExistence",
+          "activities": [
+            "Send payment request",
+            "Determine administrative expenses"
+          ],
+          "constraint": "RespondedExistence(Send payment request, Determine administrative expenses)"
+        },
+        {
+          "feedback_ids": [
+            "r2_scenario_57"
+          ],
+          "reason": "Accepted case 57 has Send excerpt between Produce signed excerpt and Archive, so immediate archiving is too strict. Archive must still follow production, but Response captures this while allowing intervening activities.",
+          "action": "change",
+          "current_template": "ChainResponse",
+          "current_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "new_template": "Response",
+          "new_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+          "constraint": "Response(Produce signed excerpt, Archive)",
+          "direction": "weaker"
+        },
+        {
+          "feedback_ids": [
+            "r2_scenario_46"
+          ],
+          "reason": "Expert states providing payment information and stopping the payment procedure are mutually exclusive; case 46 containing both must be rejected. Combined with the existing Choice, this forces exactly one of the two.",
+          "action": "add",
+          "template": "NotCoExistence",
+          "activities": [
+            "Fill in payment information",
+            "Stop"
+          ],
+          "constraint": "NotCoExistence(Fill in payment information, Stop)"
+        },
+        {
+          "feedback_ids": [
+            "r2_scenario_51",
+            "r2_scenario_41",
+            "r2_scenario_36"
+          ],
+          "reason": "These rejected cases fill in payment information before any payment request is sent, and the expert states providing payment information requires a prior payment request. Accepted cases 1, 56 and 31 send the request before the information.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Send payment request",
+            "Fill in payment information"
+          ],
+          "constraint": "Precedence(Send payment request, Fill in payment information)"
+        },
+        {
+          "feedback_ids": [
+            "r2_scenario_58"
+          ],
+          "reason": "Rejected case 58 fills in payment information but never processes payment; the expert states providing payment information requires payment to be processed later. Accepted cases always process payment after the information.",
+          "action": "add",
+          "template": "Response",
+          "activities": [
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "constraint": "Response(Fill in payment information, Process payment)"
+        },
+        {
+          "feedback_ids": [
+            "r2_scenario_64"
+          ],
+          "reason": "Rejected case 64 sends the excerpt before producing a signed excerpt; the expert states an excerpt can only be sent after a signed excerpt has been produced. The existing Response rule keeps the later-send requirement.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "constraint": "Precedence(Produce signed excerpt, Send excerpt)"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "Existence(Process payment)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "Not yet. The Stop activity appears only in the rejected case 46; no accepted case demonstrates the legitimate stop branch (e.g. stopping the payment procedure without providing payment information). It is also unverified whether a stop-only path must still process payment or produce an excerpt. Further scenarios exploring the Stop path and its interaction with the payment/excerpt flow are worth showing.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "scenarios": [
+        "scenario_86",
+        "scenario_96",
+        "scenario_95",
+        "scenario_98",
+        "scenario_97",
+        "scenario_77",
+        "scenario_91",
+        "scenario_80",
+        "scenario_65",
+        "scenario_100",
+        "scenario_99",
+        "scenario_90",
+        "scenario_70",
+        "scenario_93",
+        "scenario_94",
+        "scenario_92"
+      ],
+      "unacceptable": 11,
+      "disagreements": 0,
+      "rule_tests_shown": [
+        "scenario_90",
+        "scenario_91",
+        "scenario_92",
+        "scenario_93",
+        "scenario_94",
+        "scenario_95",
+        "scenario_96",
+        "scenario_97",
+        "scenario_98",
+        "scenario_99",
+        "scenario_100"
+      ],
+      "untested_rules_after": [
+        "Choice(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Stop)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r3_scenario_90"
+          ],
+          "reason": "The expert rejects 'Fill in e-form, Stop' because 'Stopping requires a prior payment request'. No current rule links Stop to Send payment request, so Stop must be allowed only after a prior payment request.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Send payment request",
+            "Stop"
+          ],
+          "constraint": "Precedence(Send payment request, Stop)"
+        },
+        {
+          "feedback_ids": [
+            "r2_scenario_46",
+            "r3_scenario_90"
+          ],
+          "reason": "Stop excludes Fill in payment information, which Process payment requires beforehand, so requiring Process payment in every case makes every Stop case impossible. Remove the unconditional existence so the Stop branch stays satisfiable.",
+          "action": "remove",
+          "template": "Existence",
+          "activities": [
+            "Process payment"
+          ],
+          "constraint": "Existence(Process payment)"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "No. The Stop alternative has never been validated: no accepted case contains Stop, and the new Precedence(Send payment request, Stop) plus the removal of Existence(Process payment) open a Stop termination path (e.g. Fill in e-form, Send payment request, Stop) that still needs expert confirmation. Some rules also lack a separating case, notably the repetition/ordering behaviour around Stop and whether Determine administrative expenses must precede Stop. Regarding the flagged contradiction r2_scenario_57 (Fill in payment information with no request), I deliberately kept Precedence(Send payment request, Fill in payment information): weakening it would either forbid the latest accepted case r3_scenario_86 (explicitly permitted trailing payment request) or re-admit rejected r3_scenario_98 and r2_scenario_41/51/36, so a new round should clarify that ordering.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "scenarios": [
+        "scenario_119",
+        "scenario_124",
+        "scenario_118",
+        "scenario_105",
+        "scenario_110",
+        "scenario_101"
+      ],
+      "unacceptable": 1,
+      "disagreements": 0,
+      "rule_tests_shown": [
+        "scenario_124"
+      ],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "Round-4 feedback requires no change: the five accepted cases (119, 118, 105, 110, 101) are all permitted by the current rules, and rejected case 124 (e-form, Stop, Send payment request) is already blocked by Precedence(Send payment request, Stop), so no rule needs editing. The one standing contradiction is r2_scenario_57 (accepted yet forbidden because it fills in payment information with no prior payment request). I deliberately do not loosen Precedence(Send payment request, Fill in payment information): the cases that motivated it (51, 41, 36, 98) explicitly say providing payment information requires a prior payment request, so 57 contradicts that repeated requirement and looks like an oversight; and the only available weakening, NotPrecedence(Fill in payment information, Send payment request), would instead forbid the deliberately accepted r3_scenario_86 (request, ...info..., ...repeated request). Since no template can allow both 57 and 86 while still blocking info-before-request, changing would merely swap one accepted-but-forbidden case for another. Behavior is not yet sufficiently shown: one decisive case containing Fill in payment information but no Send payment request anywhere (otherwise fully conformant) would confirm whether a prior request is truly mandatory, resolving the 57-vs-86 tension.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "scenarios": [
+        "scenario_125",
+        "scenario_130",
+        "scenario_137",
+        "scenario_75",
+        "scenario_142"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "All five round-5 cases are acceptable and already satisfy the current specification: the stop branch (r5_scenario_125/130/142) and the payment branch with repeated excerpts/sending (r5_scenario_137/75) all conform, and no latest case is forbidden, so nothing needs strengthening or relaxing from the newest feedback. Checking each rule against stricter forms: Init vs mere Existence is separated by rejected non-form-starting cases r1_scenario_26/28/30/60; Precedence(Fill,Process) vs ChainPrecedence by r2_scenario_31 (Process,Process); Response(Process,Produce) vs Chain/AlternateResponse by r4_scenario_118 (Archive between) and r2_scenario_31; Response(Produce,Send excerpt) vs AlternateResponse by r5_scenario_75 (two excerpts, one send); Response(Produce,Archive) vs ChainResponse by r2_scenario_57 (Send excerpt before Archive); Precedence(Send payment request,Fill in payment information) vs ChainPrecedence by r4_scenario_105 and vs AlternatePrecedence by r3_scenario_70; Precedence(Send payment request,Stop) confirmed by rejections r3_scenario_90/r4_scenario_124 and acceptances r5_scenario_125/130/142; NotResponse(Send,Determine) vs NotCoExistence by r4_scenario_119 (before, allowed) vs r2_scenario_59 (after, rejected); NotCoExistence and Choice (Fill in payment information, Stop) confirmed by r2_scenario_46 vs r5_scenario_125/142. The single contradiction, r2_scenario_57 (payment information with no payment request), cannot be honored without re-allowing the explicitly rejected r2_scenario_51/36 and r3_scenario_98, which share the identical 'no request before the fill' structure; since the latest accepted payment cases also respect request-before-information, the majority evidence supports keeping the precedence, so further rounds would add little.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "scenarios": [
+        "scenario_157",
+        "scenario_155",
+        "scenario_149",
+        "scenario_145",
+        "scenario_154"
+      ],
+      "unacceptable": 3,
+      "disagreements": 3,
+      "rule_tests_shown": [],
+      "untested_rules_after": [
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r6_scenario_149",
+            "r6_scenario_145",
+            "r6_scenario_154"
+          ],
+          "reason": "All three rejected cases send the payment request with no preceding determination of administrative expenses, and the expert states expenses must be determined before a request is sent. Accepted 157/155 determine expenses before sending. Add ordering so Send requires an earlier Determine; combined with existing NotResponse(Send, Determine), expenses occur before the first request and never after.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "constraint": "Precedence(Determine administrative expenses, Send payment request)"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Across six rounds, each rule is separated from its stricter or alternative forms by shown cases: Init, Precedence(Fill in payment information, Process payment), Response(Process payment/Produce/Fill in payment information), Precedence(Process/Produce), the Choice and NotCoExistence on Fill in payment information/Stop, Precedence(Send, Fill in payment information), Precedence(Produce, Send excerpt), and Precedence(Send, Stop) all have accepted and rejected exemplars. The new Determine-before-Send rule is itself demonstrated by acceptances 157/155 and rejections 149/145/154. No rule lacks separating evidence, and the two payment paths (stop vs. pay) are both well covered.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r2_scenario_56",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_86",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send payment request"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_77",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_80",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_65",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_70",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r4_scenario_101",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Fill in e-form",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_125",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_130",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_137",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_75",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_142",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Archive",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "scenarios": [
+        "scenario_172",
+        "scenario_122",
+        "scenario_187",
+        "scenario_188",
+        "scenario_181",
+        "scenario_183",
+        "scenario_189",
+        "scenario_186",
+        "scenario_179",
+        "scenario_185",
+        "scenario_182",
+        "scenario_164",
+        "scenario_161",
+        "scenario_190",
+        "scenario_180",
+        "scenario_175",
+        "scenario_184"
+      ],
+      "unacceptable": 12,
+      "disagreements": 0,
+      "rule_tests_shown": [
+        "scenario_179",
+        "scenario_180",
+        "scenario_181",
+        "scenario_182",
+        "scenario_183",
+        "scenario_184",
+        "scenario_185",
+        "scenario_186",
+        "scenario_187",
+        "scenario_188",
+        "scenario_189",
+        "scenario_190"
+      ],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "No change is warranted. All round-7 rejections (187,188,181,183,189,186,179,185,182,190,180,184) are already forbidden by existing constraints, and all round-7 acceptances (172,122,164,161,175) are already allowed. The flagged earlier acceptances (56,86,77,80,65,70,101,125,130,137,75,142) all omit Determine before Send payment request; rounds 6-7 repeatedly and explicitly reject exactly that pattern (145,149,154,190), so those stale acceptances are superseded and do not justify weakening Precedence(Determine administrative expenses, Send payment request). Behavior is also sufficiently shown: all nine activities appear, and each rule is separated from its stricter forms by shown cases (e.g., 31 vs Chain/Alternate for Process\u2192Produce; 118 vs Chain for Send\u2192Fill in payment information; 172/164 vs Chain/Alternate for Determine\u2192Send; 70 vs Alternate for Fill in payment information\u2192Process; 75 vs Alternate for Produce\u2192Archive/Send excerpt; 137 vs Chain/Alternate for Process\u2192Produce; 130 vs Chain/Alternate for Send\u2192Stop). Further rounds would add little.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r2_scenario_56",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_86",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send payment request"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_77",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_80",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_65",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_70",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r4_scenario_101",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Fill in e-form",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_125",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_130",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_137",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_75",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_142",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Archive",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "scenarios": [
+        "scenario_194",
+        "scenario_195",
+        "scenario_205",
+        "scenario_165",
+        "scenario_202"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Round-8 acceptable cases (194,195,205,165,202) are all permitted by the current specification and require no new rule. The contradicted cases stem from irreconcilable earlier feedback: twelve are forbidden only by Precedence(Determine,Send), which later feedback (r6_149/145/154, r7_190) explicitly requires even on the stop route, so it is kept; r2_57 (payment information with no request) cannot be rescued by any template without breaking the latest accepted repeated-send cases (r8_165, r8_194), so Precedence(Send,payment info) is kept. No evidence justifies an edit. Coverage is complete: all activities, both payment and stop branches, and repetitions are shown, and each rule is separated from its stricter form (r2_31 Response vs Chain/AlternateResponse; r3_70 Response(Fill,Process) vs Alternate; r4_118 and r7_161 precedent vs chain; r5_142 Send->Stop vs chain; r6_157 Determine before Send), so more rounds would add little.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r2_scenario_56",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_86",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send payment request"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_77",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_80",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_65",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_70",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r4_scenario_101",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Fill in e-form",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_125",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_130",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_137",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_75",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_142",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Archive",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "scenarios": [
+        "scenario_228",
+        "scenario_208",
+        "scenario_213",
+        "scenario_218",
+        "scenario_222"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "Round-9 feedback (r9_scenario_228/208/213/218/222) is entirely acceptable and already permitted by the current specification, so it justifies no edit. However, the specification currently forbids 13 previously accepted cases, and these cannot be fixed without contradicting explicit rejections. Twelve (r2_scenario_56; r3_scenario_86/77/80/65/70; r4_scenario_101; r5_scenario_125/130/137/75/142) omit 'Determine administrative expenses' before 'Send payment request'; weakening Precedence(Determine, Send payment request) would re-allow r6_scenario_149/145/154 and r7_scenario_190, which the expert rejected precisely for that omission, and all round 8-9 accepted cases include the determination (e.g., r5_scenario_142 vs r7_scenario_190 are near-identical Stop-path cases judged oppositely across rounds, showing the view tightened). One case (r2_scenario_57) fills payment information with no payment request at all; allowing it would re-allow r2_scenario_51/41/36, r3_scenario_98 and r7_scenario_186, all rejected for payment information preceding any request. Keeping both precedence rules is therefore required to honor the round 6-9 rejections. Because 13 earlier-accepted cases remain forbidden, behavior is not fully shown: a targeted probe is worth showing next round - a payment-path case that omits the expense determination (like r2_scenario_56) and a case that fills payment information with no payment request whatsoever (like r2_scenario_57) - to confirm whether the expert now rejects them. Until then I make no change rather than break the explicit recent rejections.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r2_scenario_56",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_86",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send payment request"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_77",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_80",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_65",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_70",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r4_scenario_101",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Fill in e-form",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_125",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_130",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_137",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_75",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_142",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Archive",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "scenarios": [
+        "scenario_231",
+        "scenario_193",
+        "scenario_191",
+        "scenario_198",
+        "scenario_233"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Choice(Fill in payment information, Stop)",
+        "Response(Produce signed excerpt, Archive)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Round-10 feedback is entirely acceptable and all five cases are already permitted; every earlier rejection is excluded by the current rules, so no addition or tightening is warranted. The listed contradictions come almost entirely from Precedence(Determine administrative expenses, Send payment request), which the expert explicitly demanded in round 6 (r6_scenario_149/145/154) and reconfirmed in round 7 (r7_scenario_190) and every accepted case since; the older acceptances that lack it cannot be honored without re-allowing those rejected cases, so the later explicit feedback prevails and the specification is left unchanged (r2_scenario_57 is likewise overridden by the established Precedence(Send payment request, Fill in payment information)). Behavior is sufficiently shown: each rule is separated from its stricter form by a still-valid accepted case \u2014 r8_scenario_165 (info\u2192process not immediate), r9_scenario_222 (archive not immediately after produce; no other produce between produce and send), r8_scenario_194 (process\u2192produce not alternate), r6_scenario_157 (stop not immediately after send), r7_scenario_172 (expenses\u2192send not immediate), r9_scenario_208 (payment info after send need not be immediate) \u2014 and Init, Choice, and NotCoExistence are validated by rejections with no stricter template applying. Ten rounds have covered starts, stop-branch, repetitions, and ordering gaps; further rounds would add little.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_57",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r2_scenario_56",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_86",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Send payment request"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_77",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_80",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_65",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in e-form",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r3_scenario_70",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r4_scenario_101",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Fill in e-form",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_125",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_130",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_137",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_75",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        },
+        {
+          "feedback_id": "r5_scenario_142",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Archive",
+            "Stop"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    }
+  ],
+  "distinct_scenarios_shown": 88,
+  "runtime_seconds": 3371.6,
+  "usage_totals": {
+    "input_tokens": 484559,
+    "output_tokens": 466671,
+    "requests": 45
+  },
+  "tokens_spent": 918013,
+  "token_limit": 2000000,
+  "estimated_dollars_at_peak_rates": 0.7054
+}

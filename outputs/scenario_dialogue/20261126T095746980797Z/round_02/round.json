@@ -1,0 +1,145 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_59",
+    "scenario_58",
+    "scenario_66",
+    "scenario_60",
+    "scenario_70",
+    "scenario_57",
+    "scenario_61",
+    "scenario_32",
+    "scenario_47",
+    "scenario_64",
+    "scenario_52",
+    "scenario_62",
+    "scenario_67",
+    "scenario_68",
+    "scenario_65",
+    "scenario_63",
+    "scenario_69",
+    "scenario_42",
+    "scenario_39"
+  ],
+  "unacceptable": 17,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_57",
+    "scenario_58",
+    "scenario_59",
+    "scenario_60",
+    "scenario_61",
+    "scenario_62",
+    "scenario_63",
+    "scenario_64",
+    "scenario_65",
+    "scenario_66",
+    "scenario_67",
+    "scenario_68",
+    "scenario_69",
+    "scenario_70"
+  ],
+  "untested_rules_after": [
+    "ChainResponse(end surgery, early mobilization)",
+    "NotResponse(end surgery, start surgery)",
+    "Response(program admission, counseling)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Init(program admission)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_58"
+      ],
+      "reason": "Expert accepts r2_scenario_58, which contains two program admissions, explicitly stating 'repeated admissions are allowed'. AtMost1(program admission) wrongly forbids this accepted case, so the constraint must be removed.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ],
+      "constraint": "AtMost1(program admission)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_59",
+        "r2_scenario_66",
+        "r2_scenario_60",
+        "r2_scenario_70",
+        "r2_scenario_57",
+        "r2_scenario_61",
+        "r2_scenario_32",
+        "r2_scenario_47",
+        "r2_scenario_64",
+        "r2_scenario_52",
+        "r2_scenario_62",
+        "r2_scenario_67",
+        "r2_scenario_68",
+        "r2_scenario_65",
+        "r2_scenario_63",
+        "r2_scenario_69",
+        "r2_scenario_42"
+      ],
+      "reason": "Every rejected scenario begins with an activity other than program admission, and both accepted cases (r2_58, r2_39) begin with program admission. The expert requires the pathway to start with program admission, so an Init constraint is added.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "program admission"
+      ],
+      "constraint": "Init(program admission)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_59",
+        "r2_scenario_66",
+        "r2_scenario_61",
+        "r2_scenario_32",
+        "r2_scenario_64",
+        "r2_scenario_67",
+        "r2_scenario_68",
+        "r2_scenario_65",
+        "r2_scenario_63",
+        "r2_scenario_42"
+      ],
+      "reason": "Expert repeatedly rejects cases because 'the laparoscopy has no later end of surgery', requiring every laparoscopy to be followed later by end surgery. No such rule exists yet, so a Response(laparoscopy, end surgery) constraint is added.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "laparoscopy",
+        "end surgery"
+      ],
+      "constraint": "Response(laparoscopy, end surgery)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "ChainResponse(end surgery, early mobilization)",
+    "NotResponse(end surgery, start surgery)",
+    "Response(program admission, counseling)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Init(program admission)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The current rules now cover start-of-pathway (Init), the precedence chain before start surgery, post-end-surgery responses, and laparoscopy\u2192end surgery. However, several activities (fasting, preanesthesia, bowel preparation, abdominal drainage, normothermia, gut stimulation, audit, nasogastric/catheter removal timing) still have no explored ordering constraints, and for some Response rules we lack accepted cases that clearly separate them from AlternateResponse/ChainResponse. Further rounds could still surface domain requirements, so behavior is not yet fully shown.",
+  "contradicted_judgments": []
+}

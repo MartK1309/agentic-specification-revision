@@ -1,0 +1,21 @@
+{
+  "unit_id": "not_precedence|Admission NC|IV Antibiotics",
+  "method": "none",
+  "action": "keep",
+  "if_forced_action": null,
+  "uncertain": true,
+  "chosen_relax_index": null,
+  "chosen_relax": null,
+  "chosen_stricter_index": null,
+  "chosen_stricter": null,
+  "rationale": "The supplied domain context contains no sentence governing “Admission NC” or “IV Antibiotics”; it is silent on this constraint.\n\nObserved behavior: every listed violation has at least one Admission NC before a later IV Antibiotics. In most cases other activities intervene (often IV Liquid or ER Sepsis Triage, sometimes repeated Admission NC), while a couple of traces show IV Antibiotics immediately after Admission NC. This suggests that administration of IV Antibiotics after Admission NC recurs rather than being a one-off recording slip, but the traces alone cannot show whether those are legitimate clinical exceptions, recording-order artifacts, or true violations.\n\nThe evidence does not settle the intended rule. Nothing states that the process genuinely permits IV Antibiotics after Admission NC, and nothing supports replacing the mined rule with the narrower “not immediately after Admission NC” form. That weaker option would still be violated by the immediate-succession traces and would add a timing-specific restriction not documented here. Conversely, the repeats are not enough to prove the mined rule is correct. The missing evidence is a policy or process statement saying whether IV Antibiotics may follow Admission NC and, if so, whether only immediate succession is forbidden. Because that is unresolved, keep the mined rule provisionally and mark the case uncertain.",
+  "model": "ocg/deepseek-v4.1-flash",
+  "temperature": null,
+  "user_prompt": "Constraint:\nIV Antibiotics must not occur after Admission NC has occurred.\n\nCases the constraint breaks on (each line is one case, activities in order):\n<ER Registration, ER Triage, ER Sepsis Triage, CRP, LacticAcid, Leucocytes, Admission NC, IV Liquid, IV Antibiotics, CRP, Leucocytes, Release A>\n<ER Registration, ER Triage, ER Sepsis Triage, CRP, Leucocytes, LacticAcid, Admission NC, IV Liquid, IV Antibiotics, CRP, Release A>\n<ER Registration, ER Triage, LacticAcid, CRP, Leucocytes, IV Liquid, ER Sepsis Triage, Admission NC, IV Antibiotics, CRP, CRP, Leucocytes, CRP, Leucocytes, Release A, Return ER>\n<ER Registration, ER Triage, ER Sepsis Triage, Leucocytes, LacticAcid, CRP, Admission NC, IV Liquid, IV Antibiotics>\n<ER Registration, ER Triage, ER Sepsis Triage, LacticAcid, Leucocytes, CRP, Admission NC, Admission NC, IV Antibiotics, IV Liquid, CRP, Leucocytes, CRP, Leucocytes, CRP, CRP, Leucocytes, Admission NC, Admission IC, LacticAcid, Leucocytes, CRP, CRP, Leucocytes, LacticAcid, Admission NC, Release A>\n<ER Registration, ER Triage, Leucocytes, CRP, LacticAcid, IV Liquid, Admission NC, ER Sepsis Triage, IV Antibiotics, Release A>\n<ER Registration, ER Triage, CRP, Leucocytes, LacticAcid, Admission NC, ER Sepsis Triage, IV Liquid, IV Antibiotics, Release A>\n<ER Registration, ER Triage, CRP, LacticAcid, Leucocytes, IV Liquid, Admission NC, ER Sepsis Triage, IV Antibiotics, Admission IC, CRP, LacticAcid, Leucocytes, Leucocytes, CRP, LacticAcid, Admission NC, Leucocytes, CRP, CRP, Leucocytes, Release A>\n<ER Registration, ER Triage, ER Sepsis Triage, Leucocytes, LacticAcid, CRP, Admission NC, Admission NC, Admission IC, LacticAcid, Leucocytes, CRP, Leucocytes, LacticAcid, IV Liquid, IV Antibiotics, Leucocytes, CRP, LacticAcid, LacticAcid, Leucocytes, CRP, Admission NC, Leucocytes, Leucocytes, Release A, Return ER>\n<ER Registration, ER Triage, CRP, Leucocytes, LacticAcid, Admission NC, ER Sepsis Triage, IV Liquid, IV Antibiotics, Admission NC, Leucocytes, CRP, Release A>\n<ER Triage, ER Registration, Leucocytes, CRP, LacticAcid, ER Sepsis Triage, Admission NC, IV Liquid, IV Antibiotics>\n\nAvailable actions: keep, relax, remove\n\nRelax options:\n[0] IV Antibiotics must not occur immediately after Admission NC.\n\nReturn your decision as action (keep, relax, remove), chosen_relax_index when relaxing and uncertain (true when the evidence does not settle the rule), and a rationale.",
+  "usage": {
+    "input_tokens": 4381,
+    "output_tokens": 3451,
+    "reasoning_tokens": 3087
+  },
+  "run": 0
+}

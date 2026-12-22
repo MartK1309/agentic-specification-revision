@@ -1,0 +1,60 @@
+{
+  "description": "Starting specification for the university scenario dialogue, extracted once from the 2022-23 admission rules and frozen.",
+  "label": "mixed",
+  "type_note": "The rule types were assigned after the extraction by comparing each extracted rule with the reference; the extraction itself did not use them.",
+  "rules": [
+    {
+      "rule": "Precedence(Create a candidate account, Register for selection round)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Register for selection round, Enter evaluation phase)",
+      "type": "weaker",
+      "gold_rule": "AlternatePrecedence(Register for selection round, Enter evaluation phase)"
+    },
+    {
+      "rule": "Precedence(Upload admission test score, Enter evaluation phase)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Receive admission notification, Pre-enrol in the program)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Receive admission notification, Enrol in the program)",
+      "type": "extra"
+    },
+    {
+      "rule": "Response(Pre-enrol in the program, Enrol in the program)",
+      "type": "extra",
+      "contradicted_by": "An admitted candidate may never pay the subscription fee or pre-enrol, and a pre-enrolled candidate may never enrol."
+    }
+  ],
+  "selection": "First of three extraction runs. Chosen because it was first, without comparing it to the reference.",
+  "source_pdf": "source_documentation_2022_23.pdf",
+  "source_text": "source_documentation_2022_23.txt",
+  "source_text_sha256": "fa3b53772c607b2be5726cc535db6718052f526979a528cf53ca6dcda9a02ac5",
+  "source_text_note": "Docling export of the PDF, read from the isolated Weaviate index in chunk order with section headings. This exact text was sent in the prompt.",
+  "activities": [
+    "Create a candidate account",
+    "Register for selection round",
+    "Enter evaluation phase",
+    "Upload admission test score",
+    "Receive rejection notification",
+    "Receive admission notification",
+    "Pay subscription fee",
+    "Pre-enrol in the program",
+    "Enrol in the program",
+    "Upload certificates"
+  ],
+  "prompt": "src/text_based/iteration_prompt.py, started from an empty model with no examples",
+  "prompt_version": 1,
+  "prompt_sha256": "085d9e1da739e18247896700d065473d0a013f63990ca6b796f5030e495ee6da",
+  "model": "ocg/deepseek-v4.1-flash",
+  "reasoning_effort": "high",
+  "thinking": true,
+  "extracted_at": "2026-11-04T13:31:20+00:00",
+  "run_folder": "outputs/probes/university_document_extraction/run1",
+  "activity_mapping": "Left to the model. The text keeps its own wording and the prompt lists the ten activity names.",
+  "run_folder_note": "The model's reasons and its open suggestions are kept only in run_folder (answer.json, model.json) for checking. The dialogue starts from the rules alone."
+}

@@ -1,0 +1,30 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_100",
+    "scenario_101",
+    "scenario_102",
+    "scenario_28"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Response(apply cast, remove cast)",
+    "Response(perform surgery, prescribe rehabilitation)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All four latest scenarios (100, 101, 102, 28) were accepted and are fully consistent with the current specification, so no change is warranted. Each rule is separated from its stricter forms by at least one shown case: Init by every accepted start; AlternatePrecedence by scenario 28 (non-adjacent check) separated from ChainPrecedence plus rejection of scenario 52; Precedence(X-ray\u2192apply cast) by 101, (X-ray\u2192reposition) by 69, (X-ray\u2192surgery) by 102, (X-ray\u2192remove cast) by 101, (apply cast\u2192remove cast) by 100, all separated from ChainPrecedence; Response(apply cast\u2192remove cast) by 100 separated from ChainResponse and rejection of 57; Response(surgery\u2192rehab) by 69 separated from AlternateResponse and rejection of 58. All activities and orderings have been exercised, so further rounds would add little.",
+  "contradicted_judgments": []
+}

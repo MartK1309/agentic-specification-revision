@@ -1,0 +1,199 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_11",
+        "r1_scenario_15",
+        "r1_scenario_27"
+      ],
+      "reason": "Expert states antibiotic prophylaxis must already have taken place before surgery starts and rejects cases where it comes after start surgery; a mere co-occurrence rule is too weak, so the ordering requirement replaces it.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "start surgery",
+        "antibiotic prophylaxis"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "antibiotic prophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_11",
+        "r1_scenario_15"
+      ],
+      "reason": "Surgery must not start unless counseling has already occurred; r1_scenario_27 rejects a start without prior counseling and the other cases note the missing preoperative steps.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "counseling",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_11",
+        "r1_scenario_15"
+      ],
+      "reason": "Surgery must not start unless carbohydrate loading has already occurred; the expert lists carbohydrate loading among the required prior steps.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "carbohydrate loading",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_11",
+        "r1_scenario_15"
+      ],
+      "reason": "Surgery must not start unless thromboprophylaxis has already occurred; the expert lists thromboprophylaxis among the required prior steps.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "thromboprophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_15"
+      ],
+      "reason": "Expert requires normovolemia to occur after the start of surgery and rejects cases that stop at start surgery without it.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "normovolemia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_15"
+      ],
+      "reason": "Expert requires PONV prophylaxis to occur after the start of surgery and rejects cases that stop at start surgery without it.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "ponv"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_15"
+      ],
+      "reason": "Expert requires laparoscopy to occur after the start of surgery and rejects cases lacking it after the start.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "laparoscopy"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_15"
+      ],
+      "reason": "Expert requires end surgery to occur after the start of surgery and rejects cases that stop at start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "end surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21"
+      ],
+      "reason": "The expert rejects laparoscopy that is not followed later by end surgery, so end surgery must eventually follow every laparoscopy.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "laparoscopy",
+        "end surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6"
+      ],
+      "reason": "The expert states the pathway begins with program admission and rejects a case consisting only of counseling, so every case must start with program admission.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_28"
+      ],
+      "reason": "Expert says multimodal analgesia must follow later after end surgery, not merely co-occur, so the weaker co-occurrence rule is replaced by a response requirement.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_28"
+      ],
+      "reason": "Expert requires nasogastric tube removal to occur later after end surgery; every case reaching end surgery must eventually contain it.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "nasogastric tube removal"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_28"
+      ],
+      "reason": "Expert requires early mobilization to occur later after end surgery; every case reaching end surgery must eventually contain it.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "early mobilization"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_28"
+      ],
+      "reason": "Expert requires early catheter removal to occur later after end surgery; every case reaching end surgery must eventually contain it.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "early catheter removal"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All eight shown cases were rejected, so no accepted case yet separates any rule from its stricter forms (e.g. whether post-operative steps or analgesia may repeat, whether audit may open a case, whether end surgery must be the final step). Several activities (fasting, bowel preparation, abdominal drainage, normothermia, gut stimulation, audit, ...) were never exercised, so further rounds would still add information.",
+  "behavior_sufficiently_shown": false
+}

@@ -1,0 +1,10 @@
+{
+  "explanation": "Selection for the next expert review, chosen to separate stricter template variants of the current rules. scenario_1 (Fill in e-form, Determine administrative expenses, Send payment request, Fill in payment information, Process payment, Produce signed excerpt, Archive, Send excerpt) is the clean full path confirming Existence(Fill in e-form), Existence(Process payment) and ChainResponse(Produce signed excerpt, Archive), and first-time display of Fill in payment information and Send excerpt. scenario_4 keeps the complete downstream chain but repeats Process payment with Fill in payment information between the two occurrences, testing whether Existence(Process payment) means exactly-once or merely at-least-once. scenario_13 (Process payment, Fill in e-form, Fill in e-form) is the minimal case allowed by at-least-once Existence(Fill in e-form) that a stricter exactly-once form would forbid. scenario_24 (Determine administrative expenses, Send payment request, Process payment, Send payment request) separates RespondedExistence + NotResponse from the stricter AlternatePrecedence(Determine administrative expenses, Send payment request), since the second Send payment request has no new Determine administrative expenses before it. scenario_7 places Stop, an activity no rule mentions and never shown to the expert, as the closing event after a complete payment procedure and Determine before Send. Not separated: whether Stop may be repeated or may precede the procedure (the generated Stop-heavy cases were degenerate and could not isolate a cause), and no variant of RespondedExistence(Produce signed excerpt, Archive) is needed because ChainResponse already states the strict form. Specification unchanged in this step.",
+  "scenario_ids": [
+    "scenario_1",
+    "scenario_4",
+    "scenario_7",
+    "scenario_13",
+    "scenario_24"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "description": "Over-constrained start. Hand-picked on 2026-11-13 for methodology increment 24.0. The reference with one rule replaced by a stricter form and two wrong rules added, one from each of the relation, existence and negative relation template groups. A sentence in documentation.txt contradicts each wrong rule.",
+  "label": "over-constrained",
+  "rules": [
+    {
+      "rule": "Init(program admission)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Response(program admission, counseling)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(counseling, start surgery)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(carbohydrate loading, start surgery)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(thromboprophylaxis, start surgery)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(antibiotic prophylaxis, start surgery)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Response(start surgery, normovolemia)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Response(start surgery, ponv)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Response(start surgery, laparoscopy)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Response(laparoscopy, end surgery)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Response(end surgery, multimodal analgesia)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Response(end surgery, nasogastric tube removal)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Response(end surgery, early catheter removal)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "ChainResponse(end surgery, early mobilization)",
+      "type": "stricter",
+      "gold_rule": "Response(end surgery, early mobilization)",
+      "template_group": "relation",
+      "contradicted_by": "The steps after the start of surgery and after the end of surgery can also occur in any order and can be repeated, and surgery can be started and ended more than once."
+    },
+    {
+      "rule": "AtMost1(program admission)",
+      "type": "extra",
+      "template_group": "existence",
+      "contradicted_by": "Program admission and counseling can be repeated."
+    },
+    {
+      "rule": "NotResponse(end surgery, start surgery)",
+      "type": "extra",
+      "template_group": "negative relation",
+      "contradicted_by": "The steps after the start of surgery and after the end of surgery can also occur in any order and can be repeated, and surgery can be started and ended more than once."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "round": 9,
+  "scenarios": [
+    "scenario_163",
+    "scenario_160",
+    "scenario_103",
+    "scenario_161",
+    "scenario_91"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Existence(Process payment)",
+    "NotResponse(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "NotCoExistence(Stop, Fill in payment information)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Fill in e-form, Fill in payment information)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All five round-9 cases are acceptable and consistent with the current specification, so no constraint addition, removal, or change is warranted by the latest feedback. The flagged contradiction r4_scenario_110 has the very structure (a trailing Fill in e-form with no later payment information or stop) that the later, explicit rejections r5_scenario_130 and r6_scenario_154 rule unacceptable; those more recent judgments govern, so Response(Fill in e-form, Fill in payment information) is retained and r4_scenario_110 cannot be honored without re-accepting rejected behavior. However, the behavior is not yet sufficiently shown: the Stop outcome, which the process context highlights and which the expert repeatedly names as the alternative to providing payment information, has never appeared in an acceptable case. In fact the present rules (Existence(Process payment), Response(Fill in e-form, Fill in payment information), and NotCoExistence(Stop, Fill in payment information)) jointly make every Stop case impossible, and the available templates cannot express the required 'payment information OR stop' disjunction. A valid terminating case (e-form, determine expenses, send payment request, stop) therefore remains unverified, so observing the Stop outcome further is still worthwhile.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r4_scenario_110",
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Fill in e-form",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

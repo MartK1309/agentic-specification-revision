@@ -1,0 +1,150 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_27",
+      "r1_scenario_6",
+      "r1_scenario_26",
+      "r1_scenario_28",
+      "r1_scenario_21",
+      "r1_scenario_11"
+    ],
+    "reason": "Every rejected case was rejected in part because it did not start with a patient examination, while the accepted case r1_scenario_1 does start with it; cases must begin with examine patient.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "examine patient"
+    ],
+    "constraint": "Init(examine patient)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_6"
+    ],
+    "reason": "r1_scenario_6 is rejected because the second X-ray lacks its own preceding risk check, so mere precedence is too weak: each X-ray needs a risk check after the previous X-ray, i.e. alternate precedence.",
+    "action": "change",
+    "current_template": "Precedence",
+    "current_activities": [
+      "check X ray risk",
+      "perform X ray"
+    ],
+    "new_template": "AlternatePrecedence",
+    "new_activities": [
+      "check X ray risk",
+      "perform X ray"
+    ],
+    "replaced_constraint": "Precedence(check X ray risk, perform X ray)",
+    "constraint": "AlternatePrecedence(check X ray risk, perform X ray)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27"
+    ],
+    "reason": "r1_scenario_27 is rejected because cast application has no prior X-ray; mere coexistence of an X-ray is too weak, the X-ray must occur before the cast, so precedence is required.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "apply cast",
+      "perform X ray"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "perform X ray",
+      "apply cast"
+    ],
+    "replaced_constraint": "RespondedExistence(apply cast, perform X ray)",
+    "constraint": "Precedence(perform X ray, apply cast)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16",
+      "r1_scenario_28"
+    ],
+    "reason": "r1_scenario_16 and r1_scenario_28 are rejected because surgery is not followed later by a rehabilitation prescription (in r1_scenario_16 the prescription comes before surgery), so existence somewhere is too weak and a future response is required.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "perform surgery",
+      "prescribe rehabilitation"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "perform surgery",
+      "prescribe rehabilitation"
+    ],
+    "replaced_constraint": "RespondedExistence(perform surgery, prescribe rehabilitation)",
+    "constraint": "Response(perform surgery, prescribe rehabilitation)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27"
+    ],
+    "reason": "r1_scenario_27 is rejected because cast application is not followed later by cast removal, so every cast application must eventually be followed by a removal.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "apply cast",
+      "remove cast"
+    ],
+    "constraint": "Response(apply cast, remove cast)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21"
+    ],
+    "reason": "r1_scenario_21 is rejected because cast removal has no prior cast application, so a removal is only possible after a cast has been applied.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "apply cast",
+      "remove cast"
+    ],
+    "constraint": "Precedence(apply cast, remove cast)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_28",
+      "r1_scenario_21"
+    ],
+    "reason": "r1_scenario_28 and r1_scenario_21 are rejected because surgery has no prior X-ray, so surgery is only possible after an X-ray has been performed; the accepted r1_scenario_1 has the X-ray before surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "perform X ray",
+      "perform surgery"
+    ],
+    "constraint": "Precedence(perform X ray, perform surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_70"
+    ],
+    "reason": "r3_scenario_70 is rejected because repositioning occurs before any X-ray, while the accepted reposition cases (r2_scenario_39, r2_scenario_34, r3_scenario_60) all have an X-ray before the reposition, so an X-ray must precede every reposition.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "constraint": "Precedence(perform X ray, perform reposition)",
+    "status": "applied"
+  }
+]

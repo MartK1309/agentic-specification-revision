@@ -1,0 +1,1174 @@
+[
+  {
+    "unit_id": "Precedence(examine patient, check X ray risk)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context contains no sentence about \u201ccheck X ray risk\u201d or \u201cexamine patient\u201d; it is silent on this rule. The violating cases show repeated instances in which a \u201ccheck X ray risk\u201d occurs before any \u201cexamine patient\u201d has occurred, often at or near the start of the trace, while an \u201cexamine patient\u201d does still occur later in the trace. That observed pattern suggests the precedence requirement is not always followed, and the offered relaxation to mere co-occurrence would make these traces conform. However, the supplied evidence does not establish that the process genuinely permits risk checking before examination, rather than these being recording gaps or unsanctioned exceptions. Nor does it support either stronger option, which would add a no-other-check-between or immediate-predecessor requirement. Because the intended rule\u2014precedence versus mere co-occurrence\u2014is not settled by the documentation, the mined constraint should stand provisionally as written. What is missing is documentation or protocol evidence stating whether X-ray risk checking is meant to require a prior patient examination, or whether the two activities are independent and only need to both occur.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4330,
+      "output_tokens": 1409,
+      "reasoning_tokens": 1111
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, check X ray risk)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Governing sentences: \"The process begins with a patient examination\"; \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray\"; \"The patient can be examined again during treatment\"; \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated.\"\n\nStep 1 \u2014 Observed violations: in each case a check X ray risk appears before any examine patient, usually as the first activity of the trace or after a run of prescribe rehabilitation events, with an examination appearing only later (often repeatedly). The traces show traces that miss the mandated opening examination; they do not show a coherent alternative ordering in which risk checking regularly precedes examination.\n\nStep 2 \u2014 Domain context: the process is documented as beginning with a patient examination, and a risk check is documented only as something carried out before an X-ray. Repetition of both examinations and checks is allowed, but nothing requires a fresh examination before every check, and nothing requires the examination to sit immediately before the check.\n\nStep 3 \u2014 Conclusion: the mined precedence rule states what the process is meant to require; the violations are traces that skip the required opening examination (recording/ordering gaps), not evidence of permission to check risk before examination. Relax option [0] degrades precedence to mere co-occurrence, which the context does not endorse since examination is required outright. Stricter options are unsupported: neither \"no other check in between\" nor \"immediately before\" follows from a text that permits repeated checks before each additional X-ray without repeated examination. Keep stands, and the evidence settles it.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4624,
+      "output_tokens": 1838,
+      "reasoning_tokens": 926
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, prescribe rehabilitation)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context contains no sentence about \u201cprescribe rehabilitation\u201d or \u201cexamine patient\u201d; it is silent on this rule. The violating traces show a recurring pattern: at least one \u201cprescribe rehabilitation\u201d occurs before the first \u201cexamine patient,\u201d and several traces begin with one or more prescriptions before any examination. That is observed behavior only; it does not establish that the process is meant to allow rehabilitation prescription before examination. The weak relaxation would replace the required prior examination with mere eventual examination, but nothing in the supplied documentation supports dropping the precedence requirement, and the stricter options are not supported either\u2014several traces also contain repeated prescriptions without an intervening examination. The evidence therefore leaves the intended rule unresolved: the violations could be recording gaps or legitimate exceptions, and no policy statement or other context identifies which. The safest provisional reading is to keep the mined precedence rule as written, with uncertainty noted.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4240,
+      "output_tokens": 1877,
+      "reasoning_tokens": 1587
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, prescribe rehabilitation)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "First, the violating traces show rehabilitations occurring before any examination in the trace, sometimes repeatedly at the start, with an examination appearing only later. These are order violations of the claimed precedence, not cases where an examination never occurs at all.\n\nSecond, the domain context governs both activities: \"The process begins with a patient examination.\" It also says \"The patient can be examined again during treatment,\" that \"Every surgery is followed later by a rehabilitation prescription,\" that \"Rehabilitation can be prescribed without surgery,\" and that \"rehabilitation prescriptions can also be repeated.\" It adds that \"Some patients are only examined and never receive ... a rehabilitation prescription.\" These sentences support the mined rule: a rehabilitation prescription must come after the initial examination, and examination is allowed without rehabilitation. The context does not say that every rehabilitation prescription needs a fresh examination immediately before it, nor that no other rehabilitation may occur between examination and prescription, so the stronger options are not supported. Nothing says rehabilitation may legitimately precede the first examination, so the weaker coexistence option is also unsupported.\n\nThird, the rule as mined matches the documented process: the process starts with examination, and the violations are deviations from that start or recording/order anomalies. The evidence settles this reading, so keep is appropriate and the rule is not uncertain.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4534,
+      "output_tokens": 2828,
+      "reasoning_tokens": 2457
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Init(examine patient)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: The violating traces all begin with an activity other than `examine patient`, and the leading activity varies widely (`remove cast`, `perform reposition`, `perform X ray`, `prescribe rehabilitation`, `check X ray risk`, `apply cast`, `perform surgery`). In most of them `examine patient` still follows almost immediately, usually as the second or third activity (e.g. `<remove cast, examine patient, \u2026>`, `<perform X ray, examine patient, \u2026>`, `<check X ray risk, examine patient, \u2026>`). The pattern therefore looks like occasional preparatory, imaging or co-activity steps preceding the examination, in a log where the constraint otherwise holds for nearly every trace. Step 2: The supplied domain context contains no sentence about `examine patient` or any of the other activities named in this constraint; the context is silent on them, so it neither requires that a case open with the examination nor permits starting elsewhere. Step 3: Removal is only warranted where the documentation rules the candidate out \u2014 silence is not evidence for removal, and nothing supplied contradicts 'every case starts with examine patient'. No weaker or stronger alternative was offered, so the mined rule stands as the best available statement. However, the log alone does not settle whether the examination is a mandatory opening step or merely a typical early step that preparatory activities may precede; that question is left open by the missing process description, making this a provisional keep with the review flag set. What would settle it: a specification stating whether `examine patient` must open a case, and whether `perform X ray`, `remove cast`, `check X ray risk` or similar steps may legitimately precede it.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4624,
+      "output_tokens": 1378,
+      "reasoning_tokens": 471
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Init(examine patient)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: Each violating case opens with something other than examine patient \u2014 remove cast, perform reposition, perform X ray, prescribe rehabilitation, apply cast, perform surgery, or check X ray risk \u2014 and in most of them an examine patient event follows within the first few positions (e.g. <remove cast, examine patient, \u2026>, <perform X ray, examine patient, \u2026>, <check X ray risk, examine patient, \u2026>). The violations are therefore about the recorded position of the first event, not about the examination being absent. Step 2: The domain context governs this activity explicitly: \"The process begins with a patient examination.\" It adds \"The patient can be examined again during treatment\" and \"Apart from the first activity of the process, it does not require any of them to occur\" \u2014 making examine patient the one activity with a mandated position, namely first. The context is not silent here. Step 3: The mined rule restates exactly what the documentation requires, so the few cases starting a step early (a stray cast removal, X-ray, risk check or rehabilitation prescription before the examination) are entry-point/recording gaps, not behaviour the specification would sanction. Nothing in the context permits starting treatment with surgery, cast removal, or a rehabilitation prescription, and no offered alternative describes the requirement better; removal is unsupported since the documentation affirms the rule. The evidence settles the reading, so the rule is kept as written.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4918,
+      "output_tokens": 1097,
+      "reasoning_tokens": 240
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(check X ray risk, perform reposition)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: The violating traces all show at least one `perform reposition` occurring before any `check X ray risk`; in the fifth and eighth cases no `check X ray risk` occurs anywhere, while the others place the check only after the first repositioning. So repositioning is repeatedly started without a preceding risk check. Step 2: No domain context was supplied for this constraint \u2014 there is no sentence at all about `perform reposition` or `check X ray risk`, so the context is silent on this rule, and silence cannot justify either weakening or tightening it. Step 3: Without documentation I cannot tell whether the missing/out-of-order checks are recording gaps or a genuinely tolerated exception, so the mined precedence rule remains the best available statement of what the process requires. The relax option [0] (mere co-occurrence of `check X ray risk`) would sanction repositioning that is followed only later by a check, which nothing supports \u2014 and two traces contain no check at all, so even that weaker form would not describe them. The stricter options [0] and [1] (no intervening reposition; immediately before) rest on a freshness/adjacency requirement that no evidence states. Keep is therefore the provisional answer; it is unresolved whether X-ray risk assessment must precede every repositioning, and what evidence would settle it is a policy sentence stating whether the risk check is a mandatory prerequisite (and whether it must be renewed before each reposition) or merely an activity that may occur at any time.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4273,
+      "output_tokens": 1312,
+      "reasoning_tokens": 457
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(check X ray risk, perform reposition)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context states: \u201cBefore an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray.\u201d It also states: \u201cRepositioning, cast application, and surgery require a prior X-ray.\u201d The violating traces show perform reposition occurring before any check X ray risk, often as the first recorded activity or early in the trace, with a risk check appearing only later (or not at all in some traces). This is observed behavior, but it conflicts with the documented prerequisite chain: a reposition requires a prior X-ray, and an X-ray requires a prior risk check, so a prior risk check before reposition is a necessary condition. The exceptions therefore look like recording/ordering noise or unsanctioned deviations, not evidence that reposition may occur before the risk check. The offered relaxation would drop the ordering and allow reposition before any risk check, which the context does not permit. Neither stricter option is supported: repeating the risk check before each additional X-ray does not establish a fresh risk check between every reposition, and requiring the check immediately before reposition is inconsistent with the documented X-ray step between them. The rule as mined is therefore the appropriate available statement, though it does not capture the fuller documented requirement that reposition also has a prior X-ray. The evidence settles this reading.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4567,
+      "output_tokens": 1955,
+      "reasoning_tokens": 1576
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(remove cast, apply cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: Every violating trace contains at least one `remove cast` and no `apply cast` anywhere in the trace (some traces contain two `remove cast`, still with no `apply cast`). The violations are therefore complete absence of the responding activity, not a misordering of it; consequently these traces cannot distinguish among the offered stronger forms either, because all of [0]-[5] presuppose that `apply cast` occurs. Step 2: The domain context contains no sentence naming `remove cast` or `apply cast`; it is silent on the activities in this constraint and states no requirement about whether, when, or in what order a cast must be applied. Step 3: The mined rule is not contradicted by any documentation, and the violations form a small exception set against a conforming population, consistent with recording gaps or off-system cast application. No stronger form is supported: nothing in the evidence requires `apply cast` to come after the removal ([0], [1]), immediately after it ([2]), or before it ([3]-[5]), and traces containing no `apply cast` at all give no evidence about ordering. Removal is not supported either, since silence is not evidence against the rule. The evidence does not settle the intended strength of the rule (mere co-occurrence versus a positional follow-up), so keep the rule as written as a provisional answer. What is missing: documentation stating whether `apply cast` is mandatory after a cast removal and, if so, whether it must be immediate, the next such activity, or merely somewhere later in the case.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4454,
+      "output_tokens": 1402,
+      "reasoning_tokens": 530
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(remove cast, apply cast)",
+    "method": "prompt_injection",
+    "action": "stricter",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": 3,
+    "chosen_stricter": {
+      "template": "Precedence",
+      "activation": "apply cast",
+      "target": "remove cast",
+      "text": "remove cast can occur only if apply cast has already occurred before it. apply cast may occur without remove cast.",
+      "violating_trace_ids": []
+    },
+    "rationale": "Step 1: Every violating case shows a `remove cast` with no `apply cast` anywhere in the trace; no case shows a misplaced or duplicated application. The pattern is \"cast removed without any recorded application,\" i.e. a recording gap or fragmentary trace, not a routine alternative practice. Step 2: The context governs these activities explicitly: \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\" It adds that cast application and cast removal \"can also be repeated,\" and that apart from the first activity the list \"does not require any of them to occur.\" So the documented requirement is a precedence precondition on removal, with no obligation to apply a cast, and no explicit demand for immediacy or a fresh application between repeated removals. Step 3: The mined rule (apply cast merely occurs somewhere) is weaker than the documented requirement, and the violations are exactly what breaching the precondition looks like. A stronger form is directly supported by the quoted sentence, so stricter takes priority. Option [3] states it at the stated strength (\"remove cast can occur only if apply cast has already occurred before it; apply cast may occur without remove cast\"); [0] reverses the direction, and [1], [2], [4], [5] add immediacy or per-repetition freshness the text does not state. The evidence settles the reading, so uncertain is false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4748,
+      "output_tokens": 1926,
+      "reasoning_tokens": 1029
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Response(perform surgery, prescribe rehabilitation)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context contains no sentences about perform surgery or prescribe rehabilitation; it is silent on this rule. Observed violations: in every one of the eleven cases, perform surgery is the last act or is followed only by apply cast / remove cast / perform X ray / check X ray risk / examine patient, never by prescribe rehabilitation. In three cases (8, 9, 10) prescribe rehabilitation does occur, but only before the surgery, so those traces satisfy the weaker existence reading while still breaking the ordering reading. This is a small tail on a rule that otherwise holds, and the pattern is consistent both with trace truncation (the post-surgery rehabilitation step never recorded) and with a genuine end-of-case exception; the traces alone do not distinguish them. No stronger form is supported: nothing states that rehabilitation must be immediate (stricter[1]) or that no intervening perform surgery is allowed (stricter[0]), so stricter cannot be justified from the evidence. Relaxation is likewise not established: relax[0] would treat pre-surgery rehabilitation as sufficient and would leave the truncation cases violating anyway, and there is no documented permission for surgery not to be followed by rehabilitation, so I may not drop the ordering requirement. Keep is the provisional recommendation, with uncertain set true because the supplied evidence leaves the intended rule open; what is missing is any statement of policy on post-surgical rehabilitation (whether it is obligatory, whether it must follow rather than merely accompany surgery) and whether these traces are complete at the point surgery is recorded. A note that rehabilitation is logged only at discharge or that the log is a prefix export would confirm keep; a statement that rehabilitation may precede surgery or that surgery is sometimes terminal would support relax[0].",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4314,
+      "output_tokens": 1422,
+      "reasoning_tokens": 372
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Response(perform surgery, prescribe rehabilitation)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: Each violating trace contains a `perform surgery` with no `prescribe rehabilitation` afterwards. In most cases the surgery is at or near the end of the trace (cases 2, 8, 9, 10, 11 end with surgery; cases 1 and 7 close with cast/X-ray/remove-cast steps right after surgery), the typical signature of a truncated record or a follow-up not yet logged; in the others rehabilitation occurs only before the surgery, so the missing response is an unfinished treatment or a recording gap rather than a deliberate pattern of surgery without rehabilitation. Step 2: The domain context speaks directly to these activities: \"Every surgery is followed later by a rehabilitation prescription.\" It adds that surgery and rehabilitation \"can also be repeated\" and that \"Rehabilitation can be prescribed without surgery,\" but never that surgery may go without a prescription. The phrasing is \"followed later,\" i.e. eventually, which is exactly the mined rule; it does not say immediately, nor that no other surgery may intervene, so stricter [1] and [0] are unsupported optional strengthenings. The relaxation (rehabilitation merely occurring somewhere) abandons the response link the text explicitly requires, so it is not the intended rule. Step 3: The mined constraint restates the documented requirement; the few violations are recording gaps or exceptions the specification would not endorse. Keep, and the evidence settles it.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4608,
+      "output_tokens": 1399,
+      "reasoning_tokens": 601
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, remove cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context contains no sentence governing \u201cremove cast\u201d or \u201cexamine patient\u201d; it is silent on them.\n\nThe violating traces do show a consistent pattern: in each case a \u201cremove cast\u201d occurs before any \u201cexamine patient,\u201d usually as the first activity of the trace, so the mined precedence rule is observed to fail at the start of these cases. Later \u201cexamine patient\u201d events do occur in the traces, including after the violating \u201cremove cast\u201d and before a later \u201cremove cast\u201d in one case.\n\nBecause the domain context says nothing about whether examination must precede cast removal, the evidence does not establish whether these are recording gaps/isolated exceptions (which would leave the rule standing) or whether the process genuinely allows \u201cremove cast\u201d to be recorded before \u201cexamine patient.\u201d The relaxed option would weaken the rule to mere co-occurrence, but the supplied evidence does not show that this weaker requirement is what the process is meant to permit. No stronger option is supported either.\n\nAccordingly, keep the mined rule as the provisional reading. The rule is unresolved; evidence such as a documented requirement for examination before cast removal, or timestamps/record-linkage showing that the examination actually happened first, would settle it.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4090,
+      "output_tokens": 1139,
+      "reasoning_tokens": 779
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, remove cast)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: Every violating case opens with `remove cast` as the first event, before any `examine patient`; a later examination does appear in the traces, so the only breach is cast removal recorded ahead of the examination, not alongside it. Step 2: The context states \"The process begins with a patient examination,\" \"Apart from the first activity of the process, it does not require any of them to occur,\" and \"The patient can be examined again during treatment\"; about cast removal it says \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\" It never names the pair remove cast / examine patient explicitly, but it fixes `examine patient` as the mandatory first activity, which entails that any `remove cast` has an examination before it; it says nothing about an examination immediately preceding a cast removal. Step 3: The mined precedence rule is therefore entailed by the documented opening of the process, and the four head-of-trace anomalies are recording/ordering gaps rather than sanctioned behavior, so the rule stands. Relaxing to option [0] (mere existence of an examination anywhere in the trace) would discard the precedence the documented first step guarantees, and nothing suggests cast removal is licensed before examination. Neither stricter option is supported: the only documented prerequisite for `remove cast` is a prior cast application, and optional wording cannot be upgraded into a mandatory immediate-precedence rule. Removal is excluded because the context does not rule the rule out. Evidence settles the reading, so keep with uncertain false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4384,
+      "output_tokens": 2013,
+      "reasoning_tokens": 1066
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(perform X ray, apply cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Violating traces: every case contains an `apply cast` with no earlier `perform X ray`. Two shapes: (a) X ray recorded but only after the cast (cases 5, 6, 7, 9, 11, 12, 14, 15), which is consistent with a recording/order-of-entry gap or with an unenforced order; (b) no `perform X ray` anywhere in the trace (cases 1, 3, 4, 8, 10, 13, 16), which looks like missing documentation of the imaging. So the log weakly hints that the ordering (and even the existence) of a prior X ray is not reliably captured. Step 2 \u2014 Domain context: the supplied context holds no sentence about `apply cast`, `perform X ray`, or the other activities involved. The context is silent on the activities named in this constraint, so it neither confirms the precedence rule nor authorizes weakening it, and it says nothing that would require immediacy or a single intervening cast. Step 3 \u2014 Neither stricter option is supported: nothing claims the X ray must come immediately before the cast, and the traces themselves show intervening activities and repeated casts. The relax option (\"if apply cast then perform X ray occurs\") is not clearly the intended rule either; several violating traces contain no X ray at all, so that weaker form is not even what the log shows, and a recording gap and a permitted exception both produce this same readable pattern, so permission to drop the stronger requirement is unresolved. Remove is ruled out \u2014 silence is not evidence against the candidate. The precedence rule therefore remains the best statement of intent, but the evidence does not settle whether the process means to require prior imaging at all, or whether the recorded casts without prior X ray are a documentation gap versus a sanctioned practice. Conclusion: keep as a provisional answer with uncertain = true. Missing information that would settle it: a policy/process description for the casting pathway stating whether a performed X ray is a mandatory precondition for applying a cast (and whether it must precede it), and information on how reliably `perform X ray` is recorded for casting episodes.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4669,
+      "output_tokens": 1869,
+      "reasoning_tokens": 595
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(perform X ray, apply cast)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 The violating traces each contain an \"apply cast\" without a preceding \"perform X ray\": some place the only X-ray after the cast, in others no X-ray occurs at all. Step 2 \u2014 The domain context explicitly governs these activities: \"Repositioning, cast application, and surgery require a prior X-ray.\" It states a fresh repeated prerequisite only for the risk check before each additional X-ray, and says merely that \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated\" \u2014 no per-repetition fresh or immediately preceding X-ray for cast application. Step 3 \u2014 The mined rule (\"apply cast can occur only if perform X ray has already occurred before it; perform X ray may occur without apply cast\") restates the documented requirement, so the violations are recording gaps or exceptions the specification would not endorse and the rule stands. The relax option [0] drops the \"prior\" element and is weaker than the documented requirement. Stricter option [0] adds a fresh X-ray per cast repetition and option [1] demands immediate adjacency; neither is supported by the text, so keep takes precedence over no stronger form. The evidence settles the reading, so uncertain is false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4963,
+      "output_tokens": 1271,
+      "reasoning_tokens": 461
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(perform X ray, remove cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: Every listed case logs a `remove cast` with no `perform X ray` earlier in the trace; in four cases the `remove cast` is the very first activity, and in the longer cases the removal is separated from any X ray by long runs of `examine patient`, `prescribe rehabilitation`, `check X ray risk`, `apply cast` and surgery activity (one case has two `remove cast` events and an `apply cast` before the first `perform X ray`). This pattern is equally consistent with trace-window truncation / recording gaps and with genuine X-ray-free cast removal. Step 2: The domain context contains no sentence about `remove cast`, `perform X ray`, `apply cast` or the other activities in this constraint \u2014 it is silent on them, so nothing in it states a fresh-prerequisite or immediate-precedence reading, and nothing states that an X ray anywhere in the case suffices. Step 3: The mined prerequisite (cast removal only after a radiograph) is the plausible intended rule, and the violations cluster in a way that reads most naturally as recording gaps rather than a sanctioned exception, so the rule stands and none of the stronger forms is documented. The relaxation would be right only if the process genuinely permits removing a cast before any X ray, and the supplied evidence never says so; a recording gap and a legitimate exception leave the same trace pattern. The rule is therefore unresolved: keep as a provisional answer, flagged uncertain. Missing evidence: a documented statement of whether a radiograph is a mandatory prerequisite for cast removal, and if so whether each removal needs a fresh X ray.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4566,
+      "output_tokens": 1758,
+      "reasoning_tokens": 695
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(perform X ray, remove cast)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Observed behavior: each violating case has at least one `remove cast` with no `perform X ray` earlier in the trace (several traces open with `remove cast`, others place it before the first X-ray), and in most of these cases that same `remove cast` also has no preceding `apply cast` (e.g. cases 1, 4, 5, 6, 7, 13). Where a trace does contain a real cast cycle (case 8; case 3 later on), the `remove cast` after `apply cast` does follow an X-ray \u2014 only the stray early removals break the rule. So the violations are stray removals with no cast application behind them, not a coherent X-ray-free cast cycle.\n\nStep 2 \u2014 Domain context: it says \"Repositioning, cast application, and surgery require a prior X-ray,\" and \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\" No sentence names `remove cast` and `perform X ray` together, so the context is silent on a direct X-ray prerequisite for cast removal \u2014 but it is not silent on the activities themselves: chaining \"cast removal requires a prior cast application\" with \"cast application \u2026 require[s] a prior X-ray\" yields exactly the mined precedence. The context states no fresh X-ray between repeated removals (the only freshness clause, \"the check is repeated before each additional X-ray,\" governs the X-ray risk check), so neither stronger form is documented, and nothing in the context permits a cast removal with an X-ray only somewhere else in the trace, so the offered relaxation is not supported.\n\nStep 3 \u2014 Conclusion: the mined rule restates what the documented ordering already requires, and the violating traces are stray removals that also lack the documented prior cast application \u2014 recording gaps or exceptions the specification would not sanction, not evidence that X-ray-free cast removal is allowed. An isolated stray removal is not grounds for removal, and no stronger form is stated. Keep; the transitive chain in the supplied documentation settles the reading.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4860,
+      "output_tokens": 2398,
+      "reasoning_tokens": 1249
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, perform surgery)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 What the violating traces show: In all three cases the violation is the same shape, a `perform surgery` that has no `examine patient` anywhere before it in the trace (<perform surgery, examine patient, ...> puts surgery first; <check X ray risk, perform X ray, perform reposition, perform surgery, ...> contains no `examine patient` at all; the long case runs check X ray risk / X ray / perform surgery / apply cast before the first `examine patient`). So the observed behavior is consistent rather than noisy: in these few traces the patient is operated on without any recorded prior examination. The instances are few against a rule that otherwise holds almost everywhere, but the deviation is not a random one-off of a different type \u2014 it is always the missing prerequisite.\n\nStep 2 \u2014 What the domain context says: The domain context contains no sentence about `perform surgery`, `examine patient`, or any of the other activities in this constraint. The context is therefore silent on this rule, and I cannot use it either to confirm that an examination is a mandatory precondition or to confirm that surgery without prior examination is a sanctioned exception (e.g. emergency surgery, or an examination recorded elsewhere and not logged in this event log).\n\nStep 3 \u2014 Conclusion: The precedence as mined (\"perform surgery only if examine patient occurred before it; examine patient may occur without perform surgery\") is a coherent and clinically natural reading, and nothing supplied contradicts it, so it stands provisionally \u2014 the violations are best treated as either recording gaps or unsanctioned exceptions, which the rule still forbids. There is also no support for either stronger form: nothing says the prerequisite must be the immediately preceding activity (option 1) or must be free of intervening `perform surgery` (option 0), so stricter is not warranted. The relaxation (\"if perform surgery occurs, then examine patient also occurs somewhere\") would only be right if the process genuinely allows surgery before examination, and the evidence here neither documents that permission nor even makes the violating traces conform (the X ray case has no `examine patient` in it at all). The evidence thus does not settle whether the order is truly mandatory or only that both activities must eventually appear; deciding that would need documentation stating examination is a required precondition of surgery, or an explicit emergency/shortcut path, or a statement that the examination is captured in a different record system. Recommendation: keep, flagged as unresolved.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 3985,
+      "output_tokens": 1382,
+      "reasoning_tokens": 809
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, perform surgery)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Violating traces: all three cases reach `perform surgery` before any `examine patient` occurs \u2014 one starts with surgery, one starts with risk check/X-ray/reposition then surgery, one reaches surgery and cast work before the first examination. Domain context on these activities: *\"The process begins with a patient examination.\"*; *\"Repositioning, cast application, and surgery require a prior X-ray.\"*; *\"The patient can be examined again during treatment.\"*; and *\"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated.\"* Because the examination is documented as the first activity of the process, every later activity, surgery included, must have an examination before it \u2014 exactly what the mined rule states. The violations therefore contradict a stated requirement and are recording gaps or unsanctioned exceptions, not licensed behavior. Neither stronger form is supported: stricter [0] would impose a fresh examination between successive surgeries, and stricter [1] would impose immediate precedence, yet the context only says the patient *can* be examined again and only constrains surgery to require a prior X-ray, so no repetition-fresh prerequisite or adjacency is documented. Relaxation [0] would drop the ordering the context establishes, so it is not warranted. The evidence settles the intended rule as the mined one.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4279,
+      "output_tokens": 1365,
+      "reasoning_tokens": 575
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(check X ray risk, perform surgery)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: The nine violating cases all contain at least one `perform surgery` with no preceding `check X ray risk`; in several of them the risk check is recorded only well after the surgery (case 1, 5, 6, 8) and in case 3 it never occurs. So surgery is repeatedly recorded ahead of its stated prerequisite \u2014 a pattern that could be a genuine practice or a recording/timing artifact, and the traces do not distinguish the two. Step 2: No domain context was supplied that mentions `perform surgery`, `check X ray risk` or `perform X ray`; there is no sentence about these activities at all, so the context is silent on this rule. Step 3: The mined rule (surgery only if the risk check already occurred; the risk check may occur alone) is a coherent precedence and holds on almost all activating traces. Relax option [0] would delete the ordering and license exactly the observed violations, but nothing in the evidence says the process is meant to permit operating before the risk check, so that permission is unresolved and a relaxation should not be forced. The stronger options are also unsupported: nothing states the check must be immediately before surgery [1] or that no other surgery may intervene [0]. Hence keep, provisionally. What the evidence leaves open: whether `check X ray risk` is a mandatory, pre-recorded precondition of `perform surgery` or whether late/absent recordings are tolerated. Documentation of the pre-operative checklist, or guidance on whether the risk assessment may be captured retrospectively, would settle it.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4326,
+      "output_tokens": 1237,
+      "reasoning_tokens": 339
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(check X ray risk, perform surgery)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Governing sentences: \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray.\" and \"Repositioning, cast application, and surgery require a prior X-ray.\" The context also allows these activities to be repeated (\"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated\"). Step 1: each violating case contains at least one perform surgery with no earlier check X ray risk \u2014 surgery is the first activity in case 3, precedes the first risk check in cases 1, 2, 4 and 6, and in the long traces the risk checks appear only after many surgeries. In most of these traces the surgery also lacks the X-ray the context requires, so the violations coincide with a broader execution/recording deviation rather than a deliberate sanctioned pattern of checking after operating. Step 2: the context yields a clear chain \u2014 surgery requires a prior X-ray, and every X-ray requires a preceding risk check \u2014 so surgery cannot legitimately occur before a risk check has already occurred. That is precisely the mined rule. The text does not require a fresh risk check between two surgeries (freshness is stated only for additional X-rays) and does not require immediacy, so stricter options [0] and [1] add restrictions the documentation does not support. Relax option [0] would drop the mandated ordering to mere co-occurrence and is not what the process is meant to require. Step 3: the rule stands as written; the violations are recording gaps or unsanctioned exceptions. The evidence settles the reading, so uncertain is false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4620,
+      "output_tokens": 1743,
+      "reasoning_tokens": 803
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Not Chain Precedence(remove cast, check X ray risk)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Observed behavior: every listed violation is the same local pattern, `remove cast` immediately followed by `check X ray risk`, recurring across essentially all ~44 violating variants (some traces contain it more than once). These traces otherwise show ordinary activity mixes, and they also contain many `check X ray risk` occurrences not immediately preceded by `remove cast`, plus earlier `remove cast` occurrences far from the next risk check. So the violations are a narrow, systematic adjacency rather than a single corrupt record.\n\nStep 2 \u2014 Domain context: no context document was supplied for this constraint, and there is no sentence about `check X ray risk`, `remove cast`, `apply cast`, `perform X ray` or any other named activity. The context is silent on this rule, so it neither confirms the ban nor authorizes a weaker form.\n\nStep 3 \u2014 Conclusion: Stricter option [0] (\"remove cast must not have occurred before check X ray risk\") is a far broader prohibition than any evidence supports; it would condemn the ordinary case of a cast removed earlier in the trace and a risk check much later, and no sentence anywhere states that ordering requirement, so it cannot take priority. Remove is not available: the context does not rule the candidate out, and silence is not evidence for removal. Keep is therefore the provisional answer \u2014 the immediate-precedence clause is the only reading on the table consistent with the near-miss shape, and a specification could plausibly still forbid a risk check from directly following cast removal. However, the regularity of the `remove cast \u2192 check X ray risk` pairing hints that the process may genuinely permit \"cast off, then risk check,\" which would call for a relaxation of the immediate-precedence scope; no such weaker option is offered and no document licenses dropping the requirement, so the intended reading stays unsettled. Missing information that would settle it: a procedure statement on whether a risk check may directly follow cast removal or must be preceded by an examination/imaging step, or an explicit ordering statement between `remove cast` and `check X ray risk`.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5383,
+      "output_tokens": 2377,
+      "reasoning_tokens": 1201
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Not Chain Precedence(remove cast, check X ray risk)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2013 The violating traces all contain a cast removal immediately followed by a risk check (e.g. \"... apply cast, remove cast, check X ray risk ...\"), often several times per trace. The rule is a not-immediately-before rule over an adjacency that is intrinsically rare, so it \"holds\" for most activations only because that pairing is uncommon; the traces show the pairing is possible, but not why (recording gap, coincidence, or intended sequencing). Step 2 \u2013 The context says of the named activities: \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray.\" and \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application,\" and that risk checks and cast removals \"can also be repeated.\" It says nothing about any relation between a cast removal and a following risk check; on that adjacency the context is silent. Step 3 \u2013 Stricter option [0] (\"remove cast must not have occurred before check X ray risk\") is not supported and is in fact contradicted: because the risk check \"is repeated before each additional X-ray\" and X-rays can be repeated, a risk check will legitimately occur after a cast removal. Removal is also not warranted, since silence on the adjacency does not rule the candidate out. Keep is therefore the provisional reading, but the evidence does not settle whether the intended specification forbids this adjacency or whether the mined rule is an artifact: the context fixes the check's position relative to X-rays and removal's position relative to cast application, and says nothing about their mutual order. Missing: a documented statement on whether a cast removal and the next pre-X-ray risk check may occur back-to-back, or logging detail showing the observed adjacency is a recording artifact.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5677,
+      "output_tokens": 2011,
+      "reasoning_tokens": 986
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, apply cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Violating traces: each of the three cases contains an `apply cast` with no preceding `examine patient`. In cases 1 and 2 `apply cast` is the first activity of the trace; in case 3 a pair of `apply cast` events (and even `remove cast`) occur before the first `examine patient`. So the deviation is a cast applied without prior examination, in a small minority of activating traces. Step 2 \u2014 Domain context: no domain context is supplied at all, so there is no sentence about `apply cast`, `examine patient`, `remove cast`, `perform X ray` or any other named activity. The context is silent on this rule. Step 3 \u2014 Conclusion: the mined precedence is the only available statement of intent, and a few cases of casting before examination are equally readable as recording gaps or as unsanctioned deviations, so the rule stands. Relaxation to option [0] would drop the ordering requirement altogether, and nothing in the evidence gives permission for that \u2014 silence about the activities is not a licence to weaken the rule, and a readable exception pattern alone does not establish permission. The stricter options are unsupported: nothing indicates immediate precedence (option [1]) or a no-intervening-`apply cast` reading (option [0]); the repeated `apply cast` in case 3 argues against the latter. The rule is nevertheless unresolved: with no documentation on whether examination must precede casting, whether a cast-first sequence is a legitimate exception (e.g., emergency immobilisation before formal examination) cannot be decided. Evidence that would settle it: a policy or specification sentence requiring `examine patient` before `apply cast`, or one permitting casting before examination.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 3993,
+      "output_tokens": 1267,
+      "reasoning_tokens": 388
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, apply cast)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context governs these activities: it states \"The process begins with a patient examination,\" and that \"Repositioning, cast application, and surgery require a prior X-ray\" (with a risk check before each X-ray), while \"Apart from the first activity of the process, it does not require any of them to occur,\" marking the examination as the one required and first activity. 1) The three violating traces each record apply cast before any examine patient (cases 1 and 3 open with apply cast/other activities before the first examination) \u2014 observed behavior only. 2) The context therefore already requires the examination to precede everything, including cast application, which is further anchored downstream of the examination by its mandatory prior X-ray; it also confirms examine patient can occur without cast. 3) Hence the mined precedence rule states what the process is meant to require, and the exceptions are recording/ordering gaps the specification would not sanction. Relax option [0] drops the documented ordering and is not supported. Neither stricter option is supported: [1] demands immediate precedence, which contradicts the required risk check and X-ray between examination and cast, and [0] adds a no-intervening-cast repetition limit the context never states (casts can be repeated). The evidence settles the rule, so keep with uncertain false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4287,
+      "output_tokens": 1547,
+      "reasoning_tokens": 636
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(apply cast, prescribe rehabilitation)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: Every violating case contains one or more apply cast events (generally inside a cast/remove cast episode, sometimes with extra X-ray, repositioning or surgery steps) but no prescribe rehabilitation event at all. The violations are therefore outright absences of the required activity, not evidence of a different ordering; no trace shows rehabilitation prescribed before, during or after the cast in a misplaced position. Step 2: The supplied domain context contains no sentence governing apply cast, prescribe rehabilitation or remove cast \u2014 it is silent on this rule, so it neither permits dropping the requirement nor documents any ordering requirement. Step 3: The mined constraint is a presence rule (apply cast implies prescribe rehabilitation occurs in the trace). Casting a patient without any rehabilitation prescription is behavior a specification would not sanction, and nothing in the documentation rules the candidate out, so keep rather than remove. None of the stronger forms is supported: options [0]-[2] demand rehabilitation strictly after the cast and [3]-[5] demand it strictly before, yet the traces never exhibit prescribe rehabilitation at all, so there is no positional evidence for any of them, and an ordering upgrade cannot rest on an occurrence pattern alone. The evidence thus leaves unsettled whether the intended rule is presence-only or also positional, and whether these omissions reflect a recording gap; documentation placing the rehabilitation prescription within the cast episode (or allowing its omission for certain cast types) would settle it. Provisional keep.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4513,
+      "output_tokens": 1874,
+      "reasoning_tokens": 1051
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(apply cast, prescribe rehabilitation)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: Every violating case contains at least one apply cast and no prescribe rehabilitation whatsoever; the casts are otherwise handled normally (typically followed later by remove cast, sometimes several casts with one removal), and one case even includes perform surgery without any rehabilitation prescription. Step 2: The context governs these activities separately but never joins them: \"Repositioning, cast application, and surgery require a prior X-ray.\"; \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\"; \"Every surgery is followed later by a rehabilitation prescription.\"; \"Rehabilitation can be prescribed without surgery.\" It states a follow-on requirement (rehabilitation) only for surgery, and makes X-ray the stated prerequisite of casting; it says nothing about a cast\u2192rehabilitation link. Step 3: No stronger form is supported \u2014 [0]\u2013[2] impose an eventual/immediate cast\u2192rehabilitation follow relation the document attributes only to surgery, and [3]\u2013[5] make rehabilitation a prerequisite of casting, which the document never states and which conflicts with its stated X-ray prerequisite. Remove is unwarranted because silence does not rule out the candidate. So keep is the answer, but the evidence does not settle whether the intended specification requires rehabilitation for every cast patient or permits casting to end with cast removal alone; that missing sentence is what a reviewer would need.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4807,
+      "output_tokens": 1869,
+      "reasoning_tokens": 800
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Alternate Precedence(check X ray risk, perform X ray)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Observed behavior: the violating cases break the rule in two different ways. Several show a 'perform X ray' with no 'check X ray risk' anywhere before it (e.g. the case starting '<perform X ray, examine patient, prescribe rehabilitation, ... check X ray risk>' and the case ending '... perform X ray, prescribe rehabilitation, examine patient, prescribe rehabilitation, examine patient>' where the only check appears near the end). Others satisfy the pairing once but not on repetition: 'check X ray risk, prescribe rehabilitation, perform X ray, perform reposition x4, perform X ray, remove cast' \u2014 the second X-ray relies on a stale check with an intervening X-ray. Step 2 \u2014 Domain context: no domain-context sentence about 'perform X ray' or 'check X ray risk' was supplied; the context is silent on these activities and on this rule, so nothing documents whether the risk check must be renewed per X-ray, may be reused, or must directly precede the procedure. Step 3 \u2014 Conclusion: with the context silent, the exceptions are consistent both with a recording gap (checks logged late or omitted, as the trailing-check cases suggest) and with real deviations the specification would not endorse. There is no documented permission to drop the renewal clause, so relax option [0] is not supported \u2014 and it would not even cover the cases where every check follows the X-ray. Nothing supports the immediate-precedence form in stricter option [0]. The mined rule therefore stands, but the intended strength of the \"no other perform X ray in between\" clause is not settled by the evidence given. Missing: source documentation or a procedural statement on whether a risk check is required for each X-ray and whether it must directly precede it, and confirmation of whether late-recorded checks are ordering artefacts of the log.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4921,
+      "output_tokens": 1923,
+      "reasoning_tokens": 987
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Alternate Precedence(check X ray risk, perform X ray)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: The violating cases show X-rays taken without any preceding `check X ray risk` (e.g. `examine patient, perform X ray, check X ray risk, \u2026`), with the check appearing only after the X-ray, or with a single check followed by several X-rays and no fresh check between them. Step 2: The domain context addresses these activities directly: \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray.\" It adds \"A risk check does not always lead to an X-ray\" and that risk checks and X-rays can be repeated. Step 3: The mined constraint encodes precisely this requirement, including the fresh check between consecutive X-rays. The violations are recording gaps or unsanctioned deviations, not behavior the specification permits. Relax option 0 would drop the fresh-check requirement and contradicts \"the check is repeated before each additional X-ray\"; stricter option 0 would require the check to be the immediately preceding activity, which the text does not claim (other activities such as re-examination may intervene). The evidence settles the rule, so keep with uncertain false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5215,
+      "output_tokens": 1066,
+      "reasoning_tokens": 355
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, perform X ray)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context contains no sentences that govern \u201cperform X ray\u201d or \u201cexamine patient\u201d; it is silent on this rule.\n\nObserved behavior: every violating trace has a \u201cperform X ray\u201d before any \u201cexamine patient.\u201d In most traces an examination appears soon afterward, while one trace contains a \u201cperform X ray\u201d with no \u201cexamine patient\u201d at all. Later \u201cperform X ray\u201d occurrences in the longer traces often do have an earlier examination, so the violations do not show that X-ray-after-examination is broadly forbidden; they show X-ray-first starts, which could be either a genuine ordering exception or a recording/order artifact.\n\nNone of the stronger options is supported: there is no context requiring examination immediately before X-ray, nor a fresh examination with no intervening X-ray. The weaker option would drop the ordering requirement and allow X-ray before examination, but the evidence does not establish that the process genuinely permits that; one violating trace even lacks any examination. Because the supplied documentation does not say whether examination must precede imaging or whether X-ray-first cases are legitimate exceptions, the intended reading is unresolved.\n\nThe mined precedence rule should therefore remain as a provisional answer. Evidence that would settle the question includes process-policy text or data-entry conventions stating whether \u201cperform X ray\u201d requires a prior \u201cexamine patient,\u201d and whether emergency or X-ray-first cases are valid exceptions.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4162,
+      "output_tokens": 3782,
+      "reasoning_tokens": 3392
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, perform X ray)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context governs these activities explicitly: \"The process begins with a patient examination.\" It also states that \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray.\" The six violating cases all show the same shape: the case opens with `perform X ray` ahead of any `examine patient`, with the examination (and sometimes the risk check) recorded immediately afterwards. That is a case-start recording/ordering artefact against a documented opening activity, not a sanctioned sequence \u2014 every violating case does contain `examine patient`, and none shows an X-ray taken in place of an examination. The mined precedence rule therefore already states what the process is meant to require, and the violations are recording gaps rather than legitimate exceptions: keep. No stronger form is supported: the context permits re-examination during treatment and requires repetition of the risk check (not the examination) before each additional X-ray, so neither a fresh preceding examination between successive X-rays (stricter [0]) nor an immediately preceding examination (stricter [1]) is documented. The relaxation (mere existence of an examination somewhere) would drop the documented start-of-case precedence, which the context does require, so it is not the intended rule. The evidence \u2014 an explicit documented process start plus uniformly case-start violations \u2014 settles the reading, so uncertain is false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4456,
+      "output_tokens": 1835,
+      "reasoning_tokens": 1028
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(check X ray risk, remove cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Observed behaviour: all nine violating cases contain a `remove cast` with no preceding `check X ray risk`. The deviation is systematic rather than a stray event: the cast is removed early, and where `check X ray risk` occurs it follows the removal (e.g. `remove cast \u2026 check X ray risk` in case 1; `remove cast, check X ray risk, perform X ray` in case 7; `remove cast, prescribe rehabilitation, examine patient, check X ray risk` in case 6). In every case the risk check does eventually occur somewhere in the trace, which is what relax option [0] would permit, but no trace suggests either immediacy or a unique/fresh check (stricter options [0] and [1]). Step 2 \u2014 Domain context: the supplied context contains no sentence governing `remove cast` or `check X ray risk`; it is silent on this rule, so it neither requires precedence, nor grants permission for the weaker existence form, nor demands immediate or fresh checking. Step 3 \u2014 Conclusion: the precedence rule is a near miss and the observed ordering admits two equally readable explanations \u2014 the protocol requires risk assessment before cast removal and these are sequencing/recording gaps (keep), or the process only requires a risk assessment at some point in the encounter with ordering unconstrained (relax to [0]). The evidence does not settle which; a weaker form that merely fits the traces is not by itself permission to drop the stronger requirement, and nothing supports either stronger form. The rule is therefore unresolved: keep the mined constraint as a provisional answer and flag uncertainty. What is missing: documentation of the clinical protocol \u2014 specifically whether a risk assessment must precede cast removal (and whether it must be repeated for each removal), or whether a risk assessment anywhere in the episode suffices.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4258,
+      "output_tokens": 1439,
+      "reasoning_tokens": 428
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(check X ray risk, remove cast)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Observed behavior: each of the nine cases has a `remove cast` with no earlier `check X ray risk`; several place `remove cast` first in the trace, so no risk check could precede it. But the same traces also show `remove cast` with no `apply cast` anywhere before it (cases 1, 3, 4, 5, 6, 7, 8) and `prescribe rehabilitation` with no `perform surgery`, i.e. they break the basic documented pairings for cast and surgery as well. The pattern reads as prerequisite events that were not recorded, not as a legitimate way of removing a cast before any risk assessment. The second half of the constraint is not what fails: risk checks do occur without cast removals.\n\nStep 2 \u2014 Domain context: it speaks directly to these activities: \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray.\"; \"Repositioning, cast application, and surgery require a prior X-ray.\"; \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\"; and \"A risk check does not always lead to an X-ray, and an X-ray does not always lead to repositioning, a cast, or surgery.\" These form a clear chain: cast removal needs a prior cast application, cast application needs a prior X-ray, and an X-ray needs a preceding risk check \u2014 which entails exactly the mined rule, while a risk check remains possible without any cast removal. Nothing documents a cast removal without a risk check, and nothing documents either stronger form (fresh risk check between cast removals, or the check immediately before `remove cast`) \u2014 the context places the check before the X-ray, not immediately before cast removal.\n\nStep 3 \u2014 The mined constraint states what the process is meant to require; the violations are recording gaps of the documented prerequisites, an exception the specification would not endorse. The relax option [0] (mere co-occurrence somewhere in the trace) would abandon the ordering the context requires, and neither stricter option is documented. The evidence settles the reading, so keep with uncertain false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4552,
+      "output_tokens": 2099,
+      "reasoning_tokens": 940
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "AtMost2(perform X ray)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context contains no sentence about \"perform X ray\" (or about the linked activities `check X ray risk`, casting or surgery), so it is silent on this rule and nothing can be quoted from it. Step 1: every listed violating case repeats `perform X ray` three or more times \u2014 almost all exactly three, a few exactly four, none visibly beyond that \u2014 with the repetitions interleaved among check X ray risk, surgery, casting and rehabilitation steps, so they read like ordinary re-imaging during treatment but could equally be duplicated recordings. Step 2: because the context says nothing about these activities, it neither authorizes a third X-ray nor forbids one; the only evidence is the constraint plus the observed violations. Step 3: the near-miss character (small overshoot, rule holding almost everywhere) leaves the intended ceiling genuinely undecided between two (keep) and three (relax option [0]), and the instructions are explicit that a legitimate exception and a recording gap produce the same trace pattern, so the pattern alone does not establish permission to drop the stronger requirement. The stricter options are unsupported: \"at most once\" and \"never\" are contradicted by numerous traces and by no sentence in the documentation. Removal is equally unsupported, since nothing rules the candidate out. I therefore keep the mined rule as a provisional answer and mark it unresolved. What is missing: a policy or process description stating the permitted number of X-ray repeats (or that each repeat needs a fresh `check X ray risk`), or evidence distinguishing duplicate records from distinct imaging events.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5481,
+      "output_tokens": 1858,
+      "reasoning_tokens": 926
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "AtMost2(perform X ray)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Governing sentences in the domain context: \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray.\"; \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated.\"; and \"A risk check does not always lead to an X-ray, and an X-ray does not always lead to repositioning, a cast, or surgery.\"\n\nStep 1 \u2014 Observed behavior: every listed violating case contains three or four \"perform X ray\" events rather than two, and in most of them each extra X-ray is preceded by a fresh \"check X ray risk\" (e.g. the case reading \"...perform X ray, prescribe rehabilitation, perform X ray, ... check X ray risk, ... perform X ray, ... perform X ray...\"). So the violations are \"more than two X-rays, each generally gated by a risk check\", i.e. the documented repeat-with-fresh-check pattern carried past two occurrences.\n\nStep 2 \u2014 What the context says: it establishes that repeated X-rays are legitimate and that each additional X-ray requires its own risk check, and that X-rays need not lead to repositioning, casting or surgery. It never states an upper bound on the number of X-rays per patient \u2014 it does not say at most two, and it does not say at most three. The context therefore fixes the ordering requirement around X-rays but is silent on their occurrence limit.\n\nStep 3 \u2014 Conclusion: the cap of two is not contradicted outright by the text (repetition is compatible with two occurrences), so the mined rule remains a defensible reading and the violations are not clearly sanctioned. But the offered relaxation to \"at most three\" is equally undocumented, and in fact still fails on the four-X-ray traces, so it cannot be shown to be the intended rule. The stronger forms (\"at most once\", \"never\") are contradicted by the statement that X-rays can be repeated. Removal is not warranted, since the context does not rule out a cap \u2014 it simply omits one. The intended cardinality is unresolved, so keep provisionally with uncertain = true. Missing evidence that would settle it: an explicit statement of the maximum number of X-rays per patient (for example \"at most two X-rays per treatment\" or \"X-rays may be repeated without limit\").",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5775,
+      "output_tokens": 5851,
+      "reasoning_tokens": 4642
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(check X ray risk, apply cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context holds no sentence about apply cast or check X ray risk; it is silent on this rule. The violating traces show apply cast occurring before any check X ray risk; in some traces check X ray risk occurs later, and in others it never occurs. That is exactly the precedence violation the mined rule describes, but the traces alone do not establish that apply cast is permitted before the check. Because the context is silent, the evidence does not settle whether the intended rule is the mined precedence rule, the weaker co-occurrence rule in relax option [0], or one of the stronger fresh/immediate-prerequisite forms. The weaker option would permit apply cast before the check and is not supported by any documented permission to drop the ordering. The stronger options are not supported either: there is no documentation that the check must be immediately before apply cast or freshly repeated between casts. The safest provisional recommendation is therefore keep, with uncertainty flagged because the intended rule is unresolved; documentation on whether the check must strictly precede each apply cast, whether a later check suffices, and whether repeated casts need a fresh check would settle it.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4300,
+      "output_tokens": 2132,
+      "reasoning_tokens": 1796
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(check X ray risk, apply cast)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Quoted governing sentences: \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray. Repositioning, cast application, and surgery require a prior X-ray.\" Also \"A risk check does not always lead to an X-ray, and an X-ray does not always lead to repositioning, a cast, or surgery.\" The violating traces each contain an `apply cast` with no earlier `check X ray risk` (case 1 begins with a bare cast; cases 3 and 8 place casts before any risk check), and several also place casts before any X-ray, which the context independently forbids. The context does not state the mined rule word for word, but it states that cast application requires a prior X-ray and that a risk check precedes every X-ray, so the mined ordering is entailed by the documented requirement; the violations are casts recorded outside that chain, i.e. recording gaps or exceptions the specification would not endorse. Relax option [0] would drop the ordering and let the risk check come after the cast, contradicting the documented chain, so it is not the intended rule. Neither stronger option is supported: the fresh-prerequisite wording (\"repeated before each additional X-ray\") is attached to X-rays, not casts, and nothing requires a risk check immediately before a cast. The mined rule therefore already states the requirement at the intended strength, and the context settles this by addressing cast application and X-ray risk checks directly.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4594,
+      "output_tokens": 1656,
+      "reasoning_tokens": 777
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, perform reposition)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The supplied domain context contains no sentences about \u201cperform reposition\u201d or \u201cexamine patient\u201d; it is silent on this rule. The violating traces show the same pattern: in each one, \u201cperform reposition\u201d occurs before any \u201cexamine patient\u201d has occurred. In the first two traces, \u201cexamine patient\u201d appears only later, and in the third trace it never appears. That is a direct failure of the mined precedence rule, not merely an absence of the activity altogether. The traces therefore show behavior that conflicts with the rule as written, but they do not show that the process is meant to permit repositioning before examination. A recording gap or a genuine exceptional case would both leave this same observable pattern, and the provided evidence does not distinguish between them. There is likewise no documentation supporting either offered relaxation\u2014that examination merely occurs somewhere in the trace\u2014or either offered strengthening\u2014that the examination must be immediately before reposition, or that no other reposition may intervene. The intended rule is therefore unresolved. Keep is the provisional recommendation because the mined rule is a coherent statement of the documented behavior, while the evidence does not establish permission to weaken it or support a tighter reading. What is missing is process documentation stating whether examination is a prerequisite for repositioning and, if so, what timing or repetition requirement applies.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 3950,
+      "output_tokens": 979,
+      "reasoning_tokens": 647
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(examine patient, perform reposition)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context says: \"The process begins with a patient examination.\" It also says: \"The patient can be examined again during treatment. X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated.\" Finally, it says: \"Repositioning, cast application, and surgery require a prior X-ray.\"\n\nThe violating traces show perform reposition as the first recorded activity, before any examine patient. In two traces an examination is recorded later, and in one trace no examination is recorded at all. On the face of the traces, repositioning is happening before the process's required opening examination.\n\nThe context states that the process begins with a patient examination. That directly supports the mined rule's requirement that an examination must already have occurred before repositioning: a reposition occurring first is contrary to the documented start of the process. The repeat-permission sentences do not say that repositioning may precede examination, and they do not establish a fresh examination before each reposition. The violations are therefore better read as recording gaps or unsanctioned exceptions than as permission to reposition before examination.\n\nNo stricter offered form is supported: the context does not require a fresh examination between repeated repositionings, nor an immediately preceding examination. Relaxation to mere existence of an examination is also not supported, because the context explicitly begins the process with examination. The mined rule already states the intended requirement, so keep it. The evidence is sufficient to settle this reading.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4244,
+      "output_tokens": 1450,
+      "reasoning_tokens": 1040
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(perform X ray, perform reposition)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: The violating traces all show `perform reposition` occurring with no earlier `perform X ray`; in many of them the X ray never occurs at all (e.g. the traces consisting of `examine patient`/`prescribe rehabilitation`/`check X ray risk`/`perform reposition` only), and repositioning often repeats several times. Read as observed behavior, repositioning is frequently done without prior imaging, and sometimes there is no imaging anywhere in the trace. Step 2: No domain-context sentences were supplied about `perform reposition`, `perform X ray`, `check X ray risk`, `examine patient`, `prescribe rehabilitation`, `apply cast`, `remove cast`, or `perform surgery`; the context is silent on this rule. Nothing states that repositioning is allowed without imaging, and nothing states that the X ray must be the last prerequisite event or immediately precede repositioning, so neither stricter option [0] (no intervening `perform reposition`) nor [1] (immediately before) is supported. Step 3: The mined precedence rule is a coherent prerequisite and no supplied sentence requires tightening it, so stricter does not apply. The relax option would drop the precedence requirement to mere co-occurrence, but a broad observed deviation does not establish that the process is meant to permit repositioning without prior imaging, and a recording gap would leave the same pattern; permission to weaken is unresolved. The evidence therefore does not settle which reading states the intended rule, so the mined rule is kept provisionally. What is missing: the repositioning policy documentation (whether imaging is a mandated prerequisite, and whether other events may intervene) or an explanation of why the reposition-without-X-ray cases were accepted rather than mis-recorded.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4641,
+      "output_tokens": 1788,
+      "reasoning_tokens": 817
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(perform X ray, perform reposition)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Violating traces: each case shows `perform reposition` before any `perform X ray` in the trace (or with no X-ray at all, e.g. cases 2, 3, 4, 8, 13, 17, 18). The traces also contain many unrelated anomalies (rehabilitation without surgery, `remove cast` without `apply cast`, surgery without X-ray), so the log is noisy and these look like recording gaps or unsanctioned deviations rather than evidence that repositioning is legitimately allowed without imaging. Step 2 \u2014 Domain context: it speaks directly to these activities: \"Repositioning, cast application, and surgery require a prior X-ray.\" It also states \"A risk check does not always lead to an X-ray, and an X-ray does not always lead to repositioning, a cast, or surgery,\" which supports the \"X ray may occur without perform reposition\" half, and \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated,\" which shows repetition is intended. Step 3 \u2014 Conclusion: the mined constraint restates the documented prerequisite almost verbatim, and its permissive half is documented too, so the rule stands as written; the violations are recording gaps or exceptions the specification would not endorse. Keep. Neither stronger form is supported: option [0] (\"no other perform reposition in between\") and option [1] (\"immediately before\") add a freshness/adjacency requirement the text never states \u2014 the context requires the risk check to be repeated before each additional X-ray, not the X-ray before each repositioning, and it expressly allows repositioning to be repeated, so a separate occurrence limit must not be upgraded into an ordering requirement. Relax option [0] (X-ray anywhere in the trace, even later) contradicts \"prior.\" The evidence settles the rule, so uncertain is false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4935,
+      "output_tokens": 1259,
+      "reasoning_tokens": 223
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(remove cast, prescribe rehabilitation)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: All fifteen violating cases contain at least one `remove cast` and never contain `prescribe rehabilitation` anywhere in the trace; the required activity is absent outright rather than misplaced, and the surrounding behavior (examine patient, check X ray risk, perform X ray, apply cast, remove cast) is otherwise intact. The mined rule only requires the prescription to occur somewhere in an activating trace; it says nothing about order or adjacency. Step 2: The supplied material contains no domain-context sentences about `remove cast`, `apply cast`, `prescribe rehabilitation`, or any other activity in this constraint \u2014 the context is silent on this rule, so nothing can be quoted and no documented requirement supports a stronger form. Step 3: Remove is ruled out (silence is not evidence, and nothing contradicts the rule). No stronger form is supported: [2]\u2013[5] require immediate adjacency or a preceding prescription, which nothing in the traces or context suggests (the traces show intervening activities between cast-related steps); [0] and [1] require the prescription to eventually follow the removal, which is clinically plausible but stated nowhere in the supplied evidence, and the violations cannot distinguish 'eventually follows' from 'occurs somewhere in the trace' because the activity is missing entirely. Optionally plausible strengthening does not establish a mandatory requirement, so the minimal mined rule stands provisionally. What the evidence leaves open is whether the process is meant to require rehabilitation after cast removal (favoring [0]) or merely to require that the step be recorded at all; documentation stating the intended ordering, or evidence of whether `prescribe rehabilitation` is ever logged, would settle it.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4485,
+      "output_tokens": 1668,
+      "reasoning_tokens": 670
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(remove cast, prescribe rehabilitation)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Governing sentences in the domain context: \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\" and \"Every surgery is followed later by a rehabilitation prescription.\" The context also says \"Rehabilitation can be prescribed without surgery.\" No sentence in the context links cast removal to a rehabilitation prescription; the only documented driver of rehabilitation is surgery. So the context names both activities but is silent on any ordering or existence relation between them.\n\nWhat the violating traces show: in all 15 cases a cast is applied and later removed, and no rehabilitation prescription appears anywhere in the trace \u2014 neither before nor after the removal. Some traces go on to further X-rays, repositioning or a second cast removal after the rehabilitation-free removal, and none of them contains rehabilitation at all. So the observed behavior is that cast removal routinely happens without any rehabilitation prescription, which matches the documented picture in which rehabilitation is tied to surgery and surgery is not required. This is not a single isolated recording gap; it is a repeated pattern.\n\nWhy not stricter: none of the offered stronger forms is supported. The context never says a rehabilitation prescription follows cast removal, so [0]\u2013[2] (eventual/immediate response) have no documentary basis, and [3]\u2013[5] (rehabilitation as a prerequisite before cast removal) are flatly unsupported \u2014 the context says cast removal requires a prior *cast application*, not a rehabilitation prescription. Strictening would add a restriction the document does not state.\n\nWhy not remove: the documentation does not rule the candidate out. It does not say cast removal must be followed by rehabilitation, but it also does not say rehabilitation is limited to post-surgery cases; \"Rehabilitation can be prescribed without surgery\" leaves open that a rehabilitation prescription could also attend cast treatment. Silence is not evidence for removal, and no offered relaxation exists to carry the alternative reading.\n\nConclusion: the intended rule is unresolved. The trace evidence suggests the process does not in fact tie cast removal to rehabilitation, which would point toward a relaxation, but no weaker option is on offer, and the context contains no sentence that either mandates or forbids the link. Keep is therefore the provisional answer, with uncertain set to true. What is missing: a documented requirement stating that cast removal triggers a rehabilitation prescription (which would support keep, or a response-style stricter form), or a statement that rehabilitation prescriptions are confined to post-surgery cases (which would justify dropping the constraint). Such a statement would settle the question.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4779,
+      "output_tokens": 1943,
+      "reasoning_tokens": 1362
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(perform X ray, perform surgery)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context holds no sentence about perform surgery or perform X ray; it is silent on this rule. The violating traces show surgery occurring without any earlier X ray: in the first case there is no perform X ray at all, and in several others the first perform X ray appears only after a surgery (for example the fifth, eighth, fourteenth, fifteenth, and sixteenth cases). Some cases also contain multiple surgeries after a single X ray or no X ray. This observed behavior is compatible with either incomplete recording of X rays or genuine exceptions in which surgery proceeds without a prior X ray, and the supplied evidence does not distinguish those readings. None of the stronger options is supported: there is no documentation requiring that X ray occur immediately before surgery, or that one X ray cannot cover multiple surgeries. The relax option would weaken the rule to mere co-occurrence of surgery and some X ray, but the evidence does not establish that the process genuinely permits surgery without a prior X ray. Because the intended rule is therefore unresolved, keep the mined precedence rule as the provisional answer. What is missing is domain evidence stating whether a prior X ray is mandatory for surgery, whether a later X ray is permitted instead, and whether one X ray may serve multiple surgeries.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4592,
+      "output_tokens": 2143,
+      "reasoning_tokens": 1782
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Precedence(perform X ray, perform surgery)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context governs these activities directly: \"Repositioning, cast application, and surgery require a prior X-ray.\" It also says \"Some patients are only examined and never receive an X-ray risk check, an X-ray, repositioning, a cast or its removal, surgery, or a rehabilitation prescription,\" which means surgery is optional, not that it may precede the X-ray. The violating traces all show `perform surgery` with no preceding `perform X ray`; in several the X-ray appears only after the surgery, and in others it never appears. That behavior conflicts with the documented \"prior X-ray\" precondition, so the exceptions read as recording gaps or real deviations the specification would not endorse, not as permitted behavior. The mined rule states exactly the documented strength (prior, not necessarily immediately prior, X-ray), so it stands. Stricter option [0] (\"with no other perform surgery in between\") and option [1] (\"immediately before\") add conditions the context never states \u2014 its repetition language applies to the risk check before each X-ray, not to the surgery/X-ray order \u2014 so neither is supported. Relax option [0] would drop the \"prior\" ordering and is contradicted by the documented requirement. The evidence settles the reading, so the action is keep with uncertain=false.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4886,
+      "output_tokens": 1200,
+      "reasoning_tokens": 393
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "AtMost3(remove cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: The violating traces each record `remove cast` four or five times, interleaved with `apply cast` in repeated cast-change cycles and occasionally as back-to-back duplicate events. The breach is common across the shown cases (20 plus 2 more variants) but the excess is small (one or two events beyond the limit) and the constraint otherwise holds on nearly every activating trace. Step 2: The supplied domain context contains no sentence about `remove cast`, `apply cast`, or the other orthopaedic activities; it is silent on this rule, so it neither mandates a tighter limit nor grants a weaker one. Step 3: With the context silent, none of the stronger forms (at most twice, at most once, never) is supported by anything but the log's frequency; the visible repeated apply/remove cycles would in fact contradict the stricter readings, and removal is ruled out because nothing in the documentation excludes the candidate. The violations are equally consistent with a recording gap (duplicate registration of a single removal) and with a genuine extra cast change, and the evidence does not tell these apart, nor does it establish the intended maximum number of removals. The mined rule therefore stands as a provisional answer, and the point left open is whether the process is meant to permit four or more cast removals; documentation stating the allowed number of cast changes/removals, or a data-quality note on duplicate event logging, would settle it.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5477,
+      "output_tokens": 1079,
+      "reasoning_tokens": 273
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "AtMost3(remove cast)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Governing sentences: \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\" and \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated.\" Also relevant: \"Some patients are only examined and never receive an X-ray risk check, an X-ray, repositioning, a cast or its removal, surgery, or a rehabilitation prescription.\" No sentence in the context states any numeric cap on how often `remove cast` may occur.\n\nStep 1 \u2014 Observed behavior: every violating case shows four or more `remove cast` occurrences, generally interleaved with repeated `apply cast` (case 3: four removals; case 9 and case 10: five removals each). A few of those removals appear without a recorded preceding `apply cast` nearby, which is consistent with recording gaps, but the dominant pattern is simply more than three cast/removal cycles, which the repeated-cast sentences allow.\n\nStep 2 \u2014 Context reading: the text explicitly permits cast removal to repeat and pairs each application with a later removal, but gives no count limit. It therefore does not support any of the stricter forms. \"At most twice\", \"at most once\" and \"never\" all contradict the documented permission that cast removal \"can also be repeated\", so no stricter option is supported. Removal is also not warranted: the documentation does not positively forbid a cap of three on removals; it is simply silent on numbers, and silence is not evidence for removal.\n\nStep 3 \u2014 Decision: with only keep/stricter/remove offered and none of the stronger forms supported, the mined rule is retained as the provisional reading. The evidence does not fully settle it: the observed traces suggest the true requirement is unlimited repetition of cast/removal cycles (i.e., the mined cap of three is a log artifact), but no weaker form was offered and the context never states a per-episode limit. What would settle it: a protocol statement giving (or denying) an explicit maximum number of cast removals per treatment episode. Until then, keep with uncertainty flagged.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5771,
+      "output_tokens": 2298,
+      "reasoning_tokens": 1278
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(perform reposition, prescribe rehabilitation)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Observed behavior: all 20 violating cases contain at least one `perform reposition` and contain no `prescribe rehabilitation` anywhere. The violation is total absence of the response activity, not mis-ordering or a broken adjacency; this is consistent both with a recording gap (prescribing captured in another system) and with genuine exceptions. Step 2 \u2014 Domain context: no supplied context sentence governs `perform reposition` or `prescribe rehabilitation`; the context is silent on this rule, so it neither requires nor forbids any ordering, adjacency, or fresh-prerequisite variant. Step 3 \u2014 Conclusion: the mined rule is a plain co-occurrence/response requirement and nothing contradicts it as the intended rule. The offered stronger forms are unsupported: [0]\u2013[1] add forward ordering and an interleaving condition, [2] demands immediacy, and [3]\u2013[5] invert the rule into a precedence requirement that would make rehabilitation-before-repositioning mandatory and would forbid legitimate orderings \u2014 no sentence states or jointly requires any of these. Removal is not available either, since silence is not documentation ruling the candidate out, and absence of a follow-up in individual traces is more plausibly a recording gap than evidence of permission. Hence keep. The evidence does not settle the intended rule: missing is any documentation stating whether rehabilitation prescribing is a mandatory follow-up to repositioning and whether a prescribing record exists outside this log; that would decide between the plain response reading and a recorded-data-gap reading.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4629,
+      "output_tokens": 1632,
+      "reasoning_tokens": 646
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(perform reposition, prescribe rehabilitation)",
+    "method": "prompt_injection",
+    "action": "remove",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 Violating traces: every listed case contains one or more `perform reposition` and no `prescribe rehabilitation` at all. The rest of those traces follows the documented treatment path (examine \u2192 risk check \u2192 X-ray \u2192 reposition \u2192 apply cast \u2192 remove cast, sometimes with surgery). The pattern is systematic and structured, not a stray recording gap: repositioning leads to casting, and rehabilitation is never reached because no surgery occurred.\n\nStep 2 \u2014 Domain context: the sentences that govern these activities are \"Repositioning, cast application, and surgery require a prior X-ray.\"; \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application. Every surgery is followed later by a rehabilitation prescription.\"; \"Rehabilitation can be prescribed without surgery.\"; \"A risk check does not always lead to an X-ray, and an X-ray does not always lead to repositioning, a cast, or surgery.\"; and \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated.\" The only response obligation involving rehabilitation is attached to surgery; the only documented requirement on repositioning is a prior X-ray. The context never ties repositioning to a rehabilitation prescription, and it treats downstream continuations as optional.\n\nStep 3 \u2014 Conclusion: the mined rule asserts a response link the process does not have. All stricter options [0]\u2013[5] merely restate that same unsupported reposition\u2192rehabilitation response (eventual, immediately, or as a prior prerequisite), so none is supported; the documentation assigns that response to surgery. No relaxation options were supplied. Because the description enumerates the follow-up obligations and confines the rehabilitation response to surgery, the candidate is positively ruled out rather than merely unmentioned, and the twenty violations are a coherent, repeatable pathway rather than isolated slips. Remove is therefore the supported action. The point is settled by the text: repositioning's only documented condition is a prior X-ray, and rehabilitation's only documented trigger is surgery.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4923,
+      "output_tokens": 2701,
+      "reasoning_tokens": 1614
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Not Chain Precedence(remove cast, perform X ray)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The violating cases show repeated adjacent pairs of `remove cast` immediately followed by `perform X ray` (for example, `... remove cast, perform X ray ...`), often amid longer traces with multiple cast-removal and X-ray occurrences. That directly breaks the mined immediate-precedence prohibition and shows the rule is a near miss rather than a rule with no observed support.\n\nThe domain context contains no sentence about `perform X ray` or `remove cast`; it is silent on this rule. It does not say that cast removal before an X-ray is categorically forbidden, nor whether a non-adjacent earlier `remove cast` remains permitted.\n\nThe offered stricter form would forbid any earlier `remove cast`, not only one immediately preceding `perform X ray`. The supplied evidence only establishes violations of the adjacency restriction; it does not establish that the intended requirement is a global ordering rule. Removal is also unsupported because the documentation does not rule the candidate out. The rule is therefore unresolved, and `keep` is the provisional recommendation. What is missing is evidence about the intended ordering semantics for `remove cast` and `perform X ray`, specifically whether a prior non-adjacent `remove cast` is allowed or forbidden.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5251,
+      "output_tokens": 2824,
+      "reasoning_tokens": 2464
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Not Chain Precedence(remove cast, perform X ray)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1: The violating cases all show a `remove cast` step directly in front of a `perform X ray` step (e.g. `\u2026 apply cast, perform reposition, perform reposition, remove cast, perform X ray`; `\u2026 check X ray risk, remove cast, perform X ray \u2026`), often recurring within one trace and interleaved with risk checks and repeat casts (`remove cast, perform X ray, remove cast, check X ray risk, remove cast, perform X ray`). The observed behavior is therefore a recurring pattern of further imaging after a cast comes off, not one stray step. Step 2: The domain context states \"Repositioning, cast application, and surgery require a prior X-ray. Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\" It also states \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated.\" The only documented predecessor of an X-ray is the risk check (\"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray\"), and the only documented predecessor of cast removal is a prior cast application. There is no sentence prohibiting cast removal immediately before an X-ray; the context is silent on that ordering and in fact allows both activities to repeat, so an X-ray after a cast removal is unremarkable. Step 3: The offered stronger form [0] (\"remove cast must not have occurred before it\" at all) is contradicted by the repeated-X-ray, apply-then-remove-cast description, so stricter is unsupported; removal is also unavailable because the documentation does not rule the candidate out and silence is not evidence for removal. Keep is therefore the provisional answer, but the evidence does not settle it: the violations are systematic rather than isolated, and the context never addresses the ordering of removal relative to a later X-ray. The missing information is any sentence stating whether an ordering between cast removal and a subsequent X-ray is required or explicitly permitted.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5545,
+      "output_tokens": 2571,
+      "reasoning_tokens": 1419
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Not Chain Precedence(apply cast, perform X ray)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 The violating traces show one narrow pattern only: a single `apply cast` immediately precedes a `perform X ray` (e.g. `\u2026 apply cast, perform X ray, remove cast`). Casts occur many other times in the same traces, including well before later X rays, and those occurrences do not violate the mined rule, so the violations are localized to the immediate-adjacency case rather than a general breakdown of cast/imaging ordering. Step 2 \u2014 The domain context contains no sentence about `perform X ray`, `apply cast`, or the other activities in this constraint; it is silent on this rule. Step 3 \u2014 Remove is excluded, because removal needs documentation ruling the candidate out and the context says nothing. Stricter option [0] ('apply cast must not have occurred before perform X ray') is not supported and is contradicted by the traces themselves, in which `apply cast` routinely appears earlier than `perform X ray` (first case, thirteenth case, many others); no documentation asks for a total ban on casting before imaging, so strengthening would be an unjustified added restriction. Keep is the only consistent reading offered: the mined rule forbids exactly the adjacency the exceptions exhibit, and the exceptions are sparse, uniform, and explicable either as recording granularity (intervening steps omitted) or as an exception the specification would not endorse. What the evidence leaves open is whether the process deliberately permits a cast to be applied immediately before imaging \u2014 a real clinical possibility here \u2014 which would argue for a weaker form; no relax options were offered, and no document addresses the point. The rule is therefore unresolved and I recommend keeping it provisionally. The evidence that would settle it is a documented work instruction stating whether imaging may be performed with a cast just applied, or a statement that imaging must precede casting / that cast-then-X-ray sequences are documentation artefacts.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5271,
+      "output_tokens": 1716,
+      "reasoning_tokens": 588
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Not Chain Precedence(apply cast, perform X ray)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "**Step 1 \u2014 What the violating traces show.** In every listed case a cast application is immediately followed by an X-ray (case 1: `\u2026 apply cast, perform surgery, apply cast, perform X ray, remove cast`; case 14: `\u2026 perform X ray, check X ray risk, apply cast, perform X ray, examine patient, remove cast`). The pattern recurs across many traces, so it is not an isolated slip: casts and X-rays interleave repeatedly. In some traces the X-ray following a cast has no fresh preceding risk check (case 1 contains a single early `check X ray risk`); in others (case 14, case 20) a check does occur shortly before the X-ray but with a cast in between. Read as observed behavior only, the traces show X-rays recurring during cast treatment, sometimes with the check pushed further back.\n\n**Step 2 \u2014 What the domain context says.** The sentences governing these activities are: \"Before an X-ray is taken, an X-ray risk check is carried out, and the check is repeated before each additional X-ray.\" and \"Repositioning, cast application, and surgery require a prior X-ray.\" It also states \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated,\" and that a risk check need not lead to an X-ray nor an X-ray to a cast. The document says nothing about which activity may sit immediately before an X-ray, nor that a cast may not precede one; the only documented precondition of an X-ray is the risk check.\n\n**Step 3 \u2014 Conclusion.** The stricter option [0] (\"no cast at all before any X-ray\") is contradicted by the documented process: cast application presupposes a prior X-ray and both casts and X-rays may be repeated, so an X-ray taken after a cast (verification) is normal \u2014 stricter is not supported. Removal is not supported either, because the context never rules the candidate out; silence is not evidence for removal. Keep is therefore the answer: the mined rule conflicts with nothing documented, and the violations read either as recording gaps for the repeated risk check or as tolerated interleaving the specification would not sanction. The evidence does not settle whether the process requires the risk check to be the activity *immediately* before each X-ray (making the rule a genuine consequence of the documented requirement) or merely somewhere earlier (making cast-then-X-ray a legitimate sequence); a sentence that the check must directly precede each X-ray, or one describing what may intervene between check and X-ray, would settle it. Hence keep, held provisionally with uncertainty flagged.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5565,
+      "output_tokens": 2807,
+      "reasoning_tokens": 1587
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Not Chain Response(perform X ray, remove cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 the violating traces: in each shown case the break is a literal adjacency, `... perform X ray, remove cast ...` (case 1 ends `perform X ray, remove cast`; case 6 has `perform X ray, remove cast, apply cast`; case 16 has `perform X ray, remove cast, examine patient`). The traces also show that `remove cast` routinely follows a `perform X ray` with other activities in between, so the only behavior the rule actually singles out is the immediate succession, and that is precisely the residual exception set. Step 2 \u2014 domain context: the supplied context contains no sentence about `perform X ray`, `remove cast`, or the other activities of this constraint; it is silent on this rule, so the decision rests on the mined rule and the shape of the violations. Step 3 \u2014 conclusion: the offered stronger forms are not supported. Option [0] (\"once perform X ray occurs, remove cast must not occur afterward\") and option [1] (\"if perform X ray occurs, remove cast must not occur in the same case\") would forbid a pattern that the violating traces themselves show as normal behavior \u2014 `remove cast` after `perform X ray`, merely separated by other activities \u2014 so adopting either would make ordinary traces non-conforming on no evidence. Removal is also unsupported: the context does not rule the candidate out, and silence cannot justify removal. The mined rule states a meaningful requirement (no cast removal directly on the heels of imaging) that holds almost everywhere; the immediate-succession cases are best read as exceptions the specification would not sanction, possibly with intervening steps unrecorded. The evidence settles this reading, because the only competing readings are clearly too restrictive.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5255,
+      "output_tokens": 2779,
+      "reasoning_tokens": 1859
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Not Chain Response(perform X ray, remove cast)",
+    "method": "prompt_injection",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "The domain context says: \u201cRepositioning, cast application, and surgery require a prior X-ray.\u201d It also says: \u201cEvery cast application is followed later by cast removal, and cast removal requires a prior cast application.\u201d It further states that \u201cX-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated,\u201d and that \u201cAn X-ray does not always lead to repositioning, a cast, or surgery.\u201d\n\nEach breaking trace contains the adjacent pair `perform X ray, remove cast`; many of them also contain an earlier `apply cast` and show repeated X-rays and cast removals. That observed behavior is consistent with the documented prerequisite that cast removal needs a prior cast application. However, the context gives no sentence about whether an X-ray may be immediately followed by cast removal, and no sentence requires an intervening activity between them. Thus the specific negative immediate-succession rule is not resolved by the documentation: the traces suggest the adjacency may be legitimate, but they do not establish that the mined rule is merely noise, and the context does not explicitly permit or forbid it. Evidence that would settle the question is an explicit statement that some activity must intervene between an X-ray and a cast removal, or an explicit statement that direct X-ray-to-cast-removal adjacency is allowed. The rule is therefore kept provisionally and flagged as unresolved.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 5549,
+      "output_tokens": 14177,
+      "reasoning_tokens": 13781
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(apply cast, remove cast)",
+    "method": "none",
+    "action": "keep",
+    "if_forced_action": null,
+    "uncertain": true,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": null,
+    "chosen_stricter": null,
+    "rationale": "Step 1 \u2014 The violating cases: all 17 traces contain at least one `apply cast` and contain no `remove cast` anywhere. The absence is total, not misordered or late: short traces (e.g. the case starting `apply cast, examine patient, prescribe rehabilitation, ...`) and long traces full of follow-up work (`perform X ray`, `perform surgery`, `perform reposition`, repeated `prescribe rehabilitation`) alike never record a removal. That pattern is what a case boundary cutting off a later removal encounter, or a removal recorded outside this log, would look like.\n\nStep 2 \u2014 Domain context: the supplied context contains no sentence naming `apply cast`, `remove cast`, or any adjacent casting activity. It is silent on this rule, so there is no documented statement of intent to weigh.\n\nStep 3 \u2014 Conclusion: no offered stronger form is supported by the evidence. [0] adds an eventual-follow ordering, [1]\u2013[2] add no-interleaving/immediacy, and [3]\u2013[5] require a `remove cast` prior to `apply cast`, which is backwards for casting and unmentioned anywhere; [3]\u2013[5] in particular assert a rule the traces neither show nor suggest. Removal is not warranted either, since silence is not evidence against the candidate and nothing rules it out, and no relaxation was offered. The mined rule therefore stands: the exceptions are best read as recording gaps or out-of-case removals, not as behavior the specification would endorse. The rule is nonetheless unresolved on one point: with `remove cast` never appearing in the violating traces and no domain text, I cannot tell whether the intended requirement is bare co-occurrence or an eventual response (\"every apply cast is eventually followed by remove cast\"), nor whether removal is meant to be recorded in the same case at all. Evidence that would settle it: documentation stating that cast removal must eventually follow application within the same case (which would justify stricter [0]), or stating that removal happens at a later, separately recorded encounter (which would leave the co-occurrence reading, or a relaxation not offered here, as intended).",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4598,
+      "output_tokens": 3080,
+      "reasoning_tokens": 2085
+    },
+    "run": 2
+  },
+  {
+    "unit_id": "Responded Existence(apply cast, remove cast)",
+    "method": "prompt_injection",
+    "action": "stricter",
+    "if_forced_action": null,
+    "uncertain": false,
+    "chosen_relax_index": null,
+    "chosen_relax": null,
+    "chosen_stricter_index": 0,
+    "chosen_stricter": {
+      "template": "Response",
+      "activation": "apply cast",
+      "target": "remove cast",
+      "text": "Every apply cast is eventually followed by remove cast.",
+      "violating_trace_ids": []
+    },
+    "rationale": "Step 1 \u2014 what the violating traces show. Every listed case contains at least one apply cast with no remove cast anywhere after it (or at all). Several cases end with apply cast (e.g. the last case ends \"\u2026apply cast, check X ray risk\"; the 16th case ends \"\u2026apply cast, apply cast\"), and others contain apply cast followed only by examine patient, check X ray risk or prescribe rehabilitation. So the observed behavior is that cast removal sometimes never gets recorded after a cast is applied.\n\nStep 2 \u2014 what the domain context says. The context states: \"Every cast application is followed later by cast removal, and cast removal requires a prior cast application.\" It also says the activities can be repeated: \"X-ray risk checks, X-rays, repositioning, cast application, cast removal, surgery, and rehabilitation prescriptions can also be repeated.\" Nothing in the context entitles a patient to a cast without a later removal; the only sentence about this pair requires the removal after every application.\n\nStep 3 \u2014 conclusion. The mined constraint (\"If apply cast occurs, then remove cast also occurs\") captures merely co-occurrence, but the documented requirement is explicitly ordered: every cast application is followed later by cast removal. That is exactly offered stricter option [0]. The next-stronger options add conditions the context does not state (no intervening apply cast, immediacy, or remove cast as a prerequisite, which would invert the documented direction). So the rule should be tightened to [0]; the violations are missing or unrecorded removals, i.e. exceptions the specification does not sanction, not evidence that casts may be applied without removal. The evidence settles this, since the context states the ordered requirement directly.",
+    "model": "ocg/deepseek-v4.1-flash",
+    "temperature": null,
+    "usage": {
+      "input_tokens": 4892,
+      "output_tokens": 672,
+      "reasoning_tokens": 227
+    },
+    "run": 2
+  }
+]

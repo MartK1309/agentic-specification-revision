@@ -1,0 +1,116 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_41",
+    "scenario_40",
+    "scenario_36",
+    "scenario_42",
+    "scenario_5",
+    "scenario_33",
+    "scenario_37",
+    "scenario_29",
+    "scenario_38",
+    "scenario_25",
+    "scenario_39",
+    "scenario_21",
+    "scenario_35",
+    "scenario_43",
+    "scenario_44",
+    "scenario_17"
+  ],
+  "unacceptable": 14,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_35",
+    "scenario_5",
+    "scenario_36",
+    "scenario_37",
+    "scenario_38",
+    "scenario_39",
+    "scenario_40",
+    "scenario_41",
+    "scenario_42",
+    "scenario_43",
+    "scenario_44"
+  ],
+  "untested_rules_after": [
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Archive)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in e-form, Fill in payment information)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_37",
+        "r2_scenario_21",
+        "r2_scenario_17",
+        "r2_scenario_41",
+        "r2_scenario_40",
+        "r2_scenario_38",
+        "r2_scenario_39",
+        "r2_scenario_42",
+        "r2_scenario_43"
+      ],
+      "reason": "Expert rejects cases where Process payment happens without (or before) Fill in payment information; r2_scenario_37 states that processing requires the information to have been filled in first. The existing Response(Fill in payment information, Process payment) does not forbid processing first, so the ordering prerequisite is added.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Precedence(Fill in payment information, Process payment)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_33",
+        "r2_scenario_21",
+        "r2_scenario_17",
+        "r2_scenario_41",
+        "r2_scenario_40",
+        "r2_scenario_38",
+        "r2_scenario_42",
+        "r2_scenario_43",
+        "r1_scenario_15",
+        "r1_scenario_16"
+      ],
+      "reason": "Expert repeatedly rejects cases where filling the e-form has no payment-side follow-up; r2_scenario_33 is rejected solely because the e-form is followed by neither payment information nor a stop. Add that every Fill in e-form must eventually be followed by Fill in payment information.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information"
+      ],
+      "constraint": "Response(Fill in e-form, Fill in payment information)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Archive)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in e-form, Fill in payment information)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Stop occurs only in rejected cases, so no shown case demonstrates the accepted payment-request-then-Stop path, nor whether the new e-form follow-up rule wrongly forbids such a stopping case. Also, no shown case separates Precedence(Determine administrative expenses, Send payment request) from alternate/chain forms, and Fill in e-form is never repeated, so multiplicities and tighter orderings on the form remain untested.",
+  "contradicted_judgments": []
+}

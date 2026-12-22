@@ -1,0 +1,88 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_109",
+    "scenario_112",
+    "scenario_105",
+    "scenario_108",
+    "scenario_113",
+    "scenario_110",
+    "scenario_87",
+    "scenario_111",
+    "scenario_97",
+    "scenario_107",
+    "scenario_106",
+    "scenario_89",
+    "scenario_93",
+    "scenario_101"
+  ],
+  "unacceptable": 9,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_105",
+    "scenario_106",
+    "scenario_107",
+    "scenario_108",
+    "scenario_109",
+    "scenario_110",
+    "scenario_111",
+    "scenario_112",
+    "scenario_113"
+  ],
+  "untested_rules_after": [
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Archive)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_109"
+      ],
+      "reason": "Expert states an excerpt may only be sent after a signed excerpt exists. Existing Response(Produce, Send) does not forbid sending before any produce, so add Precedence to require a prior produced excerpt.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Send excerpt)"
+    },
+    {
+      "feedback_ids": [
+        "r4_scenario_108"
+      ],
+      "reason": "Expert states archiving must follow after a signed excerpt is produced. Existing Response(Produce, Archive) does not forbid archiving before any produce when a later produce/archive pair exists, so add Precedence to require prior production.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Archive)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "After four rounds, all nine activities and every rule have been exercised by separating accepted/rejected cases, including repetitions of e-form, payment request, payment information, process payment, stop, and produce, plus both archive/send orders and the two branch outcomes (payment vs. stop). The two new precedences are demonstrated by r4_scenario_109 and r4_scenario_108, and hold in all accepted cases. No rule remains whose stricter form is untested, so further rounds would add little.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,207 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_21",
+        "r1_scenario_23",
+        "r1_scenario_20",
+        "r1_scenario_16",
+        "r1_scenario_4",
+        "r1_scenario_17",
+        "r1_scenario_6",
+        "r1_scenario_15"
+      ],
+      "reason": "Every rejected case was rejected in part because it did not begin with program admission, so program admission is required as the first activity.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_4",
+        "r1_scenario_18",
+        "r1_scenario_22"
+      ],
+      "reason": "Expert states the admission must be followed later by counseling and that counseling before admission leaves the admission uncounseled; existence alone permits this, so a response ordering is needed.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "program admission",
+        "counseling"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "program admission",
+        "counseling"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_15",
+        "r1_scenario_17",
+        "r1_scenario_20",
+        "r1_scenario_21",
+        "r1_scenario_23"
+      ],
+      "reason": "Expert repeatedly flags missing later multimodal analgesia after end surgery; existence-only permits analgesia to precede the end, so strengthen to a response after each end.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "multimodal analgesia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_15",
+        "r1_scenario_17",
+        "r1_scenario_20",
+        "r1_scenario_21",
+        "r1_scenario_23"
+      ],
+      "reason": "Expert flags nasogastric tube removal missing after each end surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "nasogastric tube removal"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_15",
+        "r1_scenario_16",
+        "r1_scenario_17",
+        "r1_scenario_20",
+        "r1_scenario_21",
+        "r1_scenario_23"
+      ],
+      "reason": "Expert flags early catheter removal only before surgery or missing after the end; it must occur after end surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "end surgery",
+        "early catheter removal"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_23",
+        "r1_scenario_6"
+      ],
+      "reason": "Surgery lacking prior counseling is rejected; counseling must precede start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "counseling",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_23",
+        "r1_scenario_6"
+      ],
+      "reason": "Surgery lacking prior carbohydrate loading is rejected; carbohydrate loading must precede start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "carbohydrate loading",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_23",
+        "r1_scenario_6"
+      ],
+      "reason": "Surgery lacking prior thromboprophylaxis is rejected; thromboprophylaxis must precede start surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "thromboprophylaxis",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_23",
+        "r1_scenario_6"
+      ],
+      "reason": "Expert flags that nothing after start provides normovolemia; normovolemia must follow start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "normovolemia"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_23",
+        "r1_scenario_6"
+      ],
+      "reason": "Expert flags that nothing after start provides PONV; PONV must follow start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "ponv"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_23"
+      ],
+      "reason": "Expert flags that nothing after start provides laparoscopy; laparoscopy must follow start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "laparoscopy"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_23",
+        "r1_scenario_6"
+      ],
+      "reason": "Expert flags that nothing after start provides end surgery; end surgery must follow start surgery.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "start surgery",
+        "end surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6"
+      ],
+      "reason": "Expert states the laparoscopy is not followed by end surgery; end surgery must follow laparoscopy.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "laparoscopy",
+        "end surgery"
+      ]
+    }
+  ],
+  "sufficiency_reason": "No accepted case has been shown yet; all shown cases were rejected, and several activities (fasting, bowel preparation, preanesthesia, normothermia, abdominal drainage, gut stimulation, audit) never had their ordering or optionality probed. The distinction between the new Response rules and stricter forms (ChainResponse/AlternateResponse) and the role of audit as a possible end have not been tested, so further rounds are needed.",
+  "behavior_sufficiently_shown": false
+}

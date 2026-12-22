@@ -1,0 +1,209 @@
+{
+  "process_context": "This process follows university admission for one candidate.",
+  "activities": [
+    "Create a candidate account",
+    "Register for selection round",
+    "Enter evaluation phase",
+    "Upload admission test score",
+    "Receive rejection notification",
+    "Receive admission notification",
+    "Pay subscription fee",
+    "Pre-enrol in the program",
+    "Enrol in the program",
+    "Upload certificates"
+  ],
+  "current_specification": [
+    {
+      "constraint": "Existence(Create a candidate account)",
+      "meaning": "Activity Create a candidate account occurs at least once."
+    },
+    {
+      "constraint": "Response(Pay subscription fee, Pre-enrol in the program)",
+      "meaning": "Every Pay subscription fee is eventually followed by Pre-enrol in the program."
+    },
+    {
+      "constraint": "NotChainResponse(Receive admission notification, Receive rejection notification)",
+      "meaning": "Receive rejection notification must not occur immediately after Receive admission notification."
+    }
+  ],
+  "latest_feedback_ids": [
+    "r1_scenario_21",
+    "r1_scenario_27",
+    "r1_scenario_6",
+    "r1_scenario_26",
+    "r1_scenario_28",
+    "r1_scenario_1",
+    "r1_scenario_18",
+    "r1_scenario_11"
+  ],
+  "all_feedback": [
+    {
+      "feedback_id": "r1_scenario_21",
+      "round": 1,
+      "activities": [
+        "Receive rejection notification",
+        "Create a candidate account",
+        "Enrol in the program",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "It starts with a rejection notification instead of account creation, and the account appears only later. Enrolment occurs before any pre-enrolment and without certificates having been uploaded; the final pre-enrolment lacks both an admission notification and a prior fee payment."
+    },
+    {
+      "feedback_id": "r1_scenario_27",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Pre-enrol in the program",
+        "Pay subscription fee"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The account is created first, but pre-enrolment comes before any admission notification and before the subscription fee is paid. The later fee payment is not directly followed by pre-enrolment, as required."
+    },
+    {
+      "feedback_id": "r1_scenario_6",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Pay subscription fee",
+        "Upload certificates",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The account is created first, but there is no admission notification before pre-enrolment. Also, the subscription payment is separated from pre-enrolment by uploading certificates, so it is not directly followed by pre-enrolment."
+    },
+    {
+      "feedback_id": "r1_scenario_26",
+      "round": 1,
+      "activities": [
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case consists only of pre-enrolment: it does not begin with creating a candidate account, and there is no prior admission notification or subscription-fee payment."
+    },
+    {
+      "feedback_id": "r1_scenario_28",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Receive admission notification",
+        "Receive rejection notification"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The account is created first, but neither notification has a preceding evaluation phase. A rejection notification also follows an admission notification, which is not allowed."
+    },
+    {
+      "feedback_id": "r1_scenario_1",
+      "round": 1,
+      "activities": [
+        "Receive rejection notification",
+        "Receive admission notification",
+        "Enrol in the program",
+        "Upload certificates",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Upload admission test score",
+        "Create a candidate account",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case starts with rejection and only creates the account near the end, so the mandated first activity is violated. Enrolment happens before pre-enrolment and before certificates are uploaded; evaluation begins before the test score upload; registration occurs before account creation. The rejection and admission notifications also lack a preceding evaluation."
+    },
+    {
+      "feedback_id": "r1_scenario_18",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Receive rejection notification",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The account is created first, but admission and rejection notifications both lack a preceding evaluation phase, and a rejection follows an admission, which is forbidden. The fee payment is followed by a rejection notification rather than directly by pre-enrolment."
+    },
+    {
+      "feedback_id": "r1_scenario_11",
+      "round": 1,
+      "activities": [
+        "Create a candidate account",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The account is created first and the payment is immediately followed by the first pre-enrolment. However, pre-enrolment occurs twice, although it is allowed only once, and there is no admission notification before pre-enrolment."
+    }
+  ],
+  "earlier_changes": [],
+  "earlier_judgments_contradicted_by_current_specification": [
+    {
+      "feedback_id": "r1_scenario_21",
+      "activities": [
+        "Receive rejection notification",
+        "Create a candidate account",
+        "Enrol in the program",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r1_scenario_6",
+      "activities": [
+        "Create a candidate account",
+        "Pay subscription fee",
+        "Upload certificates",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r1_scenario_1",
+      "activities": [
+        "Receive rejection notification",
+        "Receive admission notification",
+        "Enrol in the program",
+        "Upload certificates",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Upload admission test score",
+        "Create a candidate account",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r1_scenario_18",
+      "activities": [
+        "Create a candidate account",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Receive rejection notification",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r1_scenario_11",
+      "activities": [
+        "Create a candidate account",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ],
+  "latest_cases_forbidden_by_current_specification": [
+    "r1_scenario_27",
+    "r1_scenario_26",
+    "r1_scenario_28"
+  ]
+}

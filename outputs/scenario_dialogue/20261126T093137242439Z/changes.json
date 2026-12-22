@@ -1,0 +1,53 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_47"
+    ],
+    "reason": "Expert accepted a case with two 'program admission' occurrences ('the repeated admission is allowed'), so admissions must not be limited to one.",
+    "action": "remove",
+    "template": "AtMost1",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "AtMost1(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_48"
+    ],
+    "reason": "Expert accepted a case where 'end surgery' occurs before a later 'start surgery', so forbidding start after end is too strict.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "end surgery",
+      "start surgery"
+    ],
+    "constraint": "NotResponse(end surgery, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_46"
+    ],
+    "reason": "Expert accepted a case where 'early mobilization' follows later (after other postoperative steps), not immediately after 'end surgery'; the strictest form must be weakened to eventual response, which still holds in every accepted case.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+    "constraint": "Response(end surgery, early mobilization)",
+    "direction": "weaker",
+    "status": "applied"
+  }
+]

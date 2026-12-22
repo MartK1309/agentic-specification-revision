@@ -1,0 +1,80 @@
+{
+  "round": 6,
+  "scenarios": [
+    "scenario_137",
+    "scenario_140",
+    "scenario_122",
+    "scenario_132",
+    "scenario_142",
+    "scenario_138",
+    "scenario_127",
+    "scenario_130",
+    "scenario_139",
+    "scenario_117",
+    "scenario_141"
+  ],
+  "unacceptable": 5,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_137",
+    "scenario_138",
+    "scenario_139",
+    "scenario_140",
+    "scenario_141",
+    "scenario_142"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r6_scenario_142",
+        "r2_scenario_38"
+      ],
+      "reason": "Latest round accepts r6_scenario_142 (end surgery, no start surgery), as it did r2_scenario_38 earlier. The round-5 RespondedExistence(end surgery, start surgery) now forbids these accepted end-only courses, so it is too strict and must go. (This conflicts with the round-5 rejection of the identical r5_scenario_102; the latest verdict wins.)",
+      "action": "remove",
+      "template": "RespondedExistence",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ],
+      "constraint": "RespondedExistence(end surgery, start surgery)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "Response(program admission, counseling)",
+    "Response(end surgery, multimodal analgesia)",
+    "Init(program admission)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Each rule has been separated from its stricter/weaker forms by explicit accepted vs. rejected pairs: Response(admission,counseling) by r2_39 vs r1_22; Init by accepted starts vs r2_42; the four Precedence(counseling/carb/thrombo/antibiotic,start) by r3_68/69/70/71; Response(start,normovolemia/ponv/laparoscopy) by r3_72/73/74; the four Response(end,...) by r2_38 vs r6_138/139/140/137; repeated-end handling by r3_52/56/67/112; Response(laparoscopy,end) by r2_30/34/40 and r6_141. Non-operative and repeated-surgery paths are covered (r2_39, r6_127/130, r6_117, r3_67). The only residual issue is a contradictory expert verdict on identical end-without-start cases (r5_102 vs r6_142/r2_38), which further scenarios cannot resolve, so no behavior remains worth showing.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r5_scenario_102",
+      "activities": [
+        "program admission",
+        "counseling",
+        "end surgery",
+        "early catheter removal",
+        "nasogastric tube removal",
+        "multimodal analgesia",
+        "early mobilization"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

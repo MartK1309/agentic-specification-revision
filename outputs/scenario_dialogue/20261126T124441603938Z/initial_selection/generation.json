@@ -1,0 +1,203 @@
+[
+  {
+    "request": {
+      "purpose": "Rule 'Precedence(Upload admission test score, Enter evaluation phase)': test the stricter ChainPrecedence form \u2014 can other activities sit between Upload admission test score and Enter evaluation phase (allowed now, forbidden if chained)?",
+      "include_activities": [
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "ordered_activities": [
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "minimum_events": 4,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Receive rejection notification",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program",
+        "Upload certificates"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 'Precedence(Receive admission notification, Pre-enrol in the program)': test the stricter ChainPrecedence/AlternatePrecedence form \u2014 an accepted admission can now be followed by Pay subscription fee before Pre-enrol; is that gap admissible?",
+      "include_activities": [
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "ordered_activities": [
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Receive rejection notification",
+        "Enrol in the program",
+        "Upload certificates"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 'NotResponse(Receive admission notification, Receive rejection notification)': test the stricter NotCoExistence form \u2014 show a case where Receive rejection notification happens BEFORE Receive admission notification, which NotCoExistence would forbid entirely.",
+      "include_activities": [
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "ordered_activities": [
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive rejection notification",
+            "Receive admission notification"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Enrol in the program",
+        "Upload certificates"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 'Precedence(Pre-enrol in the program, Enrol in the program)': test the stricter ChainPrecedence form \u2014 show Upload certificates happening between Pre-enrol and Enrol, which chaining would forbid.",
+      "include_activities": [
+        "Pre-enrol in the program",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Pre-enrol in the program",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Upload certificates",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule 'Precedence(Create a candidate account, Register for selection round)': test the stricter ChainPrecedence form \u2014 is Register for selection round separated from Create a candidate account, and does Upload certificates sit far before Enrol in the program (stricter ChainPrecedence for that rule too)?",
+      "include_activities": [
+        "Create a candidate account",
+        "Upload certificates",
+        "Register for selection round",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Create a candidate account",
+        "Upload certificates",
+        "Register for selection round"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Create a candidate account",
+            "Upload admission test score",
+            "Upload certificates",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

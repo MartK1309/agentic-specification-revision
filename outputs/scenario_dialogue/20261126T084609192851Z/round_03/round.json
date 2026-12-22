@@ -1,0 +1,30 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_57",
+    "scenario_65",
+    "scenario_69",
+    "scenario_73",
+    "scenario_61"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform surgery)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform reposition)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "No revision is justified: all five latest cases are acceptable and are already permitted by the current specification. The shown cases also separate each rule from its stricter forms. In particular, r2_scenario_32 accepts a non-immediate risk check before an X-ray (against ChainPrecedence), r1_scenario_11 accepts two cast applications after one X-ray (against AlternatePrecedence/ChainPrecedence for apply cast), r3_scenario_61 accepts two cast applications followed by one removal (against AlternateResponse/ChainResponse for apply cast), r1_scenario_12 accepts two removals after one application (against AlternatePrecedence/ChainPrecedence for remove cast), r3_scenario_57 accepts two surgeries followed by one rehabilitation prescription (against AlternateResponse for surgery), r2_scenario_51 accepts surgery followed by repositioning before rehabilitation (against ChainResponse for surgery), and r3_scenario_73 accepts two repositionings after one X-ray (against AlternatePrecedence for reposition). Earlier unacceptable cases (e.g. 23, 24, 25, 26, 27, 28, 56) support the existing weaker forms. All activities and relevant repetitions/omissions have been illustrated, so further rounds would add little.",
+  "contradicted_judgments": []
+}

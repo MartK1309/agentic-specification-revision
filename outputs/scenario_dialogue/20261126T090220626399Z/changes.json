@@ -1,0 +1,191 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_7",
+      "r1_scenario_9",
+      "r1_scenario_10",
+      "r1_scenario_8",
+      "r1_scenario_6",
+      "r1_scenario_4",
+      "r1_scenario_1",
+      "r1_scenario_5",
+      "r1_scenario_2",
+      "r1_scenario_3"
+    ],
+    "reason": "Every rejected case was rejected for not starting with the patient examination (e.g. r1_scenario_7 begins with surgery, r1_scenario_9/10/6 do not start with examination). The case must begin with examining the patient.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "examine patient"
+    ],
+    "constraint": "Init(examine patient)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_1",
+      "r1_scenario_2"
+    ],
+    "reason": "Feedback states the second X-ray lacked its own repeated preceding risk check (r1_scenario_1, r1_scenario_2). Plain Precedence lets one check cover all X-rays, so strengthen to AlternatePrecedence on the same activities so each X-ray needs a separate prior check.",
+    "action": "change",
+    "current_template": "Precedence",
+    "current_activities": [
+      "check X ray risk",
+      "perform X ray"
+    ],
+    "new_template": "AlternatePrecedence",
+    "new_activities": [
+      "check X ray risk",
+      "perform X ray"
+    ],
+    "replaced_constraint": "Precedence(check X ray risk, perform X ray)",
+    "constraint": "AlternatePrecedence(check X ray risk, perform X ray)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_3",
+      "r1_scenario_7"
+    ],
+    "reason": "Feedback notes a surgery not followed by rehabilitation: the second surgery in r1_scenario_3 and the surgery in r1_scenario_7. Every surgery, including repeated ones, must eventually be followed by a rehab prescription, so RespondedExistence is too weak; strengthen to Response.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "perform surgery",
+      "prescribe rehabilitation"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "perform surgery",
+      "prescribe rehabilitation"
+    ],
+    "replaced_constraint": "RespondedExistence(perform surgery, prescribe rehabilitation)",
+    "constraint": "Response(perform surgery, prescribe rehabilitation)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_2"
+    ],
+    "reason": "Feedback states the applied cast in r1_scenario_2 is not removed later. An applied cast must eventually be removed, so add a response from cast application to cast removal.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "apply cast",
+      "remove cast"
+    ],
+    "constraint": "Response(apply cast, remove cast)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_5"
+    ],
+    "reason": "Feedback states the cast removal in r1_scenario_5 has no prior cast application. Cast removal requires an earlier cast application, so add a precedence.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "apply cast",
+      "remove cast"
+    ],
+    "constraint": "Precedence(apply cast, remove cast)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_7"
+    ],
+    "reason": "Feedback states the surgery in r1_scenario_7 has no prior X-ray. Surgery requires an X-ray to have occurred beforehand, so add a precedence from perform X ray to perform surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "perform X ray",
+      "perform surgery"
+    ],
+    "constraint": "Precedence(perform X ray, perform surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_26",
+      "r2_scenario_33",
+      "r2_scenario_42"
+    ],
+    "reason": "All three rejected cases apply a cast before any X-ray is taken, yet the current RespondedExistence only requires an X-ray somewhere in the case, so it wrongly allows them. Precedence(perform X ray, apply cast) requires the X-ray to come before cast application (and implies an X-ray occurs whenever a cast is applied).",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "apply cast",
+      "perform X ray"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "perform X ray",
+      "apply cast"
+    ],
+    "replaced_constraint": "RespondedExistence(apply cast, perform X ray)",
+    "constraint": "Precedence(perform X ray, apply cast)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_36"
+    ],
+    "reason": "r2_scenario_36 is acceptable with two repositionings following a single X-ray, but AlternatePrecedence forces a separate X-ray before each reposition and thus forbids it. Plain Precedence keeps only the accepted requirement that a reposition needs a prior X-ray.",
+    "action": "change",
+    "current_template": "AlternatePrecedence",
+    "current_activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "perform X ray",
+      "perform reposition"
+    ],
+    "replaced_constraint": "AlternatePrecedence(perform X ray, perform reposition)",
+    "constraint": "Precedence(perform X ray, perform reposition)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_37"
+    ],
+    "reason": "r2_scenario_37 is acceptable with only the patient examined, and the expert states nothing else is required to occur. Existence(perform X ray) forces an X-ray in every case and wrongly forbids it, so it must be removed.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "perform X ray"
+    ],
+    "constraint": "Existence(perform X ray)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_38"
+    ],
+    "reason": "r2_scenario_38 is acceptable with a repeat examination after the X-ray, explicitly allowed by the expert. NotResponse(perform X ray, examine patient) forbids any examination after an X-ray and thus wrongly rejects it, so it must be removed.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "perform X ray",
+      "examine patient"
+    ],
+    "constraint": "NotResponse(perform X ray, examine patient)",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "model": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "Init(Create a candidate account)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "scenarios": [
+    {
+      "id": "scenario_52",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    },
+    {
+      "id": "scenario_62",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Receive admission notification"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    },
+    {
+      "id": "scenario_67",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive rejection notification"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    },
+    {
+      "id": "scenario_75",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Receive rejection notification",
+        "Enter evaluation phase"
+      ],
+      "allowed_by_current_model": false,
+      "rule_test": true
+    },
+    {
+      "id": "scenario_73",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    },
+    {
+      "id": "scenario_58",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload certificates",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "allowed_by_current_model": true,
+      "rule_test": false
+    }
+  ]
+}

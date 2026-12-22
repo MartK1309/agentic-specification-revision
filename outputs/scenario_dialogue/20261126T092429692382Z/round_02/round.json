@@ -1,0 +1,39 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_42",
+    "scenario_47",
+    "scenario_52",
+    "scenario_57",
+    "scenario_62",
+    "scenario_37"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_62"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(program admission)",
+    "Response(program admission, counseling)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(laparoscopy, end surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "No change is justified: every round-2 acceptable case (42, 47, 52, 57, 37) satisfies the current rules, and the single rejected case (62) is already forbidden by Response(end surgery, early mobilization) \u2014 the specification and the expert agree there. Coverage and discrimination: all 21 activities have now appeared. Init is separated from its absence by r1_21 (starts at counseling, rejected). Response(program admission, counseling) is separated from no constraint by r1_22 (rejected lone admission) and from ChainResponse/AlternateResponse by r2_52 and r1_35 (a second admission, resp. preanesthesia, between admission and counseling, accepted). The four Precedence rules are separated from no constraint by r1_23/24/25/26 (rejected) and from Chain/AlternatePrecedence by r2_37, r2_47 and r2_57 (prerequisites not immediately before the second start, other steps in between). Response(start, normovolemia/ponv/laparoscopy) are separated from no constraint by r1_27/28/29 (rejected) and from Chain/AlternateResponse by r1_37 (a second start between a start and its responses) and r1_6 (laparoscopy/normothermia before normovolemia). Response(laparoscopy, end surgery) is separated from ChainResponse by r2_47 (drainage, normovolemia, ponv in between). Response(end surgery, multimodal analgesia/nasogastric tube removal/early catheter removal/early mobilization) are separated from ChainResponse and AlternateResponse by r1_36 (a later end surgery intervenes) and r2_42 (gut stimulation, audit intervene), and r1_34 already forced the weak (eventual) form. The only untested distinction is AlternateResponse(laparoscopy, end surgery), which would need an artificial case with two laparoscopies \u2014 a single intraoperative event in this pathway \u2014 so further rounds would add little.",
+  "contradicted_judgments": []
+}

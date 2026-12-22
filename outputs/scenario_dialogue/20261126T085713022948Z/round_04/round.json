@@ -1,0 +1,30 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_84",
+    "scenario_89",
+    "scenario_71",
+    "scenario_79",
+    "scenario_75"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All five latest scenarios were judged acceptable and are permitted by the current specification; no new rejection requires a change. Earlier feedback already separates every rule from its stricter and weaker forms: r4_84 (rehabilitation between risk check and X-ray) separates AlternatePrecedence from ChainPrecedence, r4_75 (two surgeries before one rehabilitation) separates Response from AlternateResponse, r3_46 (two cast removals after one application) separates Precedence from AlternatePrecedence, and r4_71 (two cast applications before one removal) separates Response from AlternateResponse and ChainResponse. Init has no stricter form to separate. Therefore the shown scenarios cover the behavior needed, and further rounds would add little.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,397 @@
+[
+  {
+    "request": {
+      "purpose": "Test rule Response(Fill in payment information, Process payment) against stricter ChainResponse: show a case where another activity intervenes between filling in payment information and processing payment, which ChainResponse would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in payment information",
+        "Determine administrative expenses",
+        "Process payment"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_21",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Determine administrative expenses",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_22",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Determine administrative expenses",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_23",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Fill in payment information",
+            "Determine administrative expenses",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_24",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Fill in payment information",
+            "Determine administrative expenses",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_25",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Determine administrative expenses",
+            "Process payment",
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Precedence(Fill in payment information, Process payment) against stricter AlternatePrecedence: show two Process payment occurrences after a single Fill in payment information, which AlternatePrecedence would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in payment information",
+        "Process payment",
+        "Process payment"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_26",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_27",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_28",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Process payment",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_22",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Determine administrative expenses",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_29",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Determine administrative expenses",
+            "Process payment",
+            "Process payment"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Precedence(Process payment, Produce signed excerpt) against stricter AlternatePrecedence: show two productions of the signed excerpt after a single Process payment, which AlternatePrecedence would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Process payment",
+        "Produce signed excerpt",
+        "Produce signed excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_30",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_31",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_32",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Determine administrative expenses",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_33",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Determine administrative expenses",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_34",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Choice(Fill in payment information, Stop) against stricter ExclusiveChoice: show cases where both the payment procedure is stopped and payment information is filled in, which ExclusiveChoice would forbid, and explore repeated Stop occurrences.",
+      "include_activities": [
+        "Stop",
+        "Fill in payment information"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Stop",
+        "Fill in payment information"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_35",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_36",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Fill in payment information",
+            "Process payment",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_23",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Fill in payment information",
+            "Determine administrative expenses",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_37",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Determine administrative expenses",
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_38",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Stop",
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Precedence(Determine administrative expenses, Send payment request) against stricter AlternatePrecedence: show two payment requests issued after a single determination of administrative expenses, which AlternatePrecedence would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Determine administrative expenses",
+        "Send payment request",
+        "Send payment request"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_39",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Send payment request",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_40",
+          "activities": [
+            "Fill in e-form",
+            "Stop",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_41",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Stop",
+            "Send payment request",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Stop",
+            "Send payment request"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_43",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

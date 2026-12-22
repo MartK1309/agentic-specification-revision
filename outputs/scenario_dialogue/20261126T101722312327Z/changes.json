@@ -1,0 +1,53 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_31"
+    ],
+    "reason": "Scenario 31 has two program admissions and is judged acceptable, with the expert stating repeated admission is allowed. AtMost1(program admission) forbids this, so it must be removed.",
+    "action": "remove",
+    "template": "AtMost1",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "AtMost1(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_32"
+    ],
+    "reason": "Scenario 32 contains an end surgery followed later by a start surgery and is judged acceptable. NotResponse(end surgery, start surgery) forbids this, so it must be removed.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "end surgery",
+      "start surgery"
+    ],
+    "constraint": "NotResponse(end surgery, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_30"
+    ],
+    "reason": "Scenario 30 has end surgery followed immediately by multimodal analgesia with early mobilization only later, and is accepted. So end surgery->early mobilization is an eventual response, not an immediate chain.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+    "constraint": "Response(end surgery, early mobilization)",
+    "direction": "weaker",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_19"
+      ],
+      "reason": "Scenario 19 begins with Stop, not the e-form, and is rejected because the case must start with the e-form. Several other cases (28, 30, 26) were also rejected for not starting with Fill in e-form.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Fill in e-form"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_26",
+        "r1_scenario_19",
+        "r1_scenario_21",
+        "r1_scenario_8",
+        "r1_scenario_30",
+        "r1_scenario_11"
+      ],
+      "reason": "Across these cases the expert rejects processing payment without prior payment information; payment may only occur after payment information has been filled in.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3"
+      ],
+      "reason": "Scenario 3 fills in payment information before any payment request and is rejected; providing payment information requires a prior payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_21"
+      ],
+      "reason": "Scenarios 19 and 21 are rejected because Stop has no prior payment request; stopping the payment procedure may only occur after a payment request has been sent.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "Scenario 28 is rejected because producing the signed excerpt occurred without prior payment processing; production of the signed excerpt requires payment to have been processed first.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_30",
+        "r1_scenario_26",
+        "r1_scenario_3",
+        "r1_scenario_19",
+        "r1_scenario_8",
+        "r1_scenario_11"
+      ],
+      "reason": "These cases are rejected because payment is processed without a later signed excerpt; every payment processing must eventually be followed by production of the signed excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28",
+        "r1_scenario_21"
+      ],
+      "reason": "Scenarios 28 and 21 produce a signed excerpt but never send an excerpt afterward, which the expert rejects; a produced signed excerpt must eventually be followed by sending the excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_11"
+      ],
+      "reason": "Scenario 11 sends the excerpt without any prior signed excerpt and is rejected; sending the excerpt may only occur after a signed excerpt has been produced.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All ten cases shown were rejected; there is still no accepted case demonstrating the intended end-to-end positive flow or the Stop alternative. Ordering of the excerpt/archive/send activities and possible repetitions or shortened cases remain unvalidated, so further rounds are needed.",
+  "behavior_sufficiently_shown": false
+}

@@ -1,0 +1,57 @@
+{
+  "round": 8,
+  "scenarios": [
+    "scenario_159",
+    "scenario_95",
+    "scenario_153",
+    "scenario_96",
+    "scenario_157"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Existence(Process payment)",
+    "NotResponse(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "NotCoExistence(Stop, Fill in payment information)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Fill in e-form, Fill in payment information)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All round-8 cases were accepted and are already permitted, so no revision is warranted; the one contradicted older judgment (r4_scenario_110) cannot be accommodated without violating the later r5_scenario_130/r6_scenario_154 rejections of an under-served Fill in e-form, and no template expresses \"payment information or Stop\". Behavior is not yet sufficiently shown: Stop never occurs in an accepted case, and Init + Response(Fill in e-form, Fill in payment information) + NotCoExistence(Stop, Fill in payment information) currently make Stop impossible, although expert explanations repeatedly describe a stopped payment procedure as an alternative follow-up to the e-form. Also, Precedence(Send payment request, Fill in payment information) has not been separated from ChainPrecedence by any accepted gapped case. A scenario in which the request ends with Stop (after a payment request, without payment information) is worth showing.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r4_scenario_110",
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Send payment request",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Fill in e-form",
+        "Archive",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

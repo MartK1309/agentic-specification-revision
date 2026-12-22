@@ -1,0 +1,17 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_77"
+      ],
+      "reason": "Expert rejected a case where the candidate account is created twice, stating the account may be created only once. Init only forces the start activity but allows repetition, so an AtMost1 rule is needed. This resolves the contradicted judgment r4_scenario_77.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Each rule is separated from its stricter forms by accepted cases (e.g., r2_scenario_42 and r2_scenario_31 separate ChainPrecedence rules; r3_scenario_58 and r3_scenario_73 separate Chain forms; r3_scenario_73 and r4_scenario_95 require alternate strength; r4_scenario_89 confirms multiple rounds; r3_scenario_73 and r4_scenario_95 separate chain from alternate for notification rules), while Init and the AtMost1 rules have no stricter form. r2_scenario_44/r2_scenario_45 show AtMost1 violations, and r2_scenario_42 shows pre-enrolment may end a case. The newly added AtMost1(Create) is directly validated by rejected r4_scenario_77 and has no stricter form. No remaining behavior needs further scenarios.",
+  "behavior_sufficiently_shown": true
+}

@@ -1,0 +1,10 @@
+{
+  "explanation": "The specification is unchanged. The selected set probes five places where the current rules permit behavior that a stricter template would forbid. Scenario 25 tests NotResponse(Receive admission notification, Receive rejection notification) against a stronger bidirectional/NotCoExistence form: the case allows a rejection before an admission, which the current one-way NotResponse permits but a stricter form forbids. Scenario 30 tests Response(Pay subscription fee, Pre-enrol in the program) against ChainResponse: Upload certificates occurs between payment and pre-enrolment, which Response allows but ChainResponse forbids; this follows the concern in r1_scenario_23 that payment should be followed directly by pre-enrolment. Scenario 35 tests Precedence(Upload admission test score, Enter evaluation phase) against AlternatePrecedence: it repeats Enter evaluation phase without a new Upload admission test score, which Precedence permits but AlternatePrecedence forbids; r1_scenario_21 and r1_scenario_11/r1_scenario_12 already stressed the upload-before-evaluation ordering. Scenario 40 tests Precedence(Pre-enrol in the program, Enrol in the program) against AlternatePrecedence by repeating Enrol in the program without a new Pre-enrol in the program. Scenario 45 tests Precedence(Receive admission notification, Pre-enrol in the program) against AlternatePrecedence by pre-enrolling twice under one admission notification, while giving each pre-enrol its own preceding payment so that the admission-to-pre-enrol rule is isolated. All five cases are permitted by the current specification; the expert's judgments will show whether the stricter forms hold.",
+  "scenario_ids": [
+    "scenario_25",
+    "scenario_30",
+    "scenario_35",
+    "scenario_40",
+    "scenario_45"
+  ]
+}

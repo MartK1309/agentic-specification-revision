@@ -1,0 +1,17 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_101"
+      ],
+      "reason": "The expert rejects a case containing two \"Create a candidate account\" occurrences and states the account must be created only once. The specification currently imposes no cardinality limit on account creation, which is exactly what the flagged contradiction reports, so an at-most-once rule is added. The accepted cases each contain the account creation exactly once, so they are unaffected.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Each rule has been separated from its stricter forms by a shown case: Init by the rejected non-account-first cases (r1_scenario_1, r1_scenario_21, r2_scenario_54) versus accepted starts; ChainResponse(Pay, Pre-enrol) by payments interrupted by other activities (r1_scenario_6, r3_scenario_89); NotResponse(admission, rejection) by a rejection after an admission with an activity in between (r1_scenario_18, r3_scenario_90); the precedences for pre-enrolment, enrolment, certificates, score upload and evaluation by the corresponding rejections (r3_scenario_91, 93, 94, 95, 100) while accepted cases keep them non-adjacent (r3_scenario_75, r4_scenario_118), ruling out chain forms; the alternate precedences for evaluations and notifications by repeated evaluations/notifications without a fresh trigger (r3_scenario_96, 97, 45) while accepted multi-round cases (r3_scenario_64, 84, r4_scenario_121, r4_scenario_107) show the non-adjacent permitted form; AlternateResponse(Register, Enter evaluation) by r3_scenario_81/99 versus accepted r3_scenario_64; AtMost1 on pre-enrolment and enrolment by r3_scenario_92 and r3_scenario_98; and the newly added AtMost1 on account creation by r4_scenario_101. All ten activities have appeared in judged cases, so further rounds would add little.",
+  "behavior_sufficiently_shown": true
+}

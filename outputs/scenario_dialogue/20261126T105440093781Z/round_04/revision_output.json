@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_88"
+      ],
+      "reason": "r4_scenario_88 is rejected because the second registration occurs with no evaluation after the first. NotChainResponse forbids a registration directly following a registration, without requiring an evaluation after every registration (which would wrongly forbid the accepted r3_scenario_58).",
+      "action": "add",
+      "template": "NotChainResponse",
+      "activities": [
+        "Register for selection round",
+        "Register for selection round"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Most rules already have separating evidence: Init/Existence/AtMost1 on account creation, pre-enrolment and enrolment are separated by r1_scenario_26, r3_scenario_76, r2_scenario_43/r2_scenario_44 and r3_scenario_78; the score-before-evaluation Precedence is separated from its Chain form by the accepted r4_scenario_98 (registration between upload and evaluation); the certificates-before-enrolment Precedence is separated from a Chain form by the accepted r3_scenario_59 and r4_scenario_83 (many activities between); the pre-enrolment-before-enrolment Precedence is separated from ChainPrecedence by r3_scenario_59 (certificates uploaded between pre-enrolment and enrolment, accepted); the payment ChainResponse is separated from plain Response by the rejected r3_scenario_74; NotResponse(admission, rejection) is separated from its chain form by r3_scenario_75; the AlternatePrecedence rules are separated from plain Precedence by the rejected r2_scenario_30, r3_scenario_81 and r3_scenario_82. Two gaps remain: (1) the new registration-adjacency rule needs a case where two registrations are separated by a non-evaluation activity (e.g. a test-score upload) to establish whether an evaluation between registrations, not mere adjacency, is required; (2) r3_scenario_64 is rejected although the expert's explanation says nothing is violated, and no available template forbids it without also forbidding the accepted r3_scenario_54/r3_scenario_58/r4_scenario_98, so a clarifying example is needed.",
+  "behavior_sufficiently_shown": false
+}

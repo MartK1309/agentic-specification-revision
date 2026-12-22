@@ -1,0 +1,60 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_54",
+    "scenario_48",
+    "scenario_49",
+    "scenario_38",
+    "scenario_43",
+    "scenario_55",
+    "scenario_56",
+    "scenario_34"
+  ],
+  "unacceptable": 3,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_54",
+    "scenario_55",
+    "scenario_56"
+  ],
+  "untested_rules_after": [
+    "Response(Produce signed excerpt, Archive)",
+    "Precedence(Produce signed excerpt, Archive)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_56"
+      ],
+      "reason": "r2_scenario_56 is rejected because Archive occurs before the signed excerpt is produced: production requires archiving to follow later. Response(Produce, Archive) only forces an archive after production; it does not forbid a premature archive. Add Precedence so an Archive requires a prior Produce, mirroring the Response+Precedence pairing of the other stages.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Archive)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Precedence(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All nine activities appear across the shown cases, including the Stop branch (r1_scenario_31, r2_scenario_49). Each rule is separated from its stricter forms by an accepted case or has no stricter variant: Choice/NotCoExistence exercised by 31, 49, 16 and rejected 54/21; Precedence(Send payment request, Fill in payment information) separated from Chain/Alternate by r1_scenario_7's double entry; Precedence(Determine, Send payment request) separated from Chain by r1_scenario_3's non-adjacent second send; Precedence(Process, Produce) and Response(Process, Produce) separated from Chain forms by r2_scenario_34's intervening Determine; Precedence(Produce, Send excerpt) and Response(Produce, Send excerpt) separated from Chain forms by r2_scenario_48's intervening Archive; Response(Produce, Archive) separated from ChainResponse by r1_scenario_30; the new Precedence(Produce, Archive) is separated from ChainPrecedence by r1_scenario_30 and its intent is evidenced by rejected r2_scenario_56. Init has no stricter form. Further rounds would add little.",
+  "contradicted_judgments": []
+}

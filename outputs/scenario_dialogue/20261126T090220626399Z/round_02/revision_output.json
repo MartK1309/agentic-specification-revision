@@ -1,0 +1,65 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_26",
+        "r2_scenario_33",
+        "r2_scenario_42"
+      ],
+      "reason": "All three rejected cases apply a cast before any X-ray is taken, yet the current RespondedExistence only requires an X-ray somewhere in the case, so it wrongly allows them. Precedence(perform X ray, apply cast) requires the X-ray to come before cast application (and implies an X-ray occurs whenever a cast is applied).",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "apply cast",
+        "perform X ray"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "apply cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_36"
+      ],
+      "reason": "r2_scenario_36 is acceptable with two repositionings following a single X-ray, but AlternatePrecedence forces a separate X-ray before each reposition and thus forbids it. Plain Precedence keeps only the accepted requirement that a reposition needs a prior X-ray.",
+      "action": "change",
+      "current_template": "AlternatePrecedence",
+      "current_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "perform reposition"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_37"
+      ],
+      "reason": "r2_scenario_37 is acceptable with only the patient examined, and the expert states nothing else is required to occur. Existence(perform X ray) forces an X-ray in every case and wrongly forbids it, so it must be removed.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_38"
+      ],
+      "reason": "r2_scenario_38 is acceptable with a repeat examination after the X-ray, explicitly allowed by the expert. NotResponse(perform X ray, examine patient) forbids any examination after an X-ray and thus wrongly rejects it, so it must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "perform X ray",
+        "examine patient"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Several rules still have stricter variants that no shown case distinguishes. For example, Precedence(perform X ray, apply cast) is untested against ChainPrecedence (we have not seen a cast applied after an X-ray but not immediately after it), and Precedence(perform X ray, perform surgery) has no case separating it from Alternate/ChainPrecedence. Repositioning relative to surgery, repeated cast cycles, and multiple risk checks without X-rays are also unexplored. Further rounds would still add useful discrimination.",
+  "behavior_sufficiently_shown": false
+}

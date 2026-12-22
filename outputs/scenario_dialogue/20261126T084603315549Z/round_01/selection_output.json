@@ -1,0 +1,10 @@
+{
+  "explanation": "Selected set probes the only rules whose stricter forms the expert has not yet separated, plus one short-case check. scenario_36 tests Precedence(perform X ray, apply cast) versus its stricter ChainPrecedence form: repositioning intervenes between the X-ray and the cast application, which only the chain form would forbid (AlternatePrecedence is already ruled out by accepted r1_scenario_21). scenario_41 tests Precedence(perform X ray, perform surgery) versus ChainPrecedence: repositioning separates the X-ray from the surgery, and this is the cheapest case with that shape. scenario_46 tests the same rule versus AlternatePrecedence: a second surgery follows the same single X-ray, each with its own later rehabilitation prescription, which only the alternate form would forbid. scenario_51 combines a shared X-ray for both cast and surgery with surgery intervening between cast application and removal, exercising Response(apply cast, remove cast) and Precedence(perform X ray, ...) together in one complete case. scenario_56 is the shortest complete surgery path, omitting repositioning and casting, to confirm that minimal cases remain acceptable. Rules already settled by earlier feedback are not re-probed: AlternatePrecedence(check X ray risk, perform X ray) was separated by r1_scenario_27 and r1_scenario_6, ChainResponse(apply cast, remove cast) by r1_scenario_11, and ChainResponse(perform surgery, prescribe rehabilitation) by r1_scenario_16, while AlternatePrecedence and ChainPrecedence of Precedence(perform X ray, perform reposition) were separated by r1_scenario_33 and r1_scenario_6. Precedence(apply cast, remove cast) is directionally settled by r1_scenario_30 and has no useful stricter variant. The specification was not revised in this step.",
+  "scenario_ids": [
+    "scenario_36",
+    "scenario_41",
+    "scenario_46",
+    "scenario_51",
+    "scenario_56"
+  ]
+}

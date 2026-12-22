@@ -1,0 +1,82 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_51"
+      ],
+      "reason": "The expert rejects a case because a cast is applied before any X-ray; requiring only that an X-ray occurs somewhere (RespondedExistence) is too weak, so it becomes a precedence requiring a prior X-ray.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "apply cast",
+        "perform X ray"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "apply cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_34",
+        "r2_scenario_19",
+        "r2_scenario_44"
+      ],
+      "reason": "In all three cases a rehabilitation prescription exists but only before the surgery, and the expert rejects them because the surgery is not followed by a prescription. That requires every surgery to be eventually followed by rehabilitation, not merely accompanied by one.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_45"
+      ],
+      "reason": "The expert accepts two repositionings after a single X-ray and states that repetition is allowed, so requiring a fresh X-ray between repositionings (AlternatePrecedence) is too strict; a plain precedence keeps the accepted ordering without forbidding repetition.",
+      "action": "change",
+      "current_template": "AlternatePrecedence",
+      "current_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "perform reposition"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_46"
+      ],
+      "reason": "A case consisting only of the initial examination is accepted, so no case is obliged to contain an X-ray.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_47"
+      ],
+      "reason": "The expert accepts a re-examination after the X-ray, so examination must not be forbidden once an X-ray has occurred.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "perform X ray",
+        "examine patient"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Not yet enough. Going rule by rule: the surgery/rehabilitation rule is only supported by rejections (34, 44, 19, 50) \u2014 no accepted case shows a surgery that is later followed by rehabilitation, so we cannot tell whether plain Response is right or whether something stricter is expected. Likewise no accepted case separates Precedence(perform X ray, apply cast) or Precedence(perform X ray, perform surgery) from their immediate-follow forms (scenario 39 has apply cast directly after the X-ray; scenario 34 has surgery directly after the X-ray), and no accepted case separates Response(apply cast, remove cast) from an immediate-follow variant. Also the limit on repeated repositioning relative to casts/surgery has not been probed. Cases such as X-ray \u2192 reposition \u2192 apply cast \u2192 \u2026 \u2192 remove cast, and X-ray \u2192 \u2026 \u2192 surgery \u2192 \u2026 \u2192 prescribe rehabilitation would settle these.",
+  "behavior_sufficiently_shown": false
+}

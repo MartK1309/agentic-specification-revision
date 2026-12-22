@@ -1,0 +1,117 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_31",
+    "scenario_28",
+    "scenario_30",
+    "scenario_22",
+    "scenario_16",
+    "scenario_20",
+    "scenario_1",
+    "scenario_25",
+    "scenario_2",
+    "scenario_27",
+    "scenario_17",
+    "scenario_21",
+    "scenario_24",
+    "scenario_18",
+    "scenario_23",
+    "scenario_26",
+    "scenario_11",
+    "scenario_19",
+    "scenario_6",
+    "scenario_29",
+    "scenario_13"
+  ],
+  "unacceptable": 13,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_16",
+    "scenario_17",
+    "scenario_18",
+    "scenario_19",
+    "scenario_20",
+    "scenario_21",
+    "scenario_22",
+    "scenario_23",
+    "scenario_24",
+    "scenario_25",
+    "scenario_26",
+    "scenario_27",
+    "scenario_28",
+    "scenario_29",
+    "scenario_30",
+    "scenario_31"
+  ],
+  "untested_rules_after": [
+    "Response(end surgery, early mobilization)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_30"
+      ],
+      "reason": "Expert accepts a case with two program admissions and states repeated admissions are allowed; under AtMost1(program admission) this case is forbidden, so the rule must be dropped.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ],
+      "constraint": "AtMost1(program admission)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_31"
+      ],
+      "reason": "Expert accepts a case in which start surgery occurs after an end surgery; NotResponse(end surgery, start surgery) forbids exactly this, so it must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ],
+      "constraint": "NotResponse(end surgery, start surgery)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29"
+      ],
+      "reason": "Expert accepts end surgery followed by several activities before early mobilization; ChainResponse is too strict, but the weaker Response still holds for all accepted and rejected cases.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+      "constraint": "Response(end surgery, early mobilization)",
+      "direction": "weaker"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(program admission)",
+    "Response(program admission, counseling)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(laparoscopy, end surgery)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Four activities\u2014preanesthesia, abdominal drainage, normothermia and gut stimulation\u2014have never appeared in any shown scenario, so their occurrence and ordering requirements are still untested and worth exploring in further rounds.",
+  "contradicted_judgments": []
+}

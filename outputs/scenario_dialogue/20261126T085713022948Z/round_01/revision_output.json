@@ -1,0 +1,85 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_21",
+        "r1_scenario_22",
+        "r1_scenario_20",
+        "r1_scenario_12",
+        "r1_scenario_13",
+        "r1_scenario_2",
+        "r1_scenario_7"
+      ],
+      "reason": "Each of these rejected cases is criticized for opening with something other than the initial patient examination (surgery, risk check, cast removal). The process must always begin with examining the patient.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "examine patient"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_2",
+        "r1_scenario_7"
+      ],
+      "reason": "The expert rejects a second X-ray that is not preceded by its own repeated risk check; plain Precedence is too weak because it lets one risk check cover several X-rays, so no other X-ray may sit between the risk check and its X-ray.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_12"
+      ],
+      "reason": "The expert rejects surgery without a rehabilitation prescription after it and notes an earlier prescription does not follow a later surgery; every surgery must be followed later by a prescription, not merely coexist with one.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19"
+      ],
+      "reason": "The expert rejects a case because surgery happens before any X-ray, so surgery requires a preceding X-ray.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1",
+        "r1_scenario_13"
+      ],
+      "reason": "The expert rejects cast removals that have no prior cast application, so a cast may only be removed after a cast has been applied.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All ten shown cases were rejected and every one targeted a specific defect, but no case has yet shown that the repaired specification still admits a normal treatment: an examination followed by risk check and X-ray, repeated X-rays each with a fresh risk check, repositioning, cast application followed by removal, and surgery followed by rehabilitation. Because the newly added Init, AlternatePrecedence, Response and Precedence rules have not been seen separating good cases from bad ones, further rounds are still worthwhile.",
+  "behavior_sufficiently_shown": false
+}

@@ -1,0 +1,99 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_31",
+    "scenario_27",
+    "scenario_1",
+    "scenario_30",
+    "scenario_23",
+    "scenario_22",
+    "scenario_12",
+    "scenario_25",
+    "scenario_24",
+    "scenario_28",
+    "scenario_17",
+    "scenario_2",
+    "scenario_29",
+    "scenario_26",
+    "scenario_11"
+  ],
+  "unacceptable": 7,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_22",
+    "scenario_23",
+    "scenario_24",
+    "scenario_25",
+    "scenario_26",
+    "scenario_27",
+    "scenario_28",
+    "scenario_29",
+    "scenario_30",
+    "scenario_31"
+  ],
+  "untested_rules_after": [
+    "Precedence(perform X ray, perform reposition)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_31"
+      ],
+      "reason": "Expert accepted a case ending with a repeat 'examine patient' after 'perform X ray' and explicitly stated the later repeat examination is permitted, so forbidding it is too strict.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "perform X ray",
+        "examine patient"
+      ],
+      "constraint": "NotResponse(perform X ray, examine patient)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_30"
+      ],
+      "reason": "Expert accepted a case consisting only of 'examine patient' and stated no X-ray is required, so requiring an X-ray is too strict.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "perform X ray"
+      ],
+      "constraint": "Existence(perform X ray)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29"
+      ],
+      "reason": "Expert accepted two consecutive 'perform reposition' activities after a single X-ray, so the stricter 'no other reposition in between' form must be weakened to plain Precedence.",
+      "action": "change",
+      "current_template": "AlternatePrecedence",
+      "current_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "replaced_constraint": "AlternatePrecedence(perform X ray, perform reposition)",
+      "constraint": "Precedence(perform X ray, perform reposition)",
+      "direction": "weaker"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform surgery)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform reposition)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Several rules are not yet distinguished from stricter forms. Every shown case has the risk check immediately before the X-ray, so AlternatePrecedence(check X ray risk, perform X ray) is not separated from ChainPrecedence. Likewise, cast removal always immediately follows cast application in the shown cases, so Response(apply cast, remove cast) is not separated from ChainResponse/AlternateResponse. Additional cases with separated activities are still worth showing.",
+  "contradicted_judgments": []
+}

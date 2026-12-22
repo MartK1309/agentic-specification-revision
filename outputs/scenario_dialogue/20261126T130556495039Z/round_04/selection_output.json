@@ -1,0 +1,10 @@
+{
+  "explanation": "Five new, unjudged scenarios probing the rules whose stricter form is still untested under the current specification. scenario_126 is a one-event case (only Create a candidate account): it tests whether anything beyond Init/AtMost1 on the account is mandatory, a boundary never shown (accepted cases so far end at an evaluation). scenario_127 places Upload certificates far before Enrol in the program (certificates \u2192 evaluation \u2192 admission \u2192 payment \u2192 pre-enrolment \u2192 enrolment): the current weak Precedence(Upload certificates, Enrol in the program) allows this, whereas a stricter ChainPrecedence would forbid it. scenario_116 shows two consecutive Upload certificates with no AtMost1 on that activity in the spec, so the expert's judgment separates permissive repetition from an AtMost1(Upload certificates) form. scenario_132 repeats Upload admission test score with a fresh registration and evaluation for each round, testing that the registration/evaluation alternation (AlternatePrecedence/AlternateResponse) holds with a score upload in between and that a new score upload per round is allowed (no AtMost1 on the score). scenario_138 has two admission notifications, each preceded by a proper evaluation, with the single pre-enrolment separated from admission by a further registration, evaluation and the fee payment; it confirms the AlternatePrecedence(Enter evaluation phase, Receive admission notification) pattern in a different shape and shows a separation that a stricter ChainPrecedence(Receive admission notification, Pre-enrol in the program) would forbid, while keeping the accepted ChainResponse(payment, pre-enrolment). No specification change is proposed in this step. Shortfall to note: the budget ran out before a case with a trailing Upload admission test score (no Response counterpart rule) could be generated, so whether a score upload must lead into an evaluation remains unshown.",
+  "scenario_ids": [
+    "scenario_126",
+    "scenario_127",
+    "scenario_116",
+    "scenario_132",
+    "scenario_138"
+  ]
+}

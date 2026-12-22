@@ -1,0 +1,31 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_114"
+      ],
+      "reason": "Expert: \"The candidate account may be created only once\" \u2014 r4_scenario_114 creates it a second time near the end and is rejected. Init fixes only the first occurrence, so an upper bound of one creation is added.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_76",
+        "r4_scenario_94",
+        "r4_scenario_118"
+      ],
+      "reason": "Expert: each evaluation needs a fresh registration since the previous evaluation (r3_scenario_76, r4_scenario_94, r4_scenario_118). AlternateResponse only covers registration\u2192evaluation. Precedence is too weak (r4_scenario_94 has an earlier registration) and ChainPrecedence too strong (accepted r2_scenario_29 puts the test upload in between).",
+      "action": "add",
+      "template": "AlternatePrecedence",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Across four rounds the shown cases cover every activity and separate each rule from its stricter counterpart: r1_scenario_21 (only account creation) for Init; r2_scenario_55 and r4_scenario_94 for the score-before-evaluation precedence; r2_scenario_56 and r2_scenario_34 for the registration/evaluation alternation; r3_scenario_85 (test upload between account creation and registration) rules out a chained precedence; r4_scenario_113 (certificates, then payment, then pre-enrolment) rules out chained precedence from admission; r2_scenario_59 rules out a weaker response between payment and pre-enrolment; r2_scenario_62 and r3_scenario_85 handle the admission/rejection ordering, the latter ruling out non-coexistence; r2_scenario_29 (certificate upload between pre-enrolment and enrolment) rules out chained precedence into enrolment; r2_scenario_44 (certificates between evaluation and admission) rules out chained precedence into notifications; r3_scenario_65/r3_scenario_70 and r4_scenario_114 show the at-most-one bounds for enrolment and account creation; r2_scenario_58/r3_scenario_93 show the pre-enrolment bound. The new registration-before-evaluation rule is separated from its weaker form by the rejected repeated-evaluation cases. No notable behavior remains unexamined.",
+  "behavior_sufficiently_shown": true
+}

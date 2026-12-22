@@ -1,0 +1,280 @@
+{
+  "process_context": "This process follows the perioperative care of one patient in elective colorectal surgery under an enhanced recovery program.",
+  "activities": [
+    "program admission",
+    "counseling",
+    "preanesthesia",
+    "fasting",
+    "bowel preparation",
+    "carbohydrate loading",
+    "thromboprophylaxis",
+    "antibiotic prophylaxis",
+    "start surgery",
+    "normovolemia",
+    "ponv",
+    "laparoscopy",
+    "abdominal drainage",
+    "normothermia",
+    "end surgery",
+    "multimodal analgesia",
+    "nasogastric tube removal",
+    "early mobilization",
+    "early catheter removal",
+    "gut stimulation",
+    "audit"
+  ],
+  "current_specification": [
+    {
+      "constraint": "RespondedExistence(program admission, counseling)",
+      "meaning": "If program admission occurs, then counseling also occurs."
+    },
+    {
+      "constraint": "RespondedExistence(start surgery, antibiotic prophylaxis)",
+      "meaning": "If start surgery occurs, then antibiotic prophylaxis also occurs."
+    },
+    {
+      "constraint": "RespondedExistence(end surgery, multimodal analgesia)",
+      "meaning": "If end surgery occurs, then multimodal analgesia also occurs."
+    }
+  ],
+  "latest_feedback_ids": [
+    "r1_scenario_15",
+    "r1_scenario_25",
+    "r1_scenario_6",
+    "r1_scenario_24",
+    "r1_scenario_26",
+    "r1_scenario_1",
+    "r1_scenario_19",
+    "r1_scenario_10"
+  ],
+  "all_feedback": [
+    {
+      "feedback_id": "r1_scenario_15",
+      "round": 1,
+      "activities": [
+        "normothermia",
+        "normothermia",
+        "normothermia",
+        "normothermia",
+        "normothermia",
+        "normothermia",
+        "normovolemia",
+        "ponv",
+        "abdominal drainage",
+        "end surgery",
+        "multimodal analgesia",
+        "end surgery"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case begins with normothermia, not program admission, so it does not start the pathway correctly. The end surgery is also not followed later by nasogastric tube removal, early mobilization, or early catheter removal, and the final end surgery has no later multimodal analgesia."
+    },
+    {
+      "feedback_id": "r1_scenario_25",
+      "round": 1,
+      "activities": [
+        "start surgery"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "The case starts with start surgery instead of program admission. That start has no prior counseling, carbohydrate loading, thromboprophylaxis, or antibiotic prophylaxis, and no later normovolemia, ponv, or laparoscopy."
+    },
+    {
+      "feedback_id": "r1_scenario_6",
+      "round": 1,
+      "activities": [
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "laparoscopy",
+        "thromboprophylaxis",
+        "normovolemia",
+        "start surgery",
+        "antibiotic prophylaxis",
+        "start surgery"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "It begins with preanesthesia rather than program admission. The first start surgery lacks prior counseling, carbohydrate loading, and antibiotic prophylaxis; both starts lack later normovolemia, ponv, and laparoscopy; and the laparoscopy is not followed by end surgery."
+    },
+    {
+      "feedback_id": "r1_scenario_24",
+      "round": 1,
+      "activities": [
+        "program admission"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "It begins with program admission, but there is no later counseling, so the requirement that every program admission be followed later by counseling is unmet."
+    },
+    {
+      "feedback_id": "r1_scenario_26",
+      "round": 1,
+      "activities": [
+        "end surgery"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "It begins with end surgery rather than program admission. The end surgery also has no later multimodal analgesia, nasogastric tube removal, early mobilization, or early catheter removal."
+    },
+    {
+      "feedback_id": "r1_scenario_1",
+      "round": 1,
+      "activities": [
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "program admission",
+        "counseling",
+        "program admission"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "It begins with preanesthesia rather than program admission. The second program admission at the end has no later counseling; only the first admission is followed by counseling."
+    },
+    {
+      "feedback_id": "r1_scenario_19",
+      "round": 1,
+      "activities": [
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit",
+        "end surgery",
+        "multimodal analgesia",
+        "multimodal analgesia"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "It begins with nasogastric tube removal rather than program admission. The end surgery is followed later by multimodal analgesia but not by nasogastric tube removal, early mobilization, or early catheter removal; those occur before it."
+    },
+    {
+      "feedback_id": "r1_scenario_10",
+      "round": 1,
+      "activities": [
+        "abdominal drainage",
+        "abdominal drainage",
+        "abdominal drainage",
+        "start surgery",
+        "laparoscopy",
+        "antibiotic prophylaxis"
+      ],
+      "judgment": "unacceptable",
+      "explanation": "It begins with abdominal drainage rather than program admission. The start surgery has no prior counseling, carbohydrate loading, thromboprophylaxis, or antibiotic prophylaxis, lacks later normovolemia and ponv, and the laparoscopy is not followed by end surgery."
+    }
+  ],
+  "earlier_changes": [],
+  "earlier_judgments_contradicted_by_current_specification": [
+    {
+      "feedback_id": "r1_scenario_15",
+      "activities": [
+        "normothermia",
+        "normothermia",
+        "normothermia",
+        "normothermia",
+        "normothermia",
+        "normothermia",
+        "normovolemia",
+        "ponv",
+        "abdominal drainage",
+        "end surgery",
+        "multimodal analgesia",
+        "end surgery"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r1_scenario_6",
+      "activities": [
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "laparoscopy",
+        "thromboprophylaxis",
+        "normovolemia",
+        "start surgery",
+        "antibiotic prophylaxis",
+        "start surgery"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r1_scenario_1",
+      "activities": [
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "program admission",
+        "counseling",
+        "program admission"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r1_scenario_19",
+      "activities": [
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit",
+        "end surgery",
+        "multimodal analgesia",
+        "multimodal analgesia"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r1_scenario_10",
+      "activities": [
+        "abdominal drainage",
+        "abdominal drainage",
+        "abdominal drainage",
+        "start surgery",
+        "laparoscopy",
+        "antibiotic prophylaxis"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ],
+  "latest_cases_forbidden_by_current_specification": [
+    "r1_scenario_25",
+    "r1_scenario_24",
+    "r1_scenario_26"
+  ]
+}

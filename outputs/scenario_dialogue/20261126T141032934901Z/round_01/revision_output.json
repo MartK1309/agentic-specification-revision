@@ -1,0 +1,158 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_14",
+        "r1_scenario_2",
+        "r1_scenario_18",
+        "r1_scenario_17",
+        "r1_scenario_19",
+        "r1_scenario_1"
+      ],
+      "reason": "Multiple cases (14, 2, 18, 17, 19, 1) begin with activities other than account creation; expert states the process must begin with creating a candidate account.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Create a candidate account"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_12"
+      ],
+      "reason": "Scenario 12 has two evaluation phases in a row with no new registration; expert says each evaluation needs its own preceding registration, so strengthening the existing precedence to AlternatePrecedence.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_15"
+      ],
+      "reason": "Scenario 3 registers twice before any evaluation and scenario 15's final registration is not followed by an evaluation; expert requires every registration to lead to an evaluation before registering again.",
+      "action": "add",
+      "template": "AlternateResponse",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_2"
+      ],
+      "reason": "Scenario 2's rejection notification comes before any evaluation; expert says rejection requires a prior evaluation.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_8",
+        "r1_scenario_18",
+        "r1_scenario_1"
+      ],
+      "reason": "In scenarios 19, 8, 18 and 1 the admission notification lacks a preceding evaluation; expert states admission notification requires a prior evaluation.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_17",
+        "r1_scenario_19",
+        "r1_scenario_12"
+      ],
+      "reason": "Pre-enrolment lacks any prior payment in scenarios 17, 19 and 12; expert says pre-enrolment requires a prior subscription payment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_8",
+        "r1_scenario_1"
+      ],
+      "reason": "In scenarios 8 and 1 payment is followed by enrolment or certificate upload instead of directly by pre-enrolment; expert expects payment directly followed by pre-enrolment.",
+      "action": "add",
+      "template": "ChainResponse",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_19",
+        "r1_scenario_8",
+        "r1_scenario_18"
+      ],
+      "reason": "Scenarios 19, 8 and 18 have enrolment preceding pre-enrolment; expert says enrolment requires a prior pre-enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_17",
+        "r1_scenario_19",
+        "r1_scenario_18",
+        "r1_scenario_8"
+      ],
+      "reason": "Scenarios 17, 19, 18 and 8 have enrolment without prior certificate upload; expert says enrolment requires prior uploaded certificates.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload certificates",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_12"
+      ],
+      "reason": "Scenario 12 contains two pre-enrolments; expert rejects pre-enrolment occurring twice.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_8",
+        "r1_scenario_12"
+      ],
+      "reason": "Scenarios 8 and 12 contain two enrolments; expert rejects enrolment occurring twice.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Enrol in the program"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Only unacceptable scenarios have been shown so far. The expert has not yet confirmed any accepted traces, so the positive/valid paths (a full successful enrolment run, a rejection-only run, and legitimately repeated selection rounds R-E-R-E) and the separation of each new rule from its stricter forms remain unverified. Further rounds exploring accepted behaviours are needed.",
+  "behavior_sufficiently_shown": false
+}

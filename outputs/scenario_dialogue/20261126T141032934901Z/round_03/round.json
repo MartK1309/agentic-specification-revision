@@ -1,0 +1,95 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_53",
+    "scenario_63",
+    "scenario_67",
+    "scenario_72",
+    "scenario_58"
+  ],
+  "unacceptable": 3,
+  "disagreements": 3,
+  "rule_tests_shown": [],
+  "untested_rules_after": [
+    "AtMost1(Create a candidate account)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_53"
+      ],
+      "reason": "Scenario 53 creates a candidate account twice and the expert rejects it because the account may only be created once; an AtMost1 rule on account creation is missing from the current specification.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ],
+      "constraint": "AtMost1(Create a candidate account)"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_63"
+      ],
+      "reason": "Scenario 63 has a second admission notification with no new evaluation in between and is rejected: an evaluation phase is required since the previous admission notification. Plain Precedence is too weak, so it is changed to AlternatePrecedence; accepted cases 67 and 32 keep no repeated admission without an intervening evaluation.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive admission notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_58"
+      ],
+      "reason": "Scenario 58 has two rejections after only one evaluation and is rejected: an evaluation phase is required since the previous rejection notification. Plain Precedence is too weak, so it is changed to AlternatePrecedence; accepted cases 67 and 72 each have a fresh evaluation before every rejection.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive rejection notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Create a candidate account)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet sufficient. Several rules still lack a shown case separating them from their stricter forms: no accepted case has an intervening activity between account creation and registration, so Precedence(Create a candidate account, Register for selection round) is not separated from its chain form; and no accepted case places an activity between an evaluation and a rejection notification, so the newly strengthened AlternatePrecedence(Enter evaluation phase, Receive rejection notification) is untested against its chain form. The AtMost1 rules on account creation, pre-enrolment and enrolment have also not been exercised in distinguishing ways, and cases with several selection rounds mixing admission and rejection notifications, or with certificate uploads at different points, would still be informative.",
+  "contradicted_judgments": []
+}

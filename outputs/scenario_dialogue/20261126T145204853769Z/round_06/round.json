@@ -1,0 +1,65 @@
+{
+  "round": 6,
+  "scenarios": [
+    "scenario_113",
+    "scenario_126",
+    "scenario_110",
+    "scenario_123",
+    "scenario_107",
+    "scenario_125"
+  ],
+  "unacceptable": 0,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_126"
+  ],
+  "untested_rules_after": [
+    "NotChainResponse(Stop, Fill in e-form)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r6_scenario_126",
+        "r5_scenario_100"
+      ],
+      "reason": "r6_scenario_126 is accepted although a Fill in e-form follows a Stop (with a Send payment request in between), so NotResponse(Stop, Fill in e-form) is too strict. r5_scenario_100 stays rejected because there the e-form directly follows the Stop. Weakening to the immediate-succession form preserves the r5 judgment and admits the r6 case.",
+      "action": "change",
+      "current_template": "NotResponse",
+      "current_activities": [
+        "Stop",
+        "Fill in e-form"
+      ],
+      "new_template": "NotChainResponse",
+      "new_activities": [
+        "Stop",
+        "Fill in e-form"
+      ],
+      "replaced_constraint": "NotResponse(Stop, Fill in e-form)",
+      "constraint": "NotChainResponse(Stop, Fill in e-form)",
+      "direction": "weaker"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Process payment, Produce signed excerpt)",
+    "NotChainResponse(Stop, Fill in e-form)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Each remaining rule is separated from its stricter forms by shown cases: Init(Fill in e-form) has no stricter variant; Response(Produce,Archive) is separated from ChainResponse by r3_scenario_34 and from AlternateResponse by r3_scenario_39/r4_scenario_69; Response(Produce,Send excerpt) from AlternateResponse by r4_scenario_69; Precedence(Determine,Send payment request) from Alternate/ChainPrecedence by r2_scenario_15; Precedence(Send payment request,Fill in payment information) from AlternatePrecedence by r2_scenario_20; Precedence(Process,Produce) from AlternatePrecedence by r4_scenario_69; Precedence(Fill in payment information,Process) from AlternatePrecedence by r4_scenario_66; Response(Fill in payment information,Process) from AlternateResponse by r2_scenario_20's double fill; Precedence(Send payment request,Stop) from AlternatePrecedence by r6_scenario_107; Precedence(Produce,Send excerpt) from AlternatePrecedence (r6_scenario_113) and ChainPrecedence (r6_scenario_123); Response(Process,Produce) from AlternateResponse by r4_scenario_66; Choice is separated from each single-activity existence by r6_scenario_126 (stop branch) and r6_scenario_125 (payment-info branch); the revised NotChainResponse(Stop, Fill in e-form) is separated from NotResponse by r6_scenario_126. Both the stop branch and the payment branch of the process are exercised with repeats, so further rounds would add little.",
+  "contradicted_judgments": []
+}

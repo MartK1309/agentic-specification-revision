@@ -1,0 +1,136 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_56",
+    "scenario_42",
+    "scenario_53",
+    "scenario_59",
+    "scenario_57",
+    "scenario_54",
+    "scenario_55",
+    "scenario_47",
+    "scenario_37",
+    "scenario_52",
+    "scenario_58",
+    "scenario_32",
+    "scenario_27",
+    "scenario_60"
+  ],
+  "unacceptable": 8,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_52",
+    "scenario_53",
+    "scenario_54",
+    "scenario_55",
+    "scenario_56",
+    "scenario_57",
+    "scenario_58",
+    "scenario_59",
+    "scenario_60"
+  ],
+  "untested_rules_after": [
+    "Response(apply cast, remove cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)",
+    "AlternatePrecedence(apply cast, remove cast)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_53"
+      ],
+      "reason": "r2_scenario_53, a case of only examining the patient, is accepted with the note that no further activities are required after the initial examination. Forcing an X-ray contradicts this, so the mandatory-existence rule must be removed.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "perform X ray"
+      ],
+      "constraint": "Existence(perform X ray)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_54"
+      ],
+      "reason": "r2_scenario_54 is accepted and explicitly states that re-examining the patient during treatment is permitted. Forbidding examine patient after an X-ray contradicts this, so the NotResponse rule must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "perform X ray",
+        "examine patient"
+      ],
+      "constraint": "NotResponse(perform X ray, examine patient)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_52"
+      ],
+      "reason": "r2_scenario_52 is accepted with two repositionings after a single X-ray, both satisfying the prior-X-ray requirement. AlternatePrecedence wrongly forbids the second reposition; weakening to plain Precedence (prior X-ray only) fits the accepted case.",
+      "action": "change",
+      "current_template": "AlternatePrecedence",
+      "current_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "replaced_constraint": "AlternatePrecedence(perform X ray, perform reposition)",
+      "constraint": "Precedence(perform X ray, perform reposition)",
+      "direction": "weaker"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_27",
+        "r2_scenario_42",
+        "r2_scenario_58"
+      ],
+      "reason": "These cases are rejected because a cast is applied before any X-ray; an X-ray afterward does not count. The current RespondedExistence only requires the X-ray to occur somewhere, so a precedence rule ordering X-ray before cast application is needed.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "apply cast"
+      ],
+      "constraint": "Precedence(perform X ray, apply cast)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_42"
+      ],
+      "reason": "r2_scenario_42 is rejected because a second cast removal occurs with only one prior application, so a removal lacks its own preceding application. Plain Precedence is too weak; AlternatePrecedence requires each removal to have an application with no other removal in between, matching each removal to a distinct prior application while still allowing apply/remove cycles.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "replaced_constraint": "Precedence(apply cast, remove cast)",
+      "constraint": "AlternatePrecedence(apply cast, remove cast)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(apply cast, perform X ray)",
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Response(apply cast, remove cast)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)",
+    "AlternatePrecedence(apply cast, remove cast)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "There is still behavior worth showing. The new AlternatePrecedence on apply/remove cast could wrongly forbid a legitimate two-cast therapy (apply, remove, apply, remove), and interactions such as reposition combined with cast/surgery, or X-rays repeated with correct repeated risk checks, have not been confirmed. These would meaningfully test the revised rules, so further rounds would add value.",
+  "contradicted_judgments": []
+}

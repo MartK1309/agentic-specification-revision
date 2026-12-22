@@ -1,0 +1,60 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_77",
+    "scenario_82",
+    "scenario_87",
+    "scenario_79",
+    "scenario_72"
+  ],
+  "unacceptable": 1,
+  "disagreements": 1,
+  "rule_tests_shown": [],
+  "untested_rules_after": [
+    "Response(program admission, counseling)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_82"
+      ],
+      "reason": "The expert rejects a case ending with a program admission that is not followed later by counseling, stating every program admission must be followed later by counseling. The co-occurrence form allows this case, so it is tightened to a response requirement; accepted case r3_scenario_72 (all admissions before the single counseling) remains valid.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "program admission",
+        "counseling"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "program admission",
+        "counseling"
+      ],
+      "replaced_constraint": "RespondedExistence(program admission, counseling)",
+      "constraint": "Response(program admission, counseling)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(start surgery, end surgery)",
+    "Response(laparoscopy, end surgery)",
+    "Init(program admission)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(end surgery, early catheter removal)",
+    "Response(program admission, counseling)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Each current rule is separated from its stricter form by an accepted case: preoperative Precedence rules by cases with intervening activities before start surgery (r2_scenario_49, r3_scenario_77), the post-start responses by r2_scenario_29 and r3_scenario_72, Response(laparoscopy, end surgery) by r2_scenario_51, and the revised Response(program admission, counseling) by r3_scenario_72. Init(program admission) has no stricter applicable form. Accepted cases also show that repeated admissions, laparoscopies and early catheter removals are permitted, so no cardinality restrictions are needed.",
+  "contradicted_judgments": []
+}

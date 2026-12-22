@@ -1,0 +1,46 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_27"
+      ],
+      "reason": "The expert accepts a case with the order Produce signed excerpt -> Send excerpt -> Archive and states that the order between archiving and sending is not fixed, only that both follow production. The immediate-succession requirement is too strict; a plain response keeps the accepted behaviour of cases 1, 4, 7, 8, 12 while admitting case 27.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "The expert accepts a case that stops the payment procedure after the payment request and contains no Process payment. Requiring Process payment in every case contradicts that accepted stop alternative, which is already expressed by Choice(Fill in payment information, Stop).",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29"
+      ],
+      "reason": "The expert accepts a case in which Determine administrative expenses occurs again after Send payment request and says the repeated expense determination is allowed. The order of expenses before the request is already covered by Precedence(Determine administrative expenses, Send payment request); the prohibition of later determinations must be dropped.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Many rules have so far only been tested against their weaker (unconstrained) form: e.g. Precedence(Send payment request, Stop) has no shown case with a Stop before the request, and for most Response/Precedence rules no case separates them from stricter variants such as AlternateResponse, ChainResponse, AlternatePrecedence or the at-most-once forms. Also the newly accepted stop path and the fixed archive/send ordering deserve confirmation on further examples. Further rounds would therefore still add information.",
+  "behavior_sufficiently_shown": false
+}

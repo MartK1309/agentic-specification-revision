@@ -1,0 +1,69 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_61",
+        "r2_scenario_53",
+        "r2_scenario_27",
+        "r2_scenario_42",
+        "r2_scenario_47",
+        "r2_scenario_57",
+        "r2_scenario_60",
+        "r2_scenario_37",
+        "r2_scenario_32",
+        "r2_scenario_64"
+      ],
+      "reason": "Every one of these cases is rejected because payment information is filled before the payment request is sent ('providing payment information requires a prior payment request'). Payment information may only occur after Send payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_54",
+        "r2_scenario_52"
+      ],
+      "reason": "Scenario 54 says expenses 'must be determined before a payment request is sent' and scenario 52 sends a request with no prior determination. Hence Send payment request requires a preceding Determine administrative expenses.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_47",
+        "r2_scenario_57",
+        "r2_scenario_58",
+        "r2_scenario_32"
+      ],
+      "reason": "All four cases are rejected because 'payment information is provided and the payment procedure is also stopped, which are mutually exclusive'. The paid and stopped branches cannot both be taken.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_59",
+        "r2_scenario_58",
+        "r2_scenario_32"
+      ],
+      "reason": "The expert states that filled payment information 'needs later processing' and criticises cases where the information 'is never followed by payment processing'. Each Fill in payment information must eventually be followed by Process payment.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All previously contradicted cases are now excluded, but no acceptable case has yet been shown for either the paid branch or the stopped branch under the tightened ordering rules (payment request after expenses, payment information after request, and the mutual exclusion of information/stop). Complete valid cases for both branches, plus cases separating the new Response(Fill in payment information, Process payment) from a stricter form, still need expert confirmation, so further rounds are worthwhile.",
+  "behavior_sufficiently_shown": false
+}

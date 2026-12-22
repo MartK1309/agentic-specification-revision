@@ -1,0 +1,17 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_71"
+      ],
+      "reason": "The expert accepted a case ending in Stop with no payment processing, so unconditional Existence(Process payment) is too strict. Choice(Fill in payment information, Stop) plus Response(Fill in payment information, Process payment) still force processing on the payment-info path.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Several Precedence rules are never separated from their stricter chain/alternate forms: in all accepted cases the expense determination immediately precedes the payment request, the payment request immediately precedes payment info or Stop, and Produce immediately follows Process (only Produce->Send is separated, by scenario 68). So ChainPrecedence for Determine->request, request->Fill info, request->Stop and Process->Produce is not ruled out. The newly permitted Stop path also deserves variants.",
+  "behavior_sufficiently_shown": false
+}

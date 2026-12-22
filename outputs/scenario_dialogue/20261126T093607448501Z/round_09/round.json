@@ -1,0 +1,80 @@
+{
+  "round": 9,
+  "scenarios": [
+    "scenario_203",
+    "scenario_187",
+    "scenario_192",
+    "scenario_197",
+    "scenario_202"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "Response(program admission, counseling)",
+    "Response(end surgery, multimodal analgesia)",
+    "Init(program admission)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All five round-9 cases are accepted and already permitted by the current specification, so no change is justified. The two earlier rejections it still allows cannot be encoded without contradicting later accepted cases: r5_102 (end surgery without start) conflicts with accepted r6_142, r8_169/185/186, r9_203, and r7_163 (drainage/gut stimulation/audit before start/end) conflicts with accepted r8_185, r8_186, r9_202, r9_203; the later verdicts win. Per rule, shown cases separate each from its stricter form: Response(program admission,counseling) via r2_39 (two admissions before counseling); Response(end,multimodal) via r2_38 (other activities before multimodal); the four Precedence(start prerequisites) via r9_197 (two starts, single prior occurrence, breaking AlternatePrecedence); Response(start,normovolemia/ponv/laparoscopy) via r9_197 (second start before the follow-up, breaking AlternateResponse); Response(end,nasogastric/early catheter/early mobilization) via r2_38 (non-immediate); Response(laparoscopy,end) via r6_122 (normovolemia/ponv before end, breaking ChainResponse). Init has no stricter form. The behavior is well covered.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r5_scenario_102",
+      "activities": [
+        "program admission",
+        "counseling",
+        "end surgery",
+        "early catheter removal",
+        "nasogastric tube removal",
+        "multimodal analgesia",
+        "early mobilization"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r7_scenario_163",
+      "activities": [
+        "program admission",
+        "abdominal drainage",
+        "gut stimulation",
+        "audit",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "counseling",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "normothermia",
+        "end surgery",
+        "early catheter removal",
+        "early mobilization",
+        "multimodal analgesia",
+        "nasogastric tube removal"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

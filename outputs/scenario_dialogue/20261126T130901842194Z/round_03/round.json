@@ -1,0 +1,41 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_24",
+    "scenario_43",
+    "scenario_49",
+    "scenario_56",
+    "scenario_52",
+    "scenario_27"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_56"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All ten activities have appeared in judged cases, and every rule is pinned down by an accepted or rejected example: Init and AtMost1 by r1_scenario_6/r1_scenario_7; non-immediate ordering for Create\u2192Register (r1_scenario_22), Register\u2192Enter (r1_scenario_20), Upload score\u2192Enter (r1_scenario_20), Enter\u2192notifications (r2_scenario_33, r3_scenario_27), admission\u2192pre-enrol (r1_scenario_2) and certificates\u2192enrol (r1_scenario_5); the \"no repeat without a new trigger\" aspect by r1_scenario_8, r1_scenario_10, r1_scenario_11 and r2_scenario_36; double registration by r2_scenario_28/r3_scenario_56; strict payment\u2192pre-enrol adjacency by r1_scenario_14; and the prohibition of rejection after admission by r1_scenario_12. The latest five accepted cases (r3_scenario_24/27/43/49/52) are consistent with the whole specification, so no rule lacks a distinguishing example and no further behavior seems worth showing.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,430 @@
+[
+  {
+    "request": {
+      "purpose": "Test rule AlternatePrecedence(check X ray risk, perform X ray) against its stricter form ChainPrecedence: force examine patient to occur between the risk check and the X-ray, which the current rule permits but ChainPrecedence would forbid.",
+      "include_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "ordered_activities": [
+        "check X ray risk",
+        "examine patient",
+        "perform X ray"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_27",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "perform X ray"
+          ],
+          "already_judged": true
+        },
+        {
+          "id": "scenario_28",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "perform X ray",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_29",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "perform X ray",
+            "check X ray risk",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_30",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "perform X ray",
+            "apply cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_31",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "examine patient",
+            "perform X ray",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Precedence(perform X ray, apply cast) against its stricter form ChainPrecedence: force examine patient to occur between the X-ray and cast application, which Precedence permits but ChainPrecedence would forbid.",
+      "include_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "apply cast",
+        "remove cast"
+      ],
+      "ordered_activities": [
+        "perform X ray",
+        "examine patient",
+        "apply cast"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_80",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "apply cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_81",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "apply cast",
+            "check X ray risk",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_82",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "apply cast",
+            "remove cast",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_83",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "examine patient",
+            "check X ray risk",
+            "apply cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_84",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "check X ray risk",
+            "examine patient",
+            "apply cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore a novel interleaving: a further X-ray performed while a cast is in place, i.e. between apply cast and remove cast. The current specification allows this order and no accepted case has covered it.",
+      "include_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "apply cast",
+        "remove cast"
+      ],
+      "ordered_activities": [
+        "apply cast",
+        "check X ray risk",
+        "perform X ray",
+        "remove cast"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_85",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "check X ray risk",
+            "perform X ray",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_86",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "check X ray risk",
+            "perform X ray",
+            "check X ray risk",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_87",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "check X ray risk",
+            "perform X ray",
+            "remove cast",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_88",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "check X ray risk",
+            "remove cast",
+            "perform X ray",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_89",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "remove cast",
+            "check X ray risk",
+            "perform X ray",
+            "remove cast"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Response(perform surgery, prescribe rehabilitation) against its stricter form ChainResponse: force perform reposition between the surgery and the rehabilitation prescription, which Response permits but ChainResponse would forbid.",
+      "include_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "ordered_activities": [
+        "perform surgery",
+        "perform reposition",
+        "prescribe rehabilitation"
+      ],
+      "minimum_events": null,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.5
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_90",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform surgery",
+            "perform reposition",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_91",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform surgery",
+            "perform reposition",
+            "check X ray risk",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_92",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform surgery",
+            "prescribe rehabilitation",
+            "perform reposition",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_93",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "prescribe rehabilitation",
+            "perform surgery",
+            "perform reposition",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_94",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "perform X ray",
+            "perform surgery",
+            "perform reposition",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore whether a rehabilitation prescription is allowed with no surgery at all in the case, which no rule forbids and which the expert has only seen in a rejected case that began wrongly.",
+      "include_activities": [
+        "examine patient",
+        "prescribe rehabilitation"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_95",
+          "activities": [
+            "examine patient",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_96",
+          "activities": [
+            "examine patient",
+            "prescribe rehabilitation",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_97",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_98",
+          "activities": [
+            "examine patient",
+            "prescribe rehabilitation",
+            "check X ray risk",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_99",
+          "activities": [
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

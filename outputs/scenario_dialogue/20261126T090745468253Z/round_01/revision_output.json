@@ -1,0 +1,46 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_22"
+      ],
+      "reason": "The expert accepted a case consisting only of examination, stating a case of just examination is permitted. Requiring perform X ray in every case forbids this acceptable behavior.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23"
+      ],
+      "reason": "The expert accepted a case where examination repeats after the X ray, saying a later repeat examination is allowed. NotResponse forbids any later examination, contradicting this acceptance.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "perform X ray",
+        "examine patient"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21"
+      ],
+      "reason": "The expert accepted a case with one X-ray followed by two repositionings and stated repeating repositioning is allowed. AlternatePrecedence forbids the second reposition; Precedence keeps the earlier-X-ray requirement while allowing repetition.",
+      "action": "change",
+      "current_template": "AlternatePrecedence",
+      "current_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "perform reposition"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All eight activities have appeared, and the main contested behaviors (missing risk check, cast/X-ray and surgery/X-ray ordering, unfinished cast, bare-examination case, repeat examination, repeated reposition) are covered. However, several rules are not yet separated from their stricter forms: Response(apply cast, remove cast) has no accepted case where other activities intervene between application and removal, and Response(perform surgery, prescribe rehabilitation) only appears with the prescription immediately after surgery, so I cannot tell whether intervening activities are allowed. Further rounds would add value.",
+  "behavior_sufficiently_shown": false
+}

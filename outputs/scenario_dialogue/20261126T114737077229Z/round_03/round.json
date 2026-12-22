@@ -1,0 +1,85 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_52",
+    "scenario_62",
+    "scenario_67",
+    "scenario_75",
+    "scenario_73",
+    "scenario_58"
+  ],
+  "unacceptable": 3,
+  "disagreements": 2,
+  "rule_tests_shown": [
+    "scenario_75"
+  ],
+  "untested_rules_after": [
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_62"
+      ],
+      "reason": "Two back-to-back admission notifications without a new evaluation phase between them were rejected; each admission notification needs a fresh evaluation since the previous admission notification. Changing Precedence to AlternatePrecedence enforces this without affecting accepted cases that have at most one admission notification.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive admission notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_67",
+        "r3_scenario_75"
+      ],
+      "reason": "Consecutive rejection notifications without an intervening evaluation phase were rejected (and a rejection before any evaluation too); each rejection notification needs its own preceding evaluation since the last rejection of the same kind. Changing Precedence to AlternatePrecedence enforces this while keeping the already-forbidden r3_scenario_75 forbidden.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive rejection notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The two new AlternatePrecedence rules are only demonstrated in their rejecting direction: consecutive notifications of the same kind (feedback 62, 67) are shown forbidden. No shown case has two admission (or two rejection) notifications each preceded by a fresh evaluation phase, so we cannot yet separate AlternatePrecedence from the stricter AtMost1 on these notification activities. A scenario with repeated notifications, each preceded by its own evaluation phase, is worth showing before concluding.",
+  "contradicted_judgments": []
+}

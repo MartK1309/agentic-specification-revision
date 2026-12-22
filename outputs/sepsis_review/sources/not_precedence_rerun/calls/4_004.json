@@ -1,0 +1,20 @@
+{
+  "unit_id": "not_precedence|Return ER|CRP",
+  "method": "none",
+  "action": "keep",
+  "uncertain": true,
+  "chosen_relax_index": null,
+  "chosen_relax": null,
+  "chosen_stricter_index": null,
+  "chosen_stricter": null,
+  "rationale": "The supplied domain context contains no sentences governing CRP or Return ER, so it is silent on this rule. The violating traces all show the same observed pattern: after Release A, Return ER is followed immediately by CRP, and further CRP/Laboratory activity occurs afterward. This is why the mined rule—no CRP after any Return ER—is broken. The only offered relaxation, “Return ER must not occur immediately before CRP,” is not supported by these traces either, because each violation has Return ER immediately before a CRP; that weaker form would not capture the apparent behavior and is not justified by any documented permission. There is also no documentation ruling out the original rule. However, the evidence does not settle whether the post-Return ER CRP measurements are legitimate readmission work-up, a recording artifact, or a genuine exception the specification should forbid. The rule is therefore unresolved: keep it provisionally, with the missing information being the domain policy on whether CRP testing is permitted after a patient returns to the ER.",
+  "model": "ocg/deepseek-v4.1-flash",
+  "temperature": null,
+  "user_prompt": "Constraint:\nWhenever CRP occurs, Return ER must not have occurred before it.\n\nCases the constraint breaks on (each line is one case, activities in order):\n<ER Registration, ER Triage, ER Sepsis Triage, Leucocytes, LacticAcid, CRP, IV Liquid, IV Antibiotics, Admission NC, Leucocytes, CRP, CRP, CRP, Leucocytes, Leucocytes, CRP, Release A, Return ER, CRP, LacticAcid, Leucocytes>\n<ER Registration, ER Triage, ER Sepsis Triage, LacticAcid, Leucocytes, CRP, IV Antibiotics, Admission NC, CRP, Leucocytes, CRP, Leucocytes, CRP, Leucocytes, CRP, Leucocytes, CRP, CRP, Leucocytes, Release A, Return ER, CRP, Leucocytes, LacticAcid>\n<ER Registration, ER Triage, ER Sepsis Triage, IV Liquid, CRP, Leucocytes, LacticAcid, IV Antibiotics, Admission NC, Leucocytes, CRP, CRP, Leucocytes, Leucocytes, CRP, Release A, Return ER, CRP, Leucocytes>\n\nAvailable actions: keep, relax, remove\n\nRelax options:\n[0] Whenever CRP occurs, Return ER must not occur immediately before it.\n\nReturn your decision as action (keep, relax, remove), chosen_relax_index when relaxing and uncertain (true when the evidence does not settle the rule), and a rationale.",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 1584
+  },
+  "run": 4
+}

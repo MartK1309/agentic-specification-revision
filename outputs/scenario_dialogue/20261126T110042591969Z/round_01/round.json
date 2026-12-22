@@ -1,0 +1,122 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_24",
+    "scenario_10",
+    "scenario_18",
+    "scenario_14",
+    "scenario_25",
+    "scenario_26",
+    "scenario_16",
+    "scenario_17",
+    "scenario_2",
+    "scenario_21",
+    "scenario_1",
+    "scenario_22",
+    "scenario_11",
+    "scenario_15",
+    "scenario_12",
+    "scenario_19",
+    "scenario_20",
+    "scenario_4",
+    "scenario_13",
+    "scenario_3",
+    "scenario_23",
+    "scenario_5"
+  ],
+  "unacceptable": 14,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_10",
+    "scenario_11",
+    "scenario_12",
+    "scenario_13",
+    "scenario_14",
+    "scenario_15",
+    "scenario_16",
+    "scenario_17",
+    "scenario_18",
+    "scenario_19",
+    "scenario_20",
+    "scenario_21",
+    "scenario_22",
+    "scenario_23",
+    "scenario_24",
+    "scenario_25",
+    "scenario_26"
+  ],
+  "untested_rules_after": [
+    "Response(Register for selection round, Enter evaluation phase)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_25"
+      ],
+      "reason": "Expert accepts a case containing only 'Create a candidate account', so registration is not mandatory and the existence requirement is too strict.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Register for selection round"
+      ],
+      "constraint": "Existence(Register for selection round)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_26"
+      ],
+      "reason": "Expert accepts two register/evaluate cycles, so a registration may occur after an evaluation; the not-response rule wrongly forbids multiple rounds.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "constraint": "NotResponse(Enter evaluation phase, Register for selection round)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_24",
+        "r1_scenario_26"
+      ],
+      "reason": "Scenario 24 has a score upload between registration and evaluation yet is acceptable, and scenario 26 says each registration is followed by evaluation; only eventual, not immediate, following is required, so weaken to Response.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "replaced_constraint": "ChainResponse(Register for selection round, Enter evaluation phase)",
+      "constraint": "Response(Register for selection round, Enter evaluation phase)",
+      "direction": "weaker"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Response(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The revised, weaker rules now permit new behaviors not yet exhibited by the shown cases (e.g. a registration with no following evaluation, or multiple register/evaluate cycles combined with admission/rejection notifications). These need to be shown to the expert before the behavior can be considered fully covered. All rejected cases remain forbidden by the untouched constraints.",
+  "contradicted_judgments": []
+}

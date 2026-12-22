@@ -1,0 +1,84 @@
+{
+  "round": 7,
+  "scenarios": [
+    "scenario_163",
+    "scenario_143",
+    "scenario_158",
+    "scenario_148",
+    "scenario_153"
+  ],
+  "unacceptable": 1,
+  "disagreements": 1,
+  "rule_tests_shown": [],
+  "untested_rules_after": [
+    "Precedence(end surgery, gut stimulation)",
+    "Precedence(end surgery, audit)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r7_scenario_163"
+      ],
+      "reason": "r7_scenario_163 is rejected because gut stimulation appears before end surgery and never after it. Every accepted case that contains gut stimulation (r4_scenario_89) has it after end surgery, while accepted operative cases may omit it entirely (r3_52, r5_92, r6_122, r7_143), so a Response rule is too strong: gut stimulation may occur only once an end surgery has occurred.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "end surgery",
+        "gut stimulation"
+      ],
+      "constraint": "Precedence(end surgery, gut stimulation)"
+    },
+    {
+      "feedback_ids": [
+        "r7_scenario_163"
+      ],
+      "reason": "Same rejection: audit occurs before end surgery with no later occurrence. r4_scenario_89 (accepted) has audit after end surgery, and accepted cases may omit audit, so an ordering requirement rather than a mandatory-occurrence rule is justified.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "end surgery",
+        "audit"
+      ],
+      "constraint": "Precedence(end surgery, audit)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "Response(program admission, counseling)",
+    "Response(end surgery, multimodal analgesia)",
+    "Init(program admission)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)",
+    "Precedence(end surgery, gut stimulation)",
+    "Precedence(end surgery, audit)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not fully. Most rules are well separated by shown cases (Init/Response on program admission\u2194counseling via r1_22/r1_26/r2_39; the four start prerequisites via r3_68\u2013r3_71 and r4_77/80/83/86; post-start responses via r3_72\u2013r3_74; post-end responses via r6_138/139/140 and r3_75 vs r7_143/148/153; laparoscopy\u2192end via r2_34/40 and r6_122; the new end-ordering rules are separated from their chain forms by r4_89, where gut stimulation/audit come after end but not immediately). What is still unresolved is the role of abdominal drainage: r5_scenario_92 was accepted with drainage before start, while r7_scenario_163 is rejected partly for the same feature, so a case with early abdominal drainage but no gut stimulation/audit would decide it. The end-surgery-without-start pattern is likewise still contradictory (r5_102 rejected, r6_142 accepted).",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r5_scenario_102",
+      "activities": [
+        "program admission",
+        "counseling",
+        "end surgery",
+        "early catheter removal",
+        "nasogastric tube removal",
+        "multimodal analgesia",
+        "early mobilization"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_39"
+      ],
+      "reason": "Expert accepted r2_scenario_39 with two program admissions, explicitly stating that repeated admission and counseling without an operation is allowed. The at-most-once rule therefore wrongly forbids an accepted case and must be removed.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_38"
+      ],
+      "reason": "Expert accepted r2_scenario_38 where end surgery is followed only LATER (not immediately) by early mobilization among the four required follow-ups. The immediate-succession rule is too strict; weaken to Response while keeping the requirement that early mobilization eventually follows each end surgery.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_40",
+        "r2_scenario_47",
+        "r2_scenario_34",
+        "r2_scenario_36",
+        "r2_scenario_32",
+        "r2_scenario_30"
+      ],
+      "reason": "Every rejected case (30, 32, 34, 36, 40, 47) is rejected because a final laparoscopy has no subsequent end surgery; the expert states every laparoscopy must be followed by end surgery. No current constraint enforces this, so the case is still allowed and a response requirement is needed.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "laparoscopy",
+        "end surgery"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Key behaviors remain unexercised. No acceptable case so far contains laparoscopy followed by end surgery, so the newly required laparoscopy\u2192end surgery condition is not yet confirmed by a satisfied example; only its violation has been shown. Several activities (e.g., abdominal drainage, normothermia, gut stimulation, audit, bowel preparation, preanesthesia) appear only in rejected scenarios, and orderings/repetition around start and end surgery are only partially explored. Further rounds showing an accepted full intra-operative-to-post-operative sequence (start surgery \u2192 normovolemia/ponv/laparoscopy \u2192 end surgery \u2192 the four follow-ups) are still worth requesting.",
+  "behavior_sufficiently_shown": false
+}

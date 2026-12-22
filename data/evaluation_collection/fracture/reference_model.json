@@ -1,0 +1,89 @@
+{
+  "name": "reference",
+  "tasks": [
+    "examine patient",
+    "check X ray risk",
+    "perform X ray",
+    "perform reposition",
+    "apply cast",
+    "remove cast",
+    "perform surgery",
+    "prescribe rehabilitation"
+  ],
+  "constraints": [
+    {
+      "template": "Init",
+      "parameters": [
+        [
+          "examine patient"
+        ]
+      ]
+    },
+    {
+      "template": "AlternatePrecedence",
+      "parameters": [
+        [
+          "check X ray risk"
+        ],
+        [
+          "perform X ray"
+        ]
+      ]
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "perform X ray"
+        ],
+        [
+          "perform reposition"
+        ]
+      ]
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "perform X ray"
+        ],
+        [
+          "apply cast"
+        ]
+      ]
+    },
+    {
+      "template": "Succession",
+      "parameters": [
+        [
+          "apply cast"
+        ],
+        [
+          "remove cast"
+        ]
+      ]
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "perform X ray"
+        ],
+        [
+          "perform surgery"
+        ]
+      ]
+    },
+    {
+      "template": "Response",
+      "parameters": [
+        [
+          "perform surgery"
+        ],
+        [
+          "prescribe rehabilitation"
+        ]
+      ]
+    }
+  ]
+}

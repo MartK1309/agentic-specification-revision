@@ -1,0 +1,133 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_54",
+    "scenario_40",
+    "scenario_51",
+    "scenario_57",
+    "scenario_55",
+    "scenario_52",
+    "scenario_53",
+    "scenario_45",
+    "scenario_35",
+    "scenario_50",
+    "scenario_56",
+    "scenario_30",
+    "scenario_25",
+    "scenario_58"
+  ],
+  "unacceptable": 13,
+  "disagreements": 4,
+  "rule_tests_shown": [
+    "scenario_50",
+    "scenario_51",
+    "scenario_52",
+    "scenario_53",
+    "scenario_54",
+    "scenario_55",
+    "scenario_56",
+    "scenario_57",
+    "scenario_58"
+  ],
+  "untested_rules_after": [
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_40"
+      ],
+      "reason": "The expert rejected a case in which the candidate enrols in the program twice: enrolling is allowed only once.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Enrol in the program"
+      ],
+      "constraint": "AtMost1(Enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_45"
+      ],
+      "reason": "The expert rejected a case with two pre-enrolments: pre-enrolment is allowed only once.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Pre-enrol in the program"
+      ],
+      "constraint": "AtMost1(Pre-enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_30",
+        "r2_scenario_50"
+      ],
+      "reason": "Feedback requires paying the subscription fee to be followed directly by pre-enrolment: r2_scenario_30 puts certificate upload in between and r2_scenario_50 leaves a second payment without a following pre-enrolment, so the weaker Response form on these activities is replaced by ChainResponse.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "new_template": "ChainResponse",
+      "new_activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "replaced_constraint": "Response(Pay subscription fee, Pre-enrol in the program)",
+      "constraint": "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_57"
+      ],
+      "reason": "The expert states that enrolling requires certificates to have been uploaded previously, in addition to prior pre-enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "constraint": "Precedence(Upload certificates, Enrol in the program)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The rules are mostly separated from their stricter forms by shown cases (r2_scenario_51 for Init, r1_scenario_16 for AtMost1(Create a candidate account), r2_scenario_52/53/54/55/56/57 for the precedences, r2_scenario_58 for NotResponse, r2_scenario_30 for ChainResponse(Pay, Pre-enrol), r2_scenario_40 for AtMost1(Enrol), r2_scenario_45 for AtMost1(Pre-enrol)). Two gaps remain. First, the newly added Precedence(Upload certificates, Enrol) is not yet separated from its absence: the only case with both activities (r2_scenario_57) is already forbidden by other rules, so we have not seen a case that only uploaded-certificates-before-enrolment rules out. \"Upload certificates\" otherwise appears nowhere in an acceptable case, and \"Register for selection round\" has not appeared in any acceptable case at all. Second, the expert's requirement that a repeated evaluation phase be preceded by a new registration (r2_scenario_35) can only be captured by a form that would also demand a registration before the first evaluation, contradicting the accepted case r2_scenario_25; this behaviour needs more examples (evaluation phases with and without an intervening registration) before it can be specified.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_35",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

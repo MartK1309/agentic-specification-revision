@@ -1,0 +1,54 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_58",
+    "scenario_68",
+    "scenario_18",
+    "scenario_80",
+    "scenario_79",
+    "scenario_74",
+    "scenario_62"
+  ],
+  "unacceptable": 1,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_79",
+    "scenario_80"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_80"
+      ],
+      "reason": "r3_scenario_80 is accepted with an Archive before any Produce signed excerpt, and the expert says that early archive is not forbidden. Precedence(Produce, Archive) forbids exactly that. The r2_scenario_56 rejection was really a missing archive AFTER production, still enforced by Response(Produce, Archive), so r2_scenario_56 and r3_scenario_79 stay forbidden.",
+      "action": "remove",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Archive)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "After removing the erroneous Precedence(Produce, Archive), every remaining rule is separated from its stricter and weaker forms by a case: Init (r1_scenario_20), Choice (r2_scenario_54), NotCoExistence (r1_scenario_21), Precedence(Send req, Fill info) (r1_scenario_22), Precedence(Send req, Stop) (r2_scenario_55), Precedence(Determine, Send req) (r1_scenario_23), Response(Fill info, Process) (r1_scenario_24), Precedence(Fill info, Process) (r1_scenario_25), Response(Process, Produce) (r1_scenario_26), Precedence(Process, Produce) (r1_scenario_27), Response(Produce, Send) (r1_scenario_28), Precedence(Produce, Send) (r1_scenario_29), Response(Produce, Archive) (r2_scenario_56, r3_scenario_79). Repetition and flexible send/archive ordering are confirmed by accepted cases (r3_scenario_58/68/18/74/62, r2_scenario_38/43). No untested behavior remains worth showing.",
+  "contradicted_judgments": []
+}

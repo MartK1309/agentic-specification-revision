@@ -1,0 +1,25 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_54",
+        "r2_scenario_39",
+        "r2_scenario_58"
+      ],
+      "reason": "r2_scenario_54 is rejected because a second registration occurs before any evaluation, yet Response permits it; r2_scenario_39 confirms interleaved register/eval pairs are acceptable, and r2_scenario_58 shows every registration needs a later evaluation. AlternateResponse forbids an extra registration before the pending evaluation while allowing other activities in between.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternateResponse",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All ten activities appear across accepted and rejected cases that exercise different orders, repetitions and omissions; each remaining rule is separated from its stricter variants by accepted cases (e.g., non-adjacent Register\u2013Enter evaluation, non-adjacent Enter evaluation\u2013notification, rejection before admission, certificate upload without enrolment). With the AlternateResponse fix, further rounds would add little.",
+  "behavior_sufficiently_shown": true
+}

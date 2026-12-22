@@ -1,0 +1,33 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_101",
+    "scenario_104",
+    "scenario_93",
+    "scenario_85",
+    "scenario_96",
+    "scenario_86"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_104"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, perform reposition)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All round-4 feedback is consistent with the current specification: r4_scenario_104 (reposition before X-ray) is correctly forbidden and the other cases are permitted; the earlier-contradiction list is empty, so no edit is justified. Each rule has been separated from its stricter forms by shown cases (e.g., r1_scenario_6 vs r3_scenario_60 for AlternatePrecedence; r4_scenario_101 vs r2_scenario_57 for Response(apply cast, remove cast); r4_scenario_85 vs r3_scenario_70 for Precedence of reposition; r2_scenario_56/r1_scenario_28 vs r2_scenario_48 for surgery-response; r2_scenario_55, r2_scenario_58, r2_scenario_59 rejections vs accepted counterparts). Repetitions, omissions, and different orders have been explored, so no further behavior is worth showing.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,44 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_52"
+      ],
+      "reason": "The expert accepts a case where Send excerpt immediately follows Produce signed excerpt and Archive comes later, so requiring Archive to come immediately after producing is too strict. Archive occurrence is already required by RespondedExistence(Produce signed excerpt, Archive), which remains.",
+      "action": "remove",
+      "template": "ChainResponse",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_54",
+        "r2_scenario_53",
+        "r2_scenario_57"
+      ],
+      "reason": "These cases fill in payment information but never process a payment afterward and are rejected because processing must follow. Every Fill in payment information must eventually be followed by Process payment.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_62"
+      ],
+      "reason": "The expert rejects a case containing both Fill in payment information and Stop, saying providing payment information and stopping the payment procedure are mutually exclusive; the two activities must not co-occur.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Several rules are not yet separated from stricter forms by any shown case, and the newly derived rules have not been exercised. No case shows a signed excerpt that is produced with only an earlier archive (to separate RespondedExistence(Produce signed excerpt, Archive) from Response), nor a Process payment or Produce signed excerpt that is eventually but not immediately followed (to separate the Response constraints from ChainResponse/AlternateResponse). The new Response(Fill in payment information, Process payment) and NotCoExistence(Fill in payment information, Stop) still need confirming scenarios, as do possible repetitions/orders in the Stop branch. Further rounds would still add useful evidence.",
+  "behavior_sufficiently_shown": false
+}

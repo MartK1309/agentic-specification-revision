@@ -1,0 +1,61 @@
+{
+  "description": "Over-constrained start. Hand-picked on 2026-11-13 for methodology increment 24.0. The reference with one rule replaced by a stricter form and two wrong rules added, one from each of the relation, existence and negative relation template groups. A sentence in documentation.txt contradicts each wrong rule.",
+  "label": "over-constrained",
+  "rules": [
+    {
+      "rule": "Init(Fill in e-form)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Choice(Fill in payment information, Stop)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "NotCoExistence(Fill in payment information, Stop)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Send payment request, Fill in payment information)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Send payment request, Stop)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Determine administrative expenses, Send payment request)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Succession(Fill in payment information, Process payment)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Succession(Process payment, Produce signed excerpt)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Succession(Produce signed excerpt, Send excerpt)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "ChainResponse(Produce signed excerpt, Archive)",
+      "type": "stricter",
+      "gold_rule": "Response(Produce signed excerpt, Archive)",
+      "template_group": "relation",
+      "contradicted_by": "Whenever a signed excerpt is produced, archiving and sending the excerpt follow later."
+    },
+    {
+      "rule": "Existence(Process payment)",
+      "type": "extra",
+      "template_group": "existence",
+      "contradicted_by": "The request then ends without payment information, payment processing or a signed excerpt, and no excerpt is sent."
+    },
+    {
+      "rule": "NotResponse(Send payment request, Determine administrative expenses)",
+      "type": "extra",
+      "template_group": "negative relation",
+      "contradicted_by": "Administrative expenses can be determined again, and payment requests can be sent again."
+    }
+  ]
+}

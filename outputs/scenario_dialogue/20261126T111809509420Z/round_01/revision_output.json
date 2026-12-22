@@ -1,0 +1,123 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_10",
+        "r1_scenario_1"
+      ],
+      "reason": "Expert states registration requires the account to exist first and 'the process must begin with account creation'; scenario_1 is rejected for not starting with account creation.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Create a candidate account"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_11",
+        "r1_scenario_6"
+      ],
+      "reason": "Expert says 'each evaluation phase requires a new registration since the previous one'; a plain Precedence permits a second EP with no new RR. AlternatePrecedence forbids EP re-entry without an intervening registration.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_13"
+      ],
+      "reason": "Expert says pre-enrolling requires a prior fee payment; Precedence on PF ensures PE can only occur after a fee payment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_8",
+        "r1_scenario_1"
+      ],
+      "reason": "Both scenarios are rejected because fee payment is 'not directly followed by pre-enrolment' (another activity in between); ChainResponse enforces that the fee payment is immediately followed by pre-enrolment.",
+      "action": "add",
+      "template": "ChainResponse",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_15",
+        "r1_scenario_14"
+      ],
+      "reason": "Expert states enrolling requires prior pre-enrolment; scenarios_15 and _14 enrol before any pre-enrolment. Precedence forces PE before E.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_15",
+        "r1_scenario_14"
+      ],
+      "reason": "Expert states enrolling requires previously uploaded certificates; both scenarios enrol with no prior certificate upload. Precedence forces UC before E.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload certificates",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_8",
+        "r1_scenario_7"
+      ],
+      "reason": "Both rejected because 'the candidate enrols twice although enrolment may happen only once'; AtMost1 restricts enrolment to a single occurrence.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_9"
+      ],
+      "reason": "Expert rejects a rejection notification with no preceding evaluation phase; Precedence forces an evaluation phase before any rejection notification.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_9"
+      ],
+      "reason": "Expert rejects 'two registrations back-to-back without an evaluation phase between them'; AlternateResponse requires each registration to be followed by an evaluation phase with no other registration in between.",
+      "action": "add",
+      "template": "AlternateResponse",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All scenarios shown so far were judged unacceptable, so no positive (accepted) behaviour has been exhibited. Several rules introduced here (Init, ChainResponse of fee to pre-enrol, Precedence of pre-enrol/certificates before enrol, AtMost1 enrolment, rejection-after-evaluation, and the RR/EP alternation) have not yet been separated from their stricter forms by any accepted case, and the intended happy path has not been validated. Further rounds are needed.",
+  "behavior_sufficiently_shown": false
+}

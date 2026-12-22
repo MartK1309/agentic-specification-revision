@@ -1,0 +1,83 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_54",
+    "scenario_61",
+    "scenario_60",
+    "scenario_63",
+    "scenario_62",
+    "scenario_49",
+    "scenario_56",
+    "scenario_34",
+    "scenario_39",
+    "scenario_65",
+    "scenario_64",
+    "scenario_55",
+    "scenario_44",
+    "scenario_58",
+    "scenario_59",
+    "scenario_57"
+  ],
+  "unacceptable": 12,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_55",
+    "scenario_56",
+    "scenario_57",
+    "scenario_58",
+    "scenario_59",
+    "scenario_60",
+    "scenario_61",
+    "scenario_62",
+    "scenario_63",
+    "scenario_64",
+    "scenario_65"
+  ],
+  "untested_rules_after": [
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_44",
+        "r3_scenario_60",
+        "r3_scenario_62"
+      ],
+      "reason": "Expert rejects r3_scenario_44 although it is currently allowed, stating that every payment processing must be followed later by producing a signed excerpt; the same requirement appears in the explanations of r3_scenario_60 and r3_scenario_62. Accepted cases (34, 39, 49, 20) all satisfy this.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ],
+      "constraint": "Response(Process payment, Produce signed excerpt)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Process payment, Produce signed excerpt)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Nearly all current rules are separated from their stricter forms by shown cases (r3_scenario_39 repeated Produce, r3_scenario_54 repeated Stop, r3_scenario_34 Send excerpt before Archive, r2_scenario_20 repeated Fill information after one request, r3_scenario_56 Archive before Produce). But the newly added Response(Process payment, Produce signed excerpt) has not been tested against a stricter form: in every accepted case so far Process is followed by Produce with no intervening activity, so a case with other activities between Process and Produce would still be informative.",
+  "contradicted_judgments": []
+}

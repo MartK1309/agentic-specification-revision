@@ -1,0 +1,52 @@
+{
+  "round": 10,
+  "scenarios": [
+    "scenario_234",
+    "scenario_230",
+    "scenario_228",
+    "scenario_224",
+    "scenario_241"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Create a candidate account)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All round-10 cases are acceptable and none is forbidden by the current specification, so the latest feedback justifies no edit; every existing rule remains both supported by rejected cases and separated from its stricter forms by accepted ones (e.g. r10_scenario_241 separates Upload score\u21e2Eval and Pre-enrol\u21e2Enrol from ChainPrecedence forms, r10_scenario_230 separates Precedence(Upload score, Eval) from AlternatePrecedence, r10_scenario_228/224 show repeated score uploads are permitted, r5_scenario_148 separates NotResponse(Admission, Rejection) from NotChainResponse, r9_scenario_215/219 separate AlternatePrecedence(Register, Eval) from ChainPrecedence). The only flagged contradiction, r3_scenario_80 (accepted lone evaluation with no registration), is logically irreconcilable with the later explicit judgments r9_scenario_209 and r9_scenario_214 (both rejected, and r9_scenario_209 likewise has no registration at all): no template can allow an evaluation without a preceding registration while forbidding r9_scenario_209. Since the later, repeated expert statements (also r3_scenario_76, r4_scenario_94, r5_scenario_109) support the rule and only one earlier case opposes it, the AlternatePrecedence(Register for selection round, Enter evaluation phase) rule is retained rather than re-removed as in round 8. Coverage is otherwise complete, so little remains to show; the residual r3_scenario_80 conflict needs expert adjudication rather than new traces.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r3_scenario_80",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Upload certificates",
+        "Receive rejection notification"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_38"
+      ],
+      "reason": "Expert accepts a case with two program admissions later followed by counseling, so repeated admissions are allowed. Response(program admission, counseling) still forbids r1_scenario_22, where the second admission has no later counseling.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_37"
+      ],
+      "reason": "Expert accepts end surgery followed by other post-end activities before early mobilization, naming early mobilization one of four required post-end activities. It must occur eventually, not immediately.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_39"
+      ],
+      "reason": "Expert accepts a case where start surgery occurs after an earlier end surgery, so an end surgery must not preclude a later start surgery.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_36"
+      ],
+      "reason": "Expert rejects start surgery when antibiotic prophylaxis did not occur beforehand; existence alone is too weak, so antibiotic prophylaxis must precede start surgery.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "start surgery",
+        "antibiotic prophylaxis"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "antibiotic prophylaxis",
+        "start surgery"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All 21 activities have appeared across the shown cases, and each retained rule is anchored by explicit accepted or rejected examples: post-end timing by r2_scenario_37 and r2_scenario_39, preoperative ordering by r2_scenario_36/44/45/46, the four post-end follow-ups by r2_scenario_41/42/43, and the start-surgery follow-ups by r2_scenario_47/48/49/50. The only conceivable variants not yet illustrated (repeated start surgeries, or AlternateResponse/AlternatePrecedence refinements) were never raised by the expert and would not alter the required behavior, so further rounds would add little.",
+  "behavior_sufficiently_shown": true
+}

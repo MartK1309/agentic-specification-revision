@@ -1,0 +1,51 @@
+{
+  "round": 6,
+  "scenarios": [
+    "scenario_100",
+    "scenario_70",
+    "scenario_104",
+    "scenario_103",
+    "scenario_35"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All latest cases (r6_100, 70, 104, 103, 35) are already permitted by the current specification, so no edit is warranted. The flagged r2_scenario_42 is a mislabeled case: its own explanation declares the archive-before-produce order broken, and it structurally matches the explicitly rejected r3_scenario_44 and r3_scenario_64. Keeping Response(Produce signed excerpt, Archive) correctly honors the later r3 feedback (confirmed by r2_74 and r6_104), so I leave the spec unchanged. Each of the 13 rules is separated from its stricter form by a shown case (Init r1_13, Choice r2_40, NotCoExistence r1_14, Precedence Send/Fill r1_15, Precedence Send/Stop r2_41, Precedence Determine/Send r1_16, Response Fill/Process r1_17, Precedence Fill/Process r1_18, Response Process/Produce r1_19, Precedence Process/Produce r1_20, Response Produce/Send r1_21, Precedence Produce/Send r1_22, Response Produce/Archive r3_44 & r3_64 with r5_87 covering the archive-optional side), so the behavior is sufficiently demonstrated.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_42",
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

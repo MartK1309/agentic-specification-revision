@@ -1,0 +1,131 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_68",
+    "scenario_84",
+    "scenario_85",
+    "scenario_63",
+    "scenario_89",
+    "scenario_79",
+    "scenario_86",
+    "scenario_69",
+    "scenario_87",
+    "scenario_88",
+    "scenario_74"
+  ],
+  "unacceptable": 9,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_84",
+    "scenario_85",
+    "scenario_86",
+    "scenario_87",
+    "scenario_88",
+    "scenario_89"
+  ],
+  "untested_rules_after": [
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_68"
+      ],
+      "reason": "Feedback r3_scenario_68 rejects two consecutive rejection notifications with no evaluation between them: a rejection must be preceded by a fresh evaluation since the previous rejection. This is the stricter alternate form of the existing precedence on the same activities.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive rejection notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_63"
+      ],
+      "reason": "Feedback r3_scenario_63 rejects two consecutive admission notifications with no new evaluation between them: an admission must be preceded by a fresh evaluation since the previous admission. This is the stricter alternate form of the existing precedence on the same activities.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive admission notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_35",
+        "r3_scenario_74"
+      ],
+      "reason": "r2_scenario_35 (two evaluations back to back) and r3_scenario_74 (second evaluation after only a new score upload) both reject entering a new evaluation phase without a new selection-round registration since the previous evaluation; each evaluation must be preceded by a registration since the previous evaluation, so this alternate precedence is added.",
+      "action": "add",
+      "template": "AlternatePrecedence",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "constraint": "AlternatePrecedence(Register for selection round, Enter evaluation phase)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Behavior is not yet sufficiently shown. The newly added registration\u2192evaluation rule forbids a single evaluation with no prior registration, yet r2_scenario_25 was accepted with exactly that shape, so an expert example is still needed to confirm whether the very first evaluation also requires a registration or is exempt. Worthwhile cases also remain unshown: short cases ending at rejection, cases ending right after pre-enrolment, cases with certificates but no enrolment, and cases omitting payment entirely.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_25",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

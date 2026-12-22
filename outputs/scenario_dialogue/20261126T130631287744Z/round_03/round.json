@@ -1,0 +1,95 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_44",
+    "scenario_62",
+    "scenario_67",
+    "scenario_72",
+    "scenario_59"
+  ],
+  "unacceptable": 1,
+  "disagreements": 1,
+  "rule_tests_shown": [],
+  "untested_rules_after": [
+    "NotChainResponse(Register for selection round, Receive admission notification)",
+    "NotChainResponse(Register for selection round, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_59"
+      ],
+      "reason": "r3_scenario_59 is rejected: a registration goes straight to an admission notification without an intervening evaluation. No accepted case has Register directly before an admission notification (all go Register -> Enter evaluation), so accepted behavior is preserved.",
+      "action": "add",
+      "template": "NotChainResponse",
+      "activities": [
+        "Register for selection round",
+        "Receive admission notification"
+      ],
+      "constraint": "NotChainResponse(Register for selection round, Receive admission notification)"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_59"
+      ],
+      "reason": "Same defect applied symmetrically to rejection: a notification must not immediately follow a registration with no evaluation between. No accepted case has Register directly before a rejection (r2_scenario_38 has an evaluation between), so all accepted cases are preserved.",
+      "action": "add",
+      "template": "NotChainResponse",
+      "activities": [
+        "Register for selection round",
+        "Receive rejection notification"
+      ],
+      "constraint": "NotChainResponse(Register for selection round, Receive rejection notification)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "NotChainResponse(Register for selection round, Receive admission notification)",
+    "NotChainResponse(Register for selection round, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Most rules are separated from stricter forms by shown cases (11/12 for Init/AtMost1 Create; 13,15,16 for alternate-precedence evaluation/notification; 17 for NotResponse(admission,rejection); 18,20,21,22,23,24 for the payment/pre-enrol/enrol chain; 14 for score-before-evaluation). The two NotChainResponse additions capture r3_scenario_59, and the accepted r3 cases remain permitted. But behavior is not fully pinned down: the rejected cases r2_scenario_33 and r2_scenario_48 (two registrations with no evaluation between) are still allowed, and the only templates that could forbid them - AlternateResponse(Register,Enter) (would forbid the accepted trailing registration in r2_scenario_53) or NotChainResponse(Register,Register) (mechanically rejected as a same-activity check) - cannot be applied without breaking accepted behavior. Further exploration of the register/re-evaluation rule is worthwhile.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_33",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    },
+    {
+      "feedback_id": "r2_scenario_48",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Upload certificates",
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

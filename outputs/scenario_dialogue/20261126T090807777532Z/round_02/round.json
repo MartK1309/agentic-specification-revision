@@ -1,0 +1,121 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_52",
+    "scenario_37",
+    "scenario_49",
+    "scenario_55",
+    "scenario_53",
+    "scenario_50",
+    "scenario_51",
+    "scenario_42",
+    "scenario_36",
+    "scenario_48",
+    "scenario_54",
+    "scenario_35",
+    "scenario_31",
+    "scenario_56"
+  ],
+  "unacceptable": 8,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_48",
+    "scenario_49",
+    "scenario_50",
+    "scenario_51",
+    "scenario_52",
+    "scenario_53",
+    "scenario_54",
+    "scenario_55",
+    "scenario_56"
+  ],
+  "untested_rules_after": [
+    "Precedence(apply cast, remove cast)",
+    "RespondedExistence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_49"
+      ],
+      "reason": "Case 49 is accepted though it contains only the initial examination. Forcing 'perform X ray' would wrongly forbid this, so the existence requirement must be dropped.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "perform X ray"
+      ],
+      "constraint": "Existence(perform X ray)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_50"
+      ],
+      "reason": "Case 50 is accepted with a second 'examine patient' after the X-ray. The NotResponse rule wrongly forbids that, so it must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "perform X ray",
+        "examine patient"
+      ],
+      "constraint": "NotResponse(perform X ray, examine patient)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_48"
+      ],
+      "reason": "Case 48 is accepted with two consecutive repositionings after one X-ray; AlternatePrecedence wrongly blocks the second. Only a prior X-ray is needed, so relax to Precedence.",
+      "action": "change",
+      "current_template": "AlternatePrecedence",
+      "current_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "replaced_constraint": "AlternatePrecedence(perform X ray, perform reposition)",
+      "constraint": "Precedence(perform X ray, perform reposition)",
+      "direction": "weaker"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_37",
+        "r2_scenario_36"
+      ],
+      "reason": "Cases 36 and 37 are rejected because a cast is applied before any X-ray. Cast application requires an earlier X-ray, which Precedence enforces; mere co-occurrence (RespondedExistence) does not, so this must be stricter.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "apply cast",
+        "perform X ray"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "apply cast"
+      ],
+      "replaced_constraint": "RespondedExistence(apply cast, perform X ray)",
+      "constraint": "Precedence(perform X ray, apply cast)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(apply cast, remove cast)",
+    "RespondedExistence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No accepted case yet exercises the full cast lifecycle (apply cast after an X-ray, then remove cast), so the newly required Precedence(perform X ray, apply cast) and the removal rules have not been positively confirmed as accepted behavior; likewise no accepted case separates AlternatePrecedence(check X ray risk, perform X ray) from its stricter form (a check not immediately before the X-ray). These gaps warrant further scenarios.",
+  "contradicted_judgments": []
+}

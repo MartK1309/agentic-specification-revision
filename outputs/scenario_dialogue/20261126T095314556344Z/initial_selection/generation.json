@@ -1,0 +1,360 @@
+[
+  {
+    "request": {
+      "purpose": "Rule RespondedExistence(program admission, counseling): test the stricter Precedence(program admission, counseling) by placing counseling before program admission, alongside the routine preop preparation sequence.",
+      "include_activities": [],
+      "ordered_activities": [
+        "counseling",
+        "program admission",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis"
+      ],
+      "minimum_events": 7,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "counseling",
+            "program admission",
+            "preanesthesia",
+            "fasting",
+            "bowel preparation",
+            "carbohydrate loading",
+            "thromboprophylaxis"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "counseling",
+            "program admission",
+            "preanesthesia",
+            "fasting",
+            "bowel preparation",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "multimodal analgesia"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "abdominal drainage",
+        "normothermia",
+        "end surgery",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule RespondedExistence(start surgery, antibiotic prophylaxis): test the stricter Precedence(antibiotic prophylaxis, start surgery) by administering antibiotic prophylaxis only after start surgery, within an intraoperative case.",
+      "include_activities": [
+        "start surgery",
+        "antibiotic prophylaxis",
+        "laparoscopy",
+        "normovolemia",
+        "normothermia",
+        "end surgery",
+        "early mobilization"
+      ],
+      "ordered_activities": [
+        "start surgery",
+        "antibiotic prophylaxis"
+      ],
+      "minimum_events": 7,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_3",
+          "activities": [
+            "normothermia",
+            "laparoscopy",
+            "normovolemia",
+            "multimodal analgesia",
+            "start surgery",
+            "antibiotic prophylaxis",
+            "end surgery",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "normothermia",
+            "normovolemia",
+            "laparoscopy",
+            "multimodal analgesia",
+            "start surgery",
+            "antibiotic prophylaxis",
+            "end surgery",
+            "early mobilization"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "ponv",
+        "abdominal drainage",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule RespondedExistence(end surgery, multimodal analgesia): test the stricter Precedence(multimodal analgesia, end surgery) by giving multimodal analgesia only after end surgery, followed by the postoperative recovery activities.",
+      "include_activities": [],
+      "ordered_activities": [
+        "end surgery",
+        "early mobilization",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "minimum_events": 8,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_5",
+          "activities": [
+            "audit",
+            "end surgery",
+            "early mobilization",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "gut stimulation",
+            "audit"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_6",
+          "activities": [
+            "gut stimulation",
+            "end surgery",
+            "early mobilization",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "gut stimulation",
+            "audit"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "ponv",
+        "abdominal drainage"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Rule AtMost1(program admission): test the stricter exact-once form by generating a case that omits program admission entirely but still performs surgery and recovery.",
+      "include_activities": [
+        "start surgery",
+        "antibiotic prophylaxis",
+        "laparoscopy",
+        "end surgery",
+        "early mobilization"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 5,
+      "planner": "topk",
+      "plan_count": 3,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_7",
+          "activities": [
+            "laparoscopy",
+            "multimodal analgesia",
+            "start surgery",
+            "antibiotic prophylaxis",
+            "end surgery",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "laparoscopy",
+            "multimodal analgesia",
+            "antibiotic prophylaxis",
+            "start surgery",
+            "end surgery",
+            "early mobilization"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "laparoscopy",
+            "start surgery",
+            "end surgery",
+            "early mobilization",
+            "multimodal analgesia",
+            "antibiotic prophylaxis"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "ponv",
+        "abdominal drainage"
+      ],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Cover the full perioperative pathway and the yet-unshown preadmission, intraoperative and postoperative activities, while checking the expected sequence and the immediate end surgery-to-early mobilization response.",
+      "include_activities": [
+        "program admission",
+        "counseling",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "antibiotic prophylaxis",
+        "start surgery",
+        "normovolemia",
+        "ponv",
+        "laparoscopy",
+        "abdominal drainage",
+        "normothermia",
+        "end surgery",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early mobilization",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "ordered_activities": [
+        "program admission",
+        "counseling",
+        "preanesthesia",
+        "fasting",
+        "bowel preparation",
+        "carbohydrate loading",
+        "thromboprophylaxis",
+        "start surgery",
+        "antibiotic prophylaxis",
+        "laparoscopy",
+        "end surgery",
+        "early mobilization",
+        "multimodal analgesia",
+        "nasogastric tube removal",
+        "early catheter removal",
+        "gut stimulation",
+        "audit"
+      ],
+      "minimum_events": 20,
+      "planner": "topk",
+      "plan_count": 2,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_10",
+          "activities": [
+            "normovolemia",
+            "ponv",
+            "abdominal drainage",
+            "program admission",
+            "counseling",
+            "preanesthesia",
+            "fasting",
+            "bowel preparation",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "start surgery",
+            "antibiotic prophylaxis",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "gut stimulation",
+            "normothermia",
+            "audit"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_11",
+          "activities": [
+            "normovolemia",
+            "abdominal drainage",
+            "ponv",
+            "program admission",
+            "counseling",
+            "preanesthesia",
+            "fasting",
+            "bowel preparation",
+            "carbohydrate loading",
+            "thromboprophylaxis",
+            "start surgery",
+            "antibiotic prophylaxis",
+            "laparoscopy",
+            "end surgery",
+            "early mobilization",
+            "multimodal analgesia",
+            "nasogastric tube removal",
+            "early catheter removal",
+            "gut stimulation",
+            "normothermia",
+            "audit"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "round": 4,
+  "scenarios": [
+    "scenario_92",
+    "scenario_95",
+    "scenario_84",
+    "scenario_89",
+    "scenario_86"
+  ],
+  "unacceptable": 4,
+  "disagreements": 4,
+  "rule_tests_shown": [],
+  "untested_rules_after": [
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Response(Register for selection round, Enter evaluation phase)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_49",
+        "r3_scenario_82",
+        "r4_scenario_92"
+      ],
+      "reason": "The expert explains repeated evaluation phases by the absence of a new registration between them, not by evaluation being inherently single-use. Keeping AtMost1 would also forbid a fresh evaluation after a new registration, so the cardinality bound should be replaced by the registration-ordering requirement.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "Enter evaluation phase"
+      ],
+      "constraint": "AtMost1(Enter evaluation phase)"
+    },
+    {
+      "feedback_ids": [
+        "r4_scenario_92",
+        "r4_scenario_95",
+        "r4_scenario_84",
+        "r4_scenario_86",
+        "r2_scenario_49",
+        "r3_scenario_82"
+      ],
+      "reason": "The latest rejections all state that an evaluation phase without a preceding selection-round registration is invalid, and earlier feedback requires a new registration between successive evaluations. AlternatePrecedence captures both requirements.",
+      "action": "add",
+      "template": "AlternatePrecedence",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "constraint": "AlternatePrecedence(Register for selection round, Enter evaluation phase)"
+    },
+    {
+      "feedback_ids": [
+        "r4_scenario_86",
+        "r4_scenario_89"
+      ],
+      "reason": "r4_scenario_86 also rejects a trailing registration with no later evaluation, so every registration must eventually be followed by evaluation. r4_scenario_89 shows that a score upload may intervene, so immediate succession would be too strict.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "constraint": "Response(Register for selection round, Enter evaluation phase)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Response(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No. The new registration-before-evaluation requirement conflicts with earlier accepted cases that have an evaluation but no registration, such as r2_scenario_34 and r3_scenario_68, and the revised repeated-registration/evaluation boundary still needs examples. Further rounds are needed to resolve these conflicts.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_34",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Receive admission notification"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_68",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_71",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_74",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

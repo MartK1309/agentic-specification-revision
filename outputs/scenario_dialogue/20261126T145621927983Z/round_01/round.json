@@ -1,0 +1,112 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_22",
+    "scenario_17",
+    "scenario_28",
+    "scenario_29",
+    "scenario_21",
+    "scenario_1",
+    "scenario_27",
+    "scenario_26",
+    "scenario_8",
+    "scenario_18",
+    "scenario_23",
+    "scenario_25",
+    "scenario_24",
+    "scenario_19",
+    "scenario_4",
+    "scenario_20",
+    "scenario_7",
+    "scenario_12"
+  ],
+  "unacceptable": 10,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_17",
+    "scenario_18",
+    "scenario_19",
+    "scenario_20",
+    "scenario_21",
+    "scenario_22",
+    "scenario_23",
+    "scenario_24",
+    "scenario_25",
+    "scenario_26",
+    "scenario_27",
+    "scenario_28",
+    "scenario_29"
+  ],
+  "untested_rules_after": [
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Stop)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_27"
+      ],
+      "reason": "The expert accepts a case with the order Produce signed excerpt -> Send excerpt -> Archive and states that the order between archiving and sending is not fixed, only that both follow production. The immediate-succession requirement is too strict; a plain response keeps the accepted behaviour of cases 1, 4, 7, 8, 12 while admitting case 27.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "weaker"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "The expert accepts a case that stops the payment procedure after the payment request and contains no Process payment. Requiring Process payment in every case contradicts that accepted stop alternative, which is already expressed by Choice(Fill in payment information, Stop).",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ],
+      "constraint": "Existence(Process payment)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29"
+      ],
+      "reason": "The expert accepts a case in which Determine administrative expenses occurs again after Send payment request and says the repeated expense determination is allowed. The order of expenses before the request is already covered by Precedence(Determine administrative expenses, Send payment request); the prohibition of later determinations must be dropped.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "constraint": "NotResponse(Send payment request, Determine administrative expenses)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Many rules have so far only been tested against their weaker (unconstrained) form: e.g. Precedence(Send payment request, Stop) has no shown case with a Stop before the request, and for most Response/Precedence rules no case separates them from stricter variants such as AlternateResponse, ChainResponse, AlternatePrecedence or the at-most-once forms. Also the newly accepted stop path and the fixed archive/send ordering deserve confirmation on further examples. Further rounds would therefore still add information.",
+  "contradicted_judgments": []
+}

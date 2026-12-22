@@ -1,0 +1,244 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_26",
+      "r1_scenario_12",
+      "r1_scenario_1"
+    ],
+    "reason": "Rejected cases began with Determine, Archive, or Send excerpt rather than the form; every case must start with Fill in e-form.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "Fill in e-form"
+    ],
+    "constraint": "Init(Fill in e-form)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21",
+      "r1_scenario_27",
+      "r1_scenario_6",
+      "r1_scenario_28"
+    ],
+    "reason": "Rejected cases had neither payment information nor a stop after the form; at least one of the two must occur (and, with Init, after the form).",
+    "action": "add",
+    "template": "Choice",
+    "activities": [
+      "Fill in payment information",
+      "Stop"
+    ],
+    "constraint": "Choice(Fill in payment information, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16"
+    ],
+    "reason": "Feedback states paying and stopping cannot both happen; these two activities must not co-occur.",
+    "action": "add",
+    "template": "NotCoExistence",
+    "activities": [
+      "Fill in payment information",
+      "Stop"
+    ],
+    "constraint": "NotCoExistence(Fill in payment information, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27"
+    ],
+    "reason": "Feedback rejects a payment request without a prior determination, so the weaker co-occurrence must become an ordering requirement (Determine before Send).",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "Send payment request",
+      "Determine administrative expenses"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "Determine administrative expenses",
+      "Send payment request"
+    ],
+    "replaced_constraint": "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "constraint": "Precedence(Determine administrative expenses, Send payment request)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21",
+      "r1_scenario_28"
+    ],
+    "reason": "Rejected cases produced a signed excerpt without prior payment processing; payment must precede excerpt production.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Process payment",
+      "Produce signed excerpt"
+    ],
+    "constraint": "Precedence(Process payment, Produce signed excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21",
+      "r1_scenario_28",
+      "r1_scenario_12"
+    ],
+    "reason": "Feedback requires each produced excerpt to be followed by archiving, not merely that archiving occurs somewhere if an excerpt occurred.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21",
+      "r1_scenario_28",
+      "r1_scenario_12"
+    ],
+    "reason": "Feedback requires each produced excerpt to be followed by sending it, which the current spec does not enforce.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Produce signed excerpt",
+      "Send excerpt"
+    ],
+    "constraint": "Response(Produce signed excerpt, Send excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_1"
+    ],
+    "reason": "Feedback rejects sending an excerpt without any signed excerpt produced before it; Send must be preceded by Produce.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Produce signed excerpt",
+      "Send excerpt"
+    ],
+    "constraint": "Precedence(Produce signed excerpt, Send excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_16"
+    ],
+    "reason": "Feedback rejects a case where payment was processed but no signed excerpt followed; a produced excerpt must eventually follow payment.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Process payment",
+      "Produce signed excerpt"
+    ],
+    "constraint": "Response(Process payment, Produce signed excerpt)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_58",
+      "r2_scenario_36",
+      "r2_scenario_61",
+      "r2_scenario_49",
+      "r2_scenario_29",
+      "r2_scenario_56",
+      "r2_scenario_57",
+      "r2_scenario_39",
+      "r2_scenario_44",
+      "r2_scenario_54"
+    ],
+    "reason": "All these rejections state that payment information was filled in without any prior payment request, so filling in payment information must be preceded by sending the payment request.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Send payment request",
+      "Fill in payment information"
+    ],
+    "constraint": "Precedence(Send payment request, Fill in payment information)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_57",
+      "r2_scenario_39"
+    ],
+    "reason": "Both rejections note that payment information was provided but payment was never processed afterwards, so every filling of payment information must eventually be followed by processing the payment.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "Fill in payment information",
+      "Process payment"
+    ],
+    "constraint": "Response(Fill in payment information, Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_80",
+      "r3_scenario_78",
+      "r3_scenario_79",
+      "r3_scenario_63",
+      "r3_scenario_71",
+      "r3_scenario_65",
+      "r3_scenario_76",
+      "r3_scenario_77"
+    ],
+    "reason": "These rejections state that stopping the payment procedure occurred with no payment request sent beforehand, and that stopping requires a prior payment request. The current spec has no such ordering, so Stop must be preceded by Send payment request.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Send payment request",
+      "Stop"
+    ],
+    "constraint": "Precedence(Send payment request, Stop)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_80",
+      "r3_scenario_78",
+      "r3_scenario_82",
+      "r3_scenario_63",
+      "r3_scenario_71",
+      "r3_scenario_65",
+      "r3_scenario_76",
+      "r3_scenario_77"
+    ],
+    "reason": "These rejections state that payment was processed without payment information ever being filled in, and that processing requires the information to have been provided already. The current spec lacks this ordering, so Process payment must be preceded by Fill in payment information.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Fill in payment information",
+      "Process payment"
+    ],
+    "constraint": "Precedence(Fill in payment information, Process payment)",
+    "status": "applied"
+  }
+]

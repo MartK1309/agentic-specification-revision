@@ -1,0 +1,81 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_15",
+        "r1_scenario_17",
+        "r1_scenario_18",
+        "r1_scenario_16",
+        "r1_scenario_14",
+        "r1_scenario_12",
+        "r1_scenario_1",
+        "r1_scenario_13",
+        "r1_scenario_5",
+        "r1_scenario_11"
+      ],
+      "reason": "Every rejected case either starts with an activity other than examination or places the examination later. The expert repeatedly states that the patient examination must be the first activity.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "examine patient"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_5",
+        "r1_scenario_12"
+      ],
+      "reason": "r1_scenario_5 has two X-rays but only one preceding risk check; the expert says the second X-ray lacks its own repeated check. r1_scenario_12 shows the same pattern. Each X-ray must have an intervening risk check since the previous X-ray, so the existing precedence must be strengthened.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_15"
+      ],
+      "reason": "The expert rejects a case in which surgery occurs before any X-ray, indicating that an X-ray must already have been performed before surgery.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1",
+        "r1_scenario_11"
+      ],
+      "reason": "The expert objects that casts applied at the end of these cases are never removed. Every cast application must eventually be followed by a cast removal.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1"
+      ],
+      "reason": "The expert also objects that the initial cast removals have no prior application. A cast may be removed only after it has been applied.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    }
+  ],
+  "sufficiency_reason": "No acceptable case has been shown yet. All round-1 scenarios were rejected for basic ordering or lifecycle errors, so the revised constraints still need to be tested against correct treatment sequences, especially examination first, repeated risk checks for repeated X-rays, cast application/removal, surgery after X-ray, and rehabilitation after surgery.",
+  "behavior_sufficiently_shown": false
+}

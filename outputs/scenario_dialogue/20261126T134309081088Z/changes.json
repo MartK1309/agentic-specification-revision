@@ -1,0 +1,83 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_31"
+    ],
+    "reason": "Scenario 31 is accepted and ends at Stop after the payment request with no Process payment at all. The global Existence(Process payment) forbids the legitimate stop branch, so it must be removed.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Process payment"
+    ],
+    "constraint": "Existence(Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_32"
+    ],
+    "reason": "Scenario 32 is accepted with a second Determine administrative expenses occurring after Send payment request; the expert states the later repeated determination needs no new payment request. NotResponse forbids exactly that, so remove it.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Send payment request",
+      "Determine administrative expenses"
+    ],
+    "constraint": "NotResponse(Send payment request, Determine administrative expenses)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_30"
+    ],
+    "reason": "Scenario 30 is accepted with Produce signed excerpt followed by Send excerpt and only later Archive; the expert says the relative order of sending and archiving is not fixed. ChainResponse forces Archive immediately, so relax to Response (eventual archiving).",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_56"
+    ],
+    "reason": "r2_scenario_56 is rejected because Archive occurs before the signed excerpt is produced: production requires archiving to follow later. Response(Produce, Archive) only forces an archive after production; it does not forbid a premature archive. Add Precedence so an Archive requires a prior Produce, mirroring the Response+Precedence pairing of the other stages.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "constraint": "Precedence(Produce signed excerpt, Archive)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_80"
+    ],
+    "reason": "r3_scenario_80 is accepted with an Archive before any Produce signed excerpt, and the expert says that early archive is not forbidden. Precedence(Produce, Archive) forbids exactly that. The r2_scenario_56 rejection was really a missing archive AFTER production, still enforced by Response(Produce, Archive), so r2_scenario_56 and r3_scenario_79 stay forbidden.",
+    "action": "remove",
+    "template": "Precedence",
+    "activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "constraint": "Precedence(Produce signed excerpt, Archive)",
+    "status": "applied"
+  }
+]

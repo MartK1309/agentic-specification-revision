@@ -1,0 +1,64 @@
+{
+  "round": 7,
+  "scenarios": [
+    "scenario_164",
+    "scenario_155",
+    "scenario_159",
+    "scenario_145",
+    "scenario_149"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "AtMost1(Create a candidate account)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "No change is justified. All five round-7 cases are acceptable and already allowed. The two contradicted earlier judgments cannot be reconciled: r3_scenario_58 (accepted) and r5_scenario_119 (rejected, reinforced by r5_102 and r4_88) are structurally identical at the tail (both end in an unevaluated registration), so no template can allow one and forbid the other; weakening AlternateResponse(Register, Enter evaluation) would re-open three rejected cases, so the later, repeated feedback is kept. r3_scenario_64's \"unacceptable\" label contradicts its own explanation (\"No requirement is violated\") and the many accepted cases with the same shape (r3_54, r5_121, r6_123), so it cannot justify forbidding them. Coverage is otherwise complete for every rule: Init/Existence/AtMost1(Create a candidate account) shown by r1_26/r1_1 and r3_76/r2_53; Precedence(upload score, eval) by r2_46/r3_70; Precedence(upload cert, enrol), Precedence(pre-enrol, enrol), AtMost1(enrol) by r2_47/r3_71/r3_79 vs r3_59; Pay/Admission precedences and ChainResponse(pay, pre-enrol) by r1_27/r2_50/r3_73/r3_74 vs r3_59/r4_98; AtMost1(pre-enrol) by r2_43/r3_77; NotResponse(admission, rejection) by r3_75; AlternatePrecedence for admission/rejection notifications by r3_81/r3_82 vs r4_103/r7_164; AlternatePrecedence/AlternateResponse(register, eval) by r3_54/r3_69/r7_145 vs r4_88/r5_102/r3_80. The remaining uncertainty is a conflict between expert verdicts, not missing behavior, so further scenario rounds would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r3_scenario_58",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    },
+    {
+      "feedback_id": "r3_scenario_64",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round",
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "judgment": "unacceptable",
+      "problem": "the current specification still allows this case"
+    }
+  ]
+}

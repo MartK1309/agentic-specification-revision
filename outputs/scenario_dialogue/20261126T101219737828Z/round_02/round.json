@@ -1,0 +1,117 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_51",
+    "scenario_49",
+    "scenario_44",
+    "scenario_54",
+    "scenario_43",
+    "scenario_32",
+    "scenario_45",
+    "scenario_38",
+    "scenario_46",
+    "scenario_40",
+    "scenario_47",
+    "scenario_48",
+    "scenario_52",
+    "scenario_50",
+    "scenario_42",
+    "scenario_53",
+    "scenario_36",
+    "scenario_34"
+  ],
+  "unacceptable": 13,
+  "disagreements": 2,
+  "rule_tests_shown": [
+    "scenario_42",
+    "scenario_43",
+    "scenario_44",
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50",
+    "scenario_51",
+    "scenario_52",
+    "scenario_53",
+    "scenario_54"
+  ],
+  "untested_rules_after": [
+    "NotResponse(end surgery, start surgery)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_42"
+      ],
+      "reason": "The expert accepted r2_scenario_42, where multimodal analgesia, nasogastric tube removal and early catheter removal occur between end surgery and early mobilization. The chain form is therefore too strict; early mobilization is required eventually after end surgery, not immediately.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+      "constraint": "Response(end surgery, early mobilization)",
+      "direction": "weaker"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_40",
+        "r2_scenario_51",
+        "r2_scenario_49",
+        "r2_scenario_43",
+        "r2_scenario_45",
+        "r2_scenario_46",
+        "r2_scenario_47",
+        "r2_scenario_48",
+        "r2_scenario_50"
+      ],
+      "reason": "These rejections repeatedly state that laparoscopy must be followed later by end surgery (r2_scenario_40 for that reason alone; r2_scenario_43 because end surgery preceded laparoscopy). The specification lacks this ordering requirement, which is why r2_scenario_40 is still allowed.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "laparoscopy",
+        "end surgery"
+      ],
+      "constraint": "Response(laparoscopy, end surgery)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "NotResponse(end surgery, start surgery)",
+    "Init(program admission)",
+    "Response(program admission, counseling)",
+    "Precedence(antibiotic prophylaxis, start surgery)",
+    "Precedence(counseling, start surgery)",
+    "Precedence(carbohydrate loading, start surgery)",
+    "Precedence(thromboprophylaxis, start surgery)",
+    "Response(start surgery, normovolemia)",
+    "Response(start surgery, ponv)",
+    "Response(start surgery, laparoscopy)",
+    "Response(end surgery, multimodal analgesia)",
+    "Response(end surgery, nasogastric tube removal)",
+    "Response(end surgery, early catheter removal)",
+    "Response(end surgery, early mobilization)",
+    "Response(laparoscopy, end surgery)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All 21 activities occur in shown cases, and every rule is pinned by feedback: the accepted cases r2_scenario_32/34/36/38/42 fix the orderings of the start prerequisites, the post-start responses and the post-end aftercare activities (several with intervening activities, separating them from chain forms), the rejected cases show each required ordering is necessary (r2_scenario_44/45/46/47/48/49/50/51/52/53/54), and after the two edits below no rule is left in a form contradicted by feedback. No remaining alternation/chain refinement is suggested by the expert, so extra rounds would add little.",
+  "contradicted_judgments": []
+}

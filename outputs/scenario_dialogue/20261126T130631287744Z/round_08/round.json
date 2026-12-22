@@ -1,0 +1,48 @@
+{
+  "round": 8,
+  "scenarios": [
+    "scenario_113",
+    "scenario_112"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "No change is justified: both latest cases (r8_scenario_113, r8_scenario_112) are already permitted by the current specification, so they confirm rather than refute it. Going rule by rule, each constraint has been separated from its stricter form by a shown case or has no stricter form: Init and AtMost1(account) via the rejected start-with-Upload (r1_11) and double-create (r1_12) against the accepted create-only case (r1_26); Precedence(Create, Register) vs ChainPrecedence by accepted r1_1; AlternatePrecedence(Register, Enter) vs ChainPrecedence by accepted r1_25/r6_87; Precedence(Upload score, Enter) vs ChainPrecedence by accepted r1_25; AlternatePrecedence(Enter, Admission) and AlternatePrecedence(Enter, Rejection) vs plain Precedence by rejected r1_15/r1_16 and vs ChainPrecedence by accepted r3_67/r2_38; NotResponse(Admission, Rejection) by rejected r1_17 against accepted r1_1/r8_113; Precedence(Admission, Pre-enrol) vs ChainPrecedence by accepted r3_67; ChainResponse(Pay, Pre-enrol) by rejected r1_19 (weaker Response too lax) and Precedence(Pay, Pre-enrol) by rejected r1_20; AtMost1(Pre-enrol) by rejected r1_21; Precedence(Pre-enrol, Enrol) vs ChainPrecedence by accepted r1_1; Precedence(Upload certificates, Enrol) by rejected r1_23; AtMost1(Enrol) by rejected r1_24; and AlternateResponse(Register, Enter) by the rejected r4_80/82/83, r2_33/48 against the accepted r4_77-81, separated from ChainResponse by accepted r1_25. The only open point is the standing conflict between accepted r2_scenario_53 and the identically shaped rejected r4_scenario_80/82/83; these traces are structurally indistinguishable, so an additional scenario cannot resolve it and I follow the later, repeated round-4 judgment. No further behavior is worth showing through new traces.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_53",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

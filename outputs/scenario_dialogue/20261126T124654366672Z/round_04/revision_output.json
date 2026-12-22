@@ -1,0 +1,19 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r4_scenario_92",
+        "r2_scenario_47"
+      ],
+      "reason": "r4_scenario_92 is rejected because 'once an admission notification has been received, no rejection notification may follow'; the current specification allows it. r2_scenario_47 (accepted) has a rejection before a later admission, so the restriction must be one-directional: rejection must not follow admission.",
+      "action": "add",
+      "template": "NotResponse",
+      "activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All current rules are separated from their stricter forms by accepted cases: r2_scenario_42, r4_scenario_77, r4_scenario_87 (precedence without chaining for account/registration, score/evaluation, registration/evaluation), r2_scenario_38 and r3_scenario_64/73 (admission before pre-enrol/enrol, certificates before enrol, pre-enrol before enrol without immediate succession), r2_scenario_38 (evaluation before admission with an intervening upload), r4_scenario_82 (rejection after evaluation without an intervening admission-free chain, and rejection without prior admission), r2_scenario_47 (repeated rounds and rejection-then-admission). Accepted cases with enrolment and pre-enrolment refute the Absence forms of the AtMost1 rules, Init has no stricter template, and ChainResponse(Pay, Pre-enrol) is already the strictest. The new NotResponse rule is anchored by the rejected r4_scenario_92 and the accepted r4_scenario_82, so no further behaviour seems worth showing.",
+  "behavior_sufficiently_shown": true
+}

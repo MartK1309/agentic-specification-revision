@@ -1,0 +1,49 @@
+{
+  "round": 8,
+  "scenarios": [
+    "scenario_122",
+    "scenario_121",
+    "scenario_120"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "Round-8 cases (r8_scenario_122, r8_scenario_121, r8_scenario_120) are all already permitted by the current specification (none listed as forbidden); they only demonstrate allowed repetitions (e-forms, payment requests, Process payment) and a trailing payment request, so no change is warranted. The flagged contradiction for r2_scenario_42 is not a reason to weaken the model: its own explanation says archiving must follow a produced excerpt and 'that required ordering is broken,' i.e., it is a rejection in substance, and it is contradicted by r3_scenario_44 and r3_scenario_64 (explicitly rejected for no archiving after production) and by r1_scenario_21. Weakening Response(Produce signed excerpt, Archive) would re-permit r3_scenario_44/64, and no simple template accepts r2_scenario_42 while still rejecting r3_scenario_44. Every rule is separated from its stricter forms by shown cases (Init/Choice/NotCoExistence by r1_scenario_13, r2_scenario_40, r1_scenario_14; Precedence(Send,FillInfo) vs ChainPrecedence by r7_scenario_114; Precedence(Send,Stop) vs ChainPrecedence by r6_scenario_103; Precedence(Determine,Send) vs ChainPrecedence by r8_scenario_122; Response(FillInfo,Process) vs Alternate/ChainResponse by r4_scenario_1; Precedence(FillInfo,Process) vs ChainPrecedence by r8_scenario_121; Process/Produce Response vs stricter by r1_scenario_9 and ChainPrecedence by r2_scenario_37; Produce/Send by r7_scenario_38 and r3_scenario_33; Produce/Archive vs stricter by r2_scenario_37). All nine activities appear across shown cases. No behavior remains worth showing, so further rounds would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_42",
+      "activities": [
+        "Fill in e-form",
+        "Determine administrative expenses",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Archive",
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

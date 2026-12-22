@@ -1,0 +1,30 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r5_scenario_32"
+      ],
+      "reason": "r5_scenario_32 accepts admission right after a registration because a later Enter evaluation phase exists. The real defect of r3_scenario_59 and r4_scenario_82 (registration with no later evaluation) stays forbidden by AlternateResponse(Register, Enter evaluation phase), so this adjacency rule is too strict.",
+      "action": "remove",
+      "template": "NotChainResponse",
+      "activities": [
+        "Register for selection round",
+        "Receive admission notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r5_scenario_85"
+      ],
+      "reason": "r5_scenario_85 is accepted although rejection immediately follows a registration, since a later Enter evaluation phase exists. r4_scenario_83 (registration followed by rejection with no later evaluation) stays forbidden by AlternateResponse(Register for selection round, Enter evaluation phase).",
+      "action": "remove",
+      "template": "NotChainResponse",
+      "activities": [
+        "Register for selection round",
+        "Receive rejection notification"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Every remaining rule has been probed by cases separating it from stricter forms: Init/AtMost1(account) by r1_scenario_11/r1_scenario_12; Precedence(account, Register) vs AlternatePrecedence by r1_scenario_27 (two rounds, one account); AlternatePrecedence(Register, evaluation) by r1_scenario_13; Precedence(score, evaluation) by r1_scenario_14 and r1_scenario_25; AlternatePrecedence(evaluation, admission/rejection) by r1_scenario_15/r1_scenario_16; NotResponse(admission, rejection) by r1_scenario_17; admission/payment before pre-enrolment by r1_scenario_18/r1_scenario_20, ChainResponse(pay, pre-enrol) by r1_scenario_19; AtMost1(pre-enrol/enrol) by r1_scenario_21/r1_scenario_24; pre-enrol and certificates before enrolment vs their chain variants by r1_scenario_1/r3_scenario_67; AlternateResponse(Register, evaluation) vs plain Response by r2_scenario_33 and r5_scenario_86. The only residual conflict, r2_scenario_53 versus r4_scenario_80/r4_scenario_82, is structurally unseparable (both end in an unevaluated registration) and the newer round-4 rejection governs; no new scenario can distinguish them. Removing the two adjacency rules resolves the round-5 contradictions, so further rounds would add little.",
+  "behavior_sufficiently_shown": true
+}

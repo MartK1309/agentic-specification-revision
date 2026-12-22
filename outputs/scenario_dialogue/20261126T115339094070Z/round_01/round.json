@@ -1,0 +1,182 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_21",
+    "scenario_23",
+    "scenario_10",
+    "scenario_22",
+    "scenario_24",
+    "scenario_16",
+    "scenario_11",
+    "scenario_12"
+  ],
+  "unacceptable": 8,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_22",
+    "scenario_23",
+    "scenario_24"
+  ],
+  "untested_rules_after": [
+    "Response(Pay subscription fee, Pre-enrol in the program)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_22"
+      ],
+      "reason": "The expert rejected a case that does not begin with account creation, so every case must start with Create a candidate account.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Create a candidate account"
+      ],
+      "constraint": "Init(Create a candidate account)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16"
+      ],
+      "reason": "The expert rejected a case creating the candidate account twice; the account may be created only once.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Create a candidate account"
+      ],
+      "constraint": "AtMost1(Create a candidate account)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21",
+        "r1_scenario_11",
+        "r1_scenario_12"
+      ],
+      "reason": "Feedback states entering the evaluation phase requires the admission test score to have been uploaded already.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ],
+      "constraint": "Precedence(Upload admission test score, Enter evaluation phase)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_10",
+        "r1_scenario_24"
+      ],
+      "reason": "Feedback states an admission notification may only be received after the evaluation phase has been entered.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "constraint": "Precedence(Enter evaluation phase, Receive admission notification)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_10",
+        "r1_scenario_24"
+      ],
+      "reason": "Feedback states a rejection notification also requires a preceding evaluation phase.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "constraint": "Precedence(Enter evaluation phase, Receive rejection notification)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_22"
+      ],
+      "reason": "Feedback states pre-enrolment is not possible without a prior admission notification.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Receive admission notification",
+        "Pre-enrol in the program"
+      ],
+      "constraint": "Precedence(Receive admission notification, Pre-enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_22"
+      ],
+      "reason": "Feedback states pre-enrolment requires the subscription fee to have been paid beforehand.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "constraint": "Precedence(Pay subscription fee, Pre-enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_11",
+        "r1_scenario_12"
+      ],
+      "reason": "Feedback states enrolment requires a prior pre-enrolment in the program.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "constraint": "Precedence(Pre-enrol in the program, Enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_10",
+        "r1_scenario_24"
+      ],
+      "reason": "Feedback says rejection is not allowed once an admission notification has been received, i.e. it must not occur anywhere afterwards, not merely not immediately after; this strengthens the existing rule on the same activities.",
+      "action": "change",
+      "current_template": "NotChainResponse",
+      "current_activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ],
+      "new_template": "NotResponse",
+      "new_activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ],
+      "replaced_constraint": "NotChainResponse(Receive admission notification, Receive rejection notification)",
+      "constraint": "NotResponse(Receive admission notification, Receive rejection notification)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Response(Pay subscription fee, Pre-enrol in the program)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "NotResponse(Receive admission notification, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Only rejected cases have been shown so far. No accepted case demonstrates the intended order (test score before evaluation, evaluation before notifications, payment/admission before pre-enrolment, pre-enrolment before enrolment), so it is not yet established that the newly added Precedence rules and the Init/AtMost1 rules match the domain without forbidding valid behavior. Positive examples, including a rejection-only path and a repetition/omission variant, are still worth showing.",
+  "contradicted_judgments": []
+}

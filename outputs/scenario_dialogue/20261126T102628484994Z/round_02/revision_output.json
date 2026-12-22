@@ -1,0 +1,30 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_53"
+      ],
+      "reason": "Accepted case 53 re-registers after an evaluation and then ends; requiring every registration to be eventually followed by an evaluation wrongly forbids that trailing registration, so Response must be removed rather than kept.",
+      "action": "remove",
+      "template": "Response",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_33"
+      ],
+      "reason": "Rejected case 33 registers twice back-to-back with no evaluation in between; every registration must be followed by an evaluation before registering again, so an immediate consecutive registration must be forbidden.",
+      "action": "add",
+      "template": "NotChainResponse",
+      "activities": [
+        "Register for selection round",
+        "Register for selection round"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All ten activities and the key orderings (repeated registrations, repeated evaluations/notifications, payment-then-pre-enrol adjacency, certificate uploads, rejection-before-admission, omitted activities) have already been shown and judged in rounds 1-2. The one behaviour still not captured in the specification - a re-registration whose gap contains a non-evaluation activity (scenario 48) versus one containing an evaluation (accepted scenario 53) - cannot be distinguished by any template in the available set (AlternateResponse would re-forbid the accepted trailing registration of 53, and AlternatePrecedence would wrongly require an evaluation before the first registration). Additional generated scenarios cannot separate these cases, so further rounds would add little; the residual gap is one of template expressiveness, not of scenario coverage.",
+  "behavior_sufficiently_shown": true
+}

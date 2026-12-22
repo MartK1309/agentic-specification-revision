@@ -1,0 +1,47 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_25"
+      ],
+      "reason": "Expert accepts a case containing only 'Create a candidate account', so registration is not mandatory and the existence requirement is too strict.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Register for selection round"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_26"
+      ],
+      "reason": "Expert accepts two register/evaluate cycles, so a registration may occur after an evaluation; the not-response rule wrongly forbids multiple rounds.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Enter evaluation phase",
+        "Register for selection round"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_24",
+        "r1_scenario_26"
+      ],
+      "reason": "Scenario 24 has a score upload between registration and evaluation yet is acceptable, and scenario 26 says each registration is followed by evaluation; only eventual, not immediate, following is required, so weaken to Response.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "The revised, weaker rules now permit new behaviors not yet exhibited by the shown cases (e.g. a registration with no following evaluation, or multiple register/evaluate cycles combined with admission/rejection notifications). These need to be shown to the expert before the behavior can be considered fully covered. All rejected cases remain forbidden by the untouched constraints.",
+  "behavior_sufficiently_shown": false
+}

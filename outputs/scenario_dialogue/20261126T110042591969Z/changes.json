@@ -1,0 +1,76 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_25"
+    ],
+    "reason": "Expert accepts a case containing only 'Create a candidate account', so registration is not mandatory and the existence requirement is too strict.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Register for selection round"
+    ],
+    "constraint": "Existence(Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_26"
+    ],
+    "reason": "Expert accepts two register/evaluate cycles, so a registration may occur after an evaluation; the not-response rule wrongly forbids multiple rounds.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Enter evaluation phase",
+      "Register for selection round"
+    ],
+    "constraint": "NotResponse(Enter evaluation phase, Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_24",
+      "r1_scenario_26"
+    ],
+    "reason": "Scenario 24 has a score upload between registration and evaluation yet is acceptable, and scenario 26 says each registration is followed by evaluation; only eventual, not immediate, following is required, so weaken to Response.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "ChainResponse(Register for selection round, Enter evaluation phase)",
+    "constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_38"
+    ],
+    "reason": "Expert rejects a case where a registration is followed by a second registration before any evaluation, stating each registration must be followed by an evaluation before registering again. Response still allows that rejected case; AlternateResponse forbids it while keeping r1_scenario_24 and r2_scenario_27 acceptable.",
+    "action": "change",
+    "current_template": "Response",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "AlternateResponse",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "direction": "stricter",
+    "status": "applied"
+  }
+]

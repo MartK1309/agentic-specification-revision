@@ -1,0 +1,43 @@
+{
+  "round": 6,
+  "scenarios": [
+    "scenario_123",
+    "scenario_126",
+    "scenario_122",
+    "scenario_124",
+    "scenario_121",
+    "scenario_125",
+    "scenario_117"
+  ],
+  "unacceptable": 2,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_126",
+    "scenario_117"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "NotResponse(Stop, Send payment request)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All latest acceptable cases (r6_123, r6_122, r6_124, r6_121, r6_125) already satisfy every current rule, and both rejected cases are already forbidden: r6_scenario_126 by Precedence(Send payment request, Stop) and r6_scenario_117 by NotResponse(Stop, Send payment request). The extra e-form after Stop in r6_117 cannot justify a blanket after-Stop ban because accepted r5_scenario_107 allows repeated Stop, and no accepted case tests e-form alone after Stop. No changed constraint is warranted. Each rule is separated from its stricter forms by shown cases: r6_123 separates RespondedExistence from Response; r2_39 separates Precedence(Determine,Send) from chain/alternate; r6_124 separates both Response(Produce,*) rules from alternate; r4_79 separates Precedence(Process,Produce) from Alternate; r4_84 separates Response and Precedence on Fill(Process) from alternate/chain; r4_89 separates Response(Process,Produce) and Precedence(Fill,Process) from alternate/chain; r5_107 separates Precedence(Send,Stop) from chain; r6_123/r4_92 separate Precedence(Produce,Send) from chain/alternate. Existence, Init, Choice, NotCoExistence and NotResponse have no stricter template form. Behavior is sufficiently illustrated.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,171 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_26",
+        "r1_scenario_1",
+        "r1_scenario_11"
+      ],
+      "reason": "Several rejected cases begin with something other than account creation (r1_scenario_16 starts with the evaluation phase, r1_scenario_26 contains only pre-enrolment, r1_scenario_1 and r1_scenario_11 start with notifications). Add a case-start requirement.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Create a candidate account"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_1"
+      ],
+      "reason": "Expert: the evaluation has no prior uploaded test score (r1_scenario_16) and evaluation occurs before the test score is uploaded (r1_scenario_1). Entering evaluation requires the score to be uploaded beforehand.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16"
+      ],
+      "reason": "Expert: the second registration occurs without an intervening evaluation phase. Each registration must be followed by an evaluation phase before another registration may happen.",
+      "action": "add",
+      "template": "AlternateResponse",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1"
+      ],
+      "reason": "Expert: registration occurs without a prior account. Registering for a selection round requires the candidate account to exist already.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Create a candidate account",
+        "Register for selection round"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_6",
+        "r1_scenario_26"
+      ],
+      "reason": "Expert: pre-enrolment occurs without the required prior admission notification in all three cases. Admission notification must precede pre-enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Receive admission notification",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_6",
+        "r1_scenario_26"
+      ],
+      "reason": "Expert: pre-enrolment occurs without a prior subscription-fee payment. The fee must be paid before pre-enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_6"
+      ],
+      "reason": "Expert: the fee payment is not directly followed by pre-enrolment (in r1_scenario_6 certificate uploading intervenes, in r1_scenario_27 nothing follows). The current Response is too weak; pre-enrolment must immediately follow payment.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "new_template": "ChainResponse",
+      "new_activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28",
+        "r1_scenario_11",
+        "r1_scenario_1"
+      ],
+      "reason": "Expert: admission notifications occur without any preceding evaluation phase in these cases. Entering the evaluation phase must precede an admission notification.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "Expert: both notifications occur without any preceding evaluation phase, including the rejection notification. Entering the evaluation phase must precede a rejection notification.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28",
+        "r1_scenario_11"
+      ],
+      "reason": "Expert: a rejection notification following an admission notification is not allowed in general (r1_scenario_11 has uploading certificates in between), so the current NotChainResponse is too weak; no rejection may occur after an admission notification.",
+      "action": "change",
+      "current_template": "NotChainResponse",
+      "current_activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ],
+      "new_template": "NotResponse",
+      "new_activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1"
+      ],
+      "reason": "Expert: enrolment lacks prior pre-enrolment. Pre-enrolment must precede enrolment in the program.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1"
+      ],
+      "reason": "Expert: enrolment lacks prior uploaded certificates. Certificates must be uploaded before enrolment in the program.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload certificates",
+        "Enrol in the program"
+      ]
+    }
+  ],
+  "sufficiency_reason": "No accepted case yet demonstrates the positive admission workflow. r1_scenario_21 (account creation only) is the sole accepted case and it contains no registration, evaluation, notification, payment, pre-enrolment or enrolment, so the newly added rules \u2014 evaluation only after the test score, admission/rejection only after evaluation, immediate pre-enrolment after payment, pre-enrolment only after admission notification and payment, and enrolment only after pre-enrolment and certificates \u2014 have not been separated from their stricter forms by any acceptable case. Further rounds are needed.",
+  "behavior_sufficiently_shown": false
+}

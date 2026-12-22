@@ -1,0 +1,307 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_29",
+      "r1_scenario_28",
+      "r1_scenario_17",
+      "r1_scenario_2",
+      "r1_scenario_21",
+      "r1_scenario_9"
+    ],
+    "reason": "Multiple cases were rejected for not starting with program admission; every case must begin with it.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "Init(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_30",
+      "r1_scenario_26",
+      "r1_scenario_2"
+    ],
+    "reason": "Every admission (including repeated ones) must be followed by counseling, not just once overall.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "replaced_constraint": "RespondedExistence(program admission, counseling)",
+    "constraint": "Response(program admission, counseling)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_30"
+    ],
+    "reason": "Repeating program admission is explicitly allowed as long as each admission is followed by counseling, so the at-most-once rule is wrong.",
+    "action": "remove",
+    "template": "AtMost1",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "AtMost1(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_2",
+      "r1_scenario_11"
+    ],
+    "reason": "Antibiotic prophylaxis must occur before start surgery, not merely occur somewhere in the case.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "start surgery",
+      "antibiotic prophylaxis"
+    ],
+    "new_template": "Precedence",
+    "new_activities": [
+      "antibiotic prophylaxis",
+      "start surgery"
+    ],
+    "replaced_constraint": "RespondedExistence(start surgery, antibiotic prophylaxis)",
+    "constraint": "Precedence(antibiotic prophylaxis, start surgery)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_2",
+      "r1_scenario_11"
+    ],
+    "reason": "Counseling must have occurred before start surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "counseling",
+      "start surgery"
+    ],
+    "constraint": "Precedence(counseling, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_11"
+    ],
+    "reason": "Carbohydrate loading must have occurred before start surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "carbohydrate loading",
+      "start surgery"
+    ],
+    "constraint": "Precedence(carbohydrate loading, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_11"
+    ],
+    "reason": "Thromboprophylaxis must have occurred before start surgery.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "thromboprophylaxis",
+      "start surgery"
+    ],
+    "constraint": "Precedence(thromboprophylaxis, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_2",
+      "r1_scenario_11"
+    ],
+    "reason": "Normovolemia must follow start surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "normovolemia"
+    ],
+    "constraint": "Response(start surgery, normovolemia)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_2",
+      "r1_scenario_11"
+    ],
+    "reason": "PONV prophylaxis must follow start surgery.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "ponv"
+    ],
+    "constraint": "Response(start surgery, ponv)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27",
+      "r1_scenario_2",
+      "r1_scenario_11"
+    ],
+    "reason": "Laparoscopy must follow start surgery (cases where it preceded or was absent were rejected).",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "laparoscopy"
+    ],
+    "constraint": "Response(start surgery, laparoscopy)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_17",
+      "r1_scenario_11"
+    ],
+    "reason": "Multimodal analgesia must occur after end surgery, not merely somewhere in the case.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "replaced_constraint": "RespondedExistence(end surgery, multimodal analgesia)",
+    "constraint": "Response(end surgery, multimodal analgesia)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_29",
+      "r1_scenario_28",
+      "r1_scenario_17",
+      "r1_scenario_9",
+      "r1_scenario_21",
+      "r1_scenario_11"
+    ],
+    "reason": "Nasogastric tube removal must occur after end surgery; cases with it absent or only before end surgery were rejected.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "nasogastric tube removal"
+    ],
+    "constraint": "Response(end surgery, nasogastric tube removal)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_29",
+      "r1_scenario_28",
+      "r1_scenario_17",
+      "r1_scenario_9",
+      "r1_scenario_21",
+      "r1_scenario_11"
+    ],
+    "reason": "Early catheter removal must occur after end surgery; cases with it absent or only before end surgery were rejected.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "early catheter removal"
+    ],
+    "constraint": "Response(end surgery, early catheter removal)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_42"
+    ],
+    "reason": "The expert accepted r2_scenario_42, where multimodal analgesia, nasogastric tube removal and early catheter removal occur between end surgery and early mobilization. The chain form is therefore too strict; early mobilization is required eventually after end surgery, not immediately.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+    "constraint": "Response(end surgery, early mobilization)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_40",
+      "r2_scenario_51",
+      "r2_scenario_49",
+      "r2_scenario_43",
+      "r2_scenario_45",
+      "r2_scenario_46",
+      "r2_scenario_47",
+      "r2_scenario_48",
+      "r2_scenario_50"
+    ],
+    "reason": "These rejections repeatedly state that laparoscopy must be followed later by end surgery (r2_scenario_40 for that reason alone; r2_scenario_43 because end surgery preceded laparoscopy). The specification lacks this ordering requirement, which is why r2_scenario_40 is still allowed.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "laparoscopy",
+      "end surgery"
+    ],
+    "constraint": "Response(laparoscopy, end surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_80"
+    ],
+    "reason": "r3_scenario_80 was accepted and places end surgery before a later start surgery, with both ends fully followed up. NotResponse(end surgery, start surgery) forbids exactly that ordering, so it is too strict and must be removed. r3_scenario_75 (accepted) also has end surgery with no start, so end surgery is not tied to start surgery.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "end surgery",
+      "start surgery"
+    ],
+    "constraint": "NotResponse(end surgery, start surgery)",
+    "status": "applied"
+  }
+]

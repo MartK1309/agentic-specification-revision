@@ -1,0 +1,27 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_45",
+        "r2_scenario_64",
+        "r2_scenario_56",
+        "r2_scenario_32",
+        "r2_scenario_61"
+      ],
+      "reason": "r2_scenario_45 is rejected but the current Response allows it: a second registration precedes the first evaluation. r2_scenario_64 confirms a registration needs a later evaluation, and accepted r2_scenario_56/32/61 show an evaluation between consecutive registrations. ChainResponse stays too strict per accepted r1_scenario_27.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternateResponse",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Each rule has been separated from its stricter form by shown cases: Init (r1_scenario_13), AtMost1 account (r1_scenario_14), AlternatePrecedence Register\u2192Evaluation (r1_scenario_15 vs r1_scenario_27), Precedence Upload score\u2192Evaluation (r1_scenario_16 vs r1_scenario_29), AlternatePrecedence Evaluation\u2192Admission/Rejection (r1_scenario_17/18 with r2_scenario_40 and r1_scenario_6 ruling out chain forms), NotResponse Admission\u2192Rejection (r1_scenario_19), Precedence Admission\u2192Pre-enrol (r1_scenario_20), ChainResponse Pay\u2192Pre-enrol (r1_scenario_21), Precedence Pay\u2192Pre-enrol (r1_scenario_22), AtMost1 Pre-enrol (r1_scenario_23), Precedence Pre-enrol\u2192Enrol (r1_scenario_24), Precedence Upload certificates\u2192Enrol (r1_scenario_25), AtMost1 Enrol (r1_scenario_26); the revised AlternateResponse(Register\u2192Evaluation) is separated from Response by r2_scenario_45/r2_scenario_64 and from ChainResponse by r1_scenario_27.",
+  "behavior_sufficiently_shown": true
+}

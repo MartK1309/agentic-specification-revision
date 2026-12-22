@@ -1,0 +1,499 @@
+{
+  "stop_reason": "all_judgments_agree_all_rules_tested_and_analyst_sufficient",
+  "completed_rounds": 5,
+  "rounds": [
+    {
+      "round": 1,
+      "scenarios": [
+        "scenario_25",
+        "scenario_27",
+        "scenario_28",
+        "scenario_26",
+        "scenario_24",
+        "scenario_14",
+        "scenario_1",
+        "scenario_22",
+        "scenario_4",
+        "scenario_9"
+      ],
+      "unacceptable": 10,
+      "disagreements": 5,
+      "rule_tests_shown": [
+        "scenario_24",
+        "scenario_25",
+        "scenario_26",
+        "scenario_27",
+        "scenario_28"
+      ],
+      "untested_rules_after": [
+        "ChainResponse(Produce signed excerpt, Archive)",
+        "Existence(Process payment)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "NotCoExistence(Stop, Fill in payment information)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r1_scenario_28",
+            "r1_scenario_26",
+            "r1_scenario_24",
+            "r1_scenario_1",
+            "r1_scenario_22"
+          ],
+          "reason": "These cases were rejected for not beginning with the e-form; a case must start with Fill in e-form.",
+          "action": "add",
+          "template": "Init",
+          "activities": [
+            "Fill in e-form"
+          ],
+          "constraint": "Init(Fill in e-form)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_27",
+            "r1_scenario_25",
+            "r1_scenario_4",
+            "r1_scenario_9",
+            "r1_scenario_14",
+            "r1_scenario_26"
+          ],
+          "reason": "Rejected whenever the e-form is followed by neither payment information nor a stop; one of the two must occur.",
+          "action": "add",
+          "template": "Choice",
+          "activities": [
+            "Fill in payment information",
+            "Stop"
+          ],
+          "constraint": "Choice(Fill in payment information, Stop)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_1"
+          ],
+          "reason": "Feedback states stopping and providing payment information are mutually exclusive.",
+          "action": "add",
+          "template": "NotCoExistence",
+          "activities": [
+            "Stop",
+            "Fill in payment information"
+          ],
+          "constraint": "NotCoExistence(Stop, Fill in payment information)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_1"
+          ],
+          "reason": "Providing payment information without a prior payment request is flagged; payment info requires a sent request before it.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Send payment request",
+            "Fill in payment information"
+          ],
+          "constraint": "Precedence(Send payment request, Fill in payment information)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_1"
+          ],
+          "reason": "Stopping without a prior payment request is flagged; stopping requires a sent request before it.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Send payment request",
+            "Stop"
+          ],
+          "constraint": "Precedence(Send payment request, Stop)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_25",
+            "r1_scenario_28"
+          ],
+          "reason": "Payment request sent before administrative expenses are determined is rejected; expenses must come first.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "constraint": "Precedence(Determine administrative expenses, Send payment request)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_25",
+            "r1_scenario_28",
+            "r1_scenario_26",
+            "r1_scenario_14",
+            "r1_scenario_22",
+            "r1_scenario_4",
+            "r1_scenario_9"
+          ],
+          "reason": "Payment processed with no prior payment information is repeatedly rejected; payment info must precede processing.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "constraint": "Precedence(Fill in payment information, Process payment)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_26"
+          ],
+          "reason": "A signed excerpt produced with no prior payment processing is rejected; processing must come first.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Process payment",
+            "Produce signed excerpt"
+          ],
+          "constraint": "Precedence(Process payment, Produce signed excerpt)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_25",
+            "r1_scenario_24",
+            "r1_scenario_4"
+          ],
+          "reason": "Payment processed with no later production of a signed excerpt is rejected; each processing needs a subsequent signed excerpt.",
+          "action": "add",
+          "template": "Response",
+          "activities": [
+            "Process payment",
+            "Produce signed excerpt"
+          ],
+          "constraint": "Response(Process payment, Produce signed excerpt)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_22",
+            "r1_scenario_1"
+          ],
+          "reason": "An excerpt sent before any signed excerpt is produced is flagged; sending requires a prior produced signed excerpt.",
+          "action": "add",
+          "template": "Precedence",
+          "activities": [
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "constraint": "Precedence(Produce signed excerpt, Send excerpt)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_14"
+          ],
+          "reason": "Produced signed excerpts with no sending following them are rejected; each produced signed excerpt must be followed by sending.",
+          "action": "add",
+          "template": "Response",
+          "activities": [
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "constraint": "Response(Produce signed excerpt, Send excerpt)"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Send payment request, Determine administrative expenses)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "ChainResponse(Produce signed excerpt, Archive)",
+        "Existence(Process payment)",
+        "NotResponse(Send payment request, Determine administrative expenses)",
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Stop, Fill in payment information)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "Every one of the ten round-1 cases was rejected, so no acceptable exemplar has been shown and the behavior is clearly not yet validated. In particular, the alternative Stop branch (stopping the payment procedure instead of providing payment information), the correct treatment of Send excerpt and Archive in a valid case, and whether Process payment is truly required in every case remain untested. New scenarios are needed to separate the current rules from stricter/weaker forms.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 2,
+      "scenarios": [
+        "scenario_52",
+        "scenario_51",
+        "scenario_47",
+        "scenario_53",
+        "scenario_46",
+        "scenario_34",
+        "scenario_48",
+        "scenario_44",
+        "scenario_49",
+        "scenario_33",
+        "scenario_50",
+        "scenario_29",
+        "scenario_45",
+        "scenario_54",
+        "scenario_55",
+        "scenario_41"
+      ],
+      "unacceptable": 11,
+      "disagreements": 4,
+      "rule_tests_shown": [
+        "scenario_45",
+        "scenario_46",
+        "scenario_47",
+        "scenario_48",
+        "scenario_49",
+        "scenario_50",
+        "scenario_51",
+        "scenario_52",
+        "scenario_53",
+        "scenario_54",
+        "scenario_55"
+      ],
+      "untested_rules_after": [
+        "Existence(Process payment)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Produce signed excerpt, Archive)",
+        "Response(Fill in payment information, Process payment)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r2_scenario_47"
+          ],
+          "reason": "Expert accepted a case where administrative expenses are determined again after the payment request; a request must not forbid a later determination.",
+          "action": "remove",
+          "template": "NotResponse",
+          "activities": [
+            "Send payment request",
+            "Determine administrative expenses"
+          ],
+          "constraint": "NotResponse(Send payment request, Determine administrative expenses)"
+        },
+        {
+          "feedback_ids": [
+            "r2_scenario_45"
+          ],
+          "reason": "Expert accepted sending the excerpt before archiving; archiving must eventually follow production, not immediately.",
+          "action": "change",
+          "current_template": "ChainResponse",
+          "current_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "new_template": "Response",
+          "new_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+          "constraint": "Response(Produce signed excerpt, Archive)",
+          "direction": "weaker"
+        },
+        {
+          "feedback_ids": [
+            "r2_scenario_46",
+            "r2_scenario_33",
+            "r2_scenario_29"
+          ],
+          "reason": "Rejected whenever a Fill in payment information entry has no later processing (earlier processing cannot serve it); each entry must be followed by payment processing.",
+          "action": "add",
+          "template": "Response",
+          "activities": [
+            "Fill in payment information",
+            "Process payment"
+          ],
+          "constraint": "Response(Fill in payment information, Process payment)"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Send payment request, Determine administrative expenses)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "Existence(Process payment)",
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Stop, Fill in payment information)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)",
+        "Response(Fill in payment information, Process payment)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "The Stop branch has so far appeared only in rejected cases; accepted examples exercising Stop cleanly, plus confirmation of the newly added/weakened ordering rules (Fill in payment information\u2192Process payment, and the relaxed Produce\u2192Archive ordering), are still worth showing.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 3,
+      "scenarios": [
+        "scenario_59",
+        "scenario_71",
+        "scenario_72",
+        "scenario_56",
+        "scenario_74",
+        "scenario_68",
+        "scenario_73",
+        "scenario_62",
+        "scenario_65"
+      ],
+      "unacceptable": 3,
+      "disagreements": 1,
+      "rule_tests_shown": [
+        "scenario_71",
+        "scenario_72",
+        "scenario_73",
+        "scenario_74"
+      ],
+      "untested_rules_after": [
+        "Choice(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Stop)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r3_scenario_71"
+          ],
+          "reason": "The expert accepted a case ending in Stop with no payment processing, so unconditional Existence(Process payment) is too strict. Choice(Fill in payment information, Stop) plus Response(Fill in payment information, Process payment) still force processing on the payment-info path.",
+          "action": "remove",
+          "template": "Existence",
+          "activities": [
+            "Process payment"
+          ],
+          "constraint": "Existence(Process payment)"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Send payment request, Determine administrative expenses)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Stop, Fill in payment information)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)",
+        "Response(Fill in payment information, Process payment)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "Several Precedence rules are never separated from their stricter chain/alternate forms: in all accepted cases the expense determination immediately precedes the payment request, the payment request immediately precedes payment info or Stop, and Produce immediately follows Process (only Produce->Send is separated, by scenario 68). So ChainPrecedence for Determine->request, request->Fill info, request->Stop and Process->Produce is not ruled out. The newly permitted Stop path also deserves variants.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 4,
+      "scenarios": [
+        "scenario_78",
+        "scenario_80",
+        "scenario_79",
+        "scenario_75",
+        "scenario_77",
+        "scenario_76"
+      ],
+      "unacceptable": 1,
+      "disagreements": 0,
+      "rule_tests_shown": [
+        "scenario_80"
+      ],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Send payment request, Determine administrative expenses)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Stop, Fill in payment information)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)",
+        "Response(Fill in payment information, Process payment)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "All round-4 cases are consistent with the current specification: the five accepted cases (r4_78/79/75/77/76) satisfy every rule, and r4_scenario_80 is already correctly forbidden by Precedence(Send payment request, Stop) because its Stop precedes any sent request. Since no feedback justifies a change, the specification is left unchanged. Behavior is not yet fully shown, however: for every rule the accepted cases separate the weaker form from its stricter Chain/Alternate form (repetitions in r3_59, r2_41, r2_45, r3_68, r4_75/76/77 do this), except Precedence(Determine administrative expenses, Send payment request). In all accepted cases the payment request immediately follows an expense determination, so that rule has not been distinguished from ChainPrecedence(Determine administrative expenses, Send payment request). A scenario such as Fill in e-form, Determine administrative expenses, [another activity], Send payment request would settle whether the request must immediately follow the determination, so further rounds would still add value.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 5,
+      "scenarios": [
+        "scenario_81",
+        "scenario_39",
+        "scenario_93",
+        "scenario_88",
+        "scenario_98"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Existence(Fill in e-form)",
+        "RespondedExistence(Send payment request, Determine administrative expenses)",
+        "RespondedExistence(Produce signed excerpt, Archive)",
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Stop, Fill in payment information)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)",
+        "Response(Fill in payment information, Process payment)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "All round-5 cases were accepted and no earlier judgment is contradicted, so no edit is justified; accepted repetitions confirm the current permissive forms rather than requiring stricter ones. For every rule, a shown accepted case separates it from its stricter form (e.g. r4_scenario_79 for RespondedExistence(Send payment request, Determine administrative expenses) vs Response; r5_scenario_81 and r4_scenario_75/r5_scenario_98 for Choice; r5_scenario_81, r4_scenario_76, r2_scenario_34, r5_scenario_39, r5_scenario_93, r3_scenario_68, r3_scenario_59 for the various Precedence and Response rules vs their Chain/Alternate forms), and for Existence(Fill in e-form), Init(Fill in e-form) and NotCoExistence(Stop, Fill in payment information) no stricter template applies. Behaviors rejected earlier (production before processing, stop before request, send before production, processing before information, entries without later processing, archiving before production) are still forbidden by the current rules, so the accepted repetition cases do not leave a rejected behavior unconstrained.",
+      "contradicted_judgments": []
+    }
+  ],
+  "distinct_scenarios_shown": 46,
+  "runtime_seconds": 1518.0,
+  "usage_totals": {
+    "input_tokens": 235064,
+    "output_tokens": 137813,
+    "requests": 24
+  },
+  "tokens_spent": 356212,
+  "token_limit": 2000000,
+  "estimated_dollars_at_peak_rates": 0.2359
+}

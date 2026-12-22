@@ -1,0 +1,170 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_60",
+    "scenario_46",
+    "scenario_57",
+    "scenario_63",
+    "scenario_61",
+    "scenario_58",
+    "scenario_59",
+    "scenario_51",
+    "scenario_41",
+    "scenario_56",
+    "scenario_62",
+    "scenario_36",
+    "scenario_31",
+    "scenario_64"
+  ],
+  "unacceptable": 11,
+  "disagreements": 6,
+  "rule_tests_shown": [
+    "scenario_56",
+    "scenario_57",
+    "scenario_58",
+    "scenario_59",
+    "scenario_60",
+    "scenario_61",
+    "scenario_62",
+    "scenario_63",
+    "scenario_64"
+  ],
+  "untested_rules_after": [
+    "Existence(Process payment)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Produce signed excerpt, Send excerpt)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r2_scenario_56"
+      ],
+      "reason": "Accepted case 56 sends the payment request without ever determining administrative expenses, so requiring Determine whenever Send occurs is too strict. Determine remains optional; the existing NotResponse rule still blocks determining expenses after a request.",
+      "action": "remove",
+      "template": "RespondedExistence",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ],
+      "constraint": "RespondedExistence(Send payment request, Determine administrative expenses)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_57"
+      ],
+      "reason": "Accepted case 57 has Send excerpt between Produce signed excerpt and Archive, so immediate archiving is too strict. Archive must still follow production, but Response captures this while allowing intervening activities.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+      "constraint": "Response(Produce signed excerpt, Archive)",
+      "direction": "weaker"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_46"
+      ],
+      "reason": "Expert states providing payment information and stopping the payment procedure are mutually exclusive; case 46 containing both must be rejected. Combined with the existing Choice, this forces exactly one of the two.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ],
+      "constraint": "NotCoExistence(Fill in payment information, Stop)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_51",
+        "r2_scenario_41",
+        "r2_scenario_36"
+      ],
+      "reason": "These rejected cases fill in payment information before any payment request is sent, and the expert states providing payment information requires a prior payment request. Accepted cases 1, 56 and 31 send the request before the information.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ],
+      "constraint": "Precedence(Send payment request, Fill in payment information)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_58"
+      ],
+      "reason": "Rejected case 58 fills in payment information but never processes payment; the expert states providing payment information requires payment to be processed later. Accepted cases always process payment after the information.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ],
+      "constraint": "Response(Fill in payment information, Process payment)"
+    },
+    {
+      "feedback_ids": [
+        "r2_scenario_64"
+      ],
+      "reason": "Rejected case 64 sends the excerpt before producing a signed excerpt; the expert states an excerpt can only be sent after a signed excerpt has been produced. The existing Response rule keeps the later-send requirement.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Send excerpt)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "RespondedExistence(Produce signed excerpt, Archive)",
+    "Existence(Process payment)",
+    "NotResponse(Send payment request, Determine administrative expenses)",
+    "Init(Fill in e-form)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Choice(Fill in payment information, Stop)",
+    "Response(Produce signed excerpt, Archive)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Produce signed excerpt, Send excerpt)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet. The Stop activity appears only in the rejected case 46; no accepted case demonstrates the legitimate stop branch (e.g. stopping the payment procedure without providing payment information). It is also unverified whether a stop-only path must still process payment or produce an excerpt. Further scenarios exploring the Stop path and its interaction with the payment/excerpt flow are worth showing.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_57",
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Send excerpt",
+        "Archive"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

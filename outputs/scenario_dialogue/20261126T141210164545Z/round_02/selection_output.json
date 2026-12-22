@@ -1,0 +1,10 @@
+{
+  "explanation": "Earlier accepted cases already separate some stricter alternatives: r2_scenario_31 and r2_scenario_41 accepted repeated processing/production without one-to-one alternation; r2_scenario_36 accepted two payment-information entries after one payment request; r2_scenario_57 accepted sending before archiving; and r2_scenario_46 accepted an extra send. The selected set therefore focuses on stricter forms not yet clearly separated. scenario_67 and scenario_68 test RespondedExistence(Produce signed excerpt, Archive) against stricter Response(Produce signed excerpt, Archive): each has a second signed excerpt followed by Send excerpt but no later Archive, with scenario_67 reusing the earlier Process payment and scenario_68 having a new Process payment. scenario_76 tests RespondedExistence(Send payment request, Determine administrative expenses) plus NotResponse against stricter AlternatePrecedence(Determine administrative expenses, Send payment request): one determination precedes two payment requests; it also exposes Archive before Produce signed excerpt. scenario_77 tests Precedence(Fill in payment information, Process payment) against stricter Response(Fill in payment information, Process payment): a trailing payment-information entry follows a complete payment/excerpt cycle. scenario_82 tests Response(Process payment, Produce signed excerpt) against stricter ChainResponse(Process payment, Produce signed excerpt): an extra Send payment request occurs between processing and excerpt production. The Stop-focused request returned no scenarios because the current rules jointly make Stop impossible; this is a coverage limitation, and no specification revision is made here.",
+  "scenario_ids": [
+    "scenario_67",
+    "scenario_68",
+    "scenario_76",
+    "scenario_77",
+    "scenario_82"
+  ]
+}

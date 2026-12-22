@@ -1,0 +1,53 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27"
+    ],
+    "reason": "The expert accepts a case with the order Produce signed excerpt -> Send excerpt -> Archive and states that the order between archiving and sending is not fixed, only that both follow production. The immediate-succession requirement is too strict; a plain response keeps the accepted behaviour of cases 1, 4, 7, 8, 12 while admitting case 27.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Produce signed excerpt",
+      "Archive"
+    ],
+    "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+    "constraint": "Response(Produce signed excerpt, Archive)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_28"
+    ],
+    "reason": "The expert accepts a case that stops the payment procedure after the payment request and contains no Process payment. Requiring Process payment in every case contradicts that accepted stop alternative, which is already expressed by Choice(Fill in payment information, Stop).",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Process payment"
+    ],
+    "constraint": "Existence(Process payment)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_29"
+    ],
+    "reason": "The expert accepts a case in which Determine administrative expenses occurs again after Send payment request and says the repeated expense determination is allowed. The order of expenses before the request is already covered by Precedence(Determine administrative expenses, Send payment request); the prohibition of later determinations must be dropped.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Send payment request",
+      "Determine administrative expenses"
+    ],
+    "constraint": "NotResponse(Send payment request, Determine administrative expenses)",
+    "status": "applied"
+  }
+]

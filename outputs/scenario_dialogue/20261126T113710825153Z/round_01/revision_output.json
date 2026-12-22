@@ -1,0 +1,136 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_1",
+        "r1_scenario_26"
+      ],
+      "reason": "Expert states the case must start with account creation, not registration or pre-enrolment.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Create a candidate account"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_1"
+      ],
+      "reason": "Entering the evaluation phase requires the admission test score to have been uploaded beforehand.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload admission test score",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16"
+      ],
+      "reason": "Enrolment requires a prior certificate upload; scenario_16 enrols with no certificate upload.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload certificates",
+        "Enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_6",
+        "r1_scenario_26",
+        "r1_scenario_21"
+      ],
+      "reason": "Pre-enrolment requires a prior subscription payment; scenarios pre-enrol before/without payment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_6",
+        "r1_scenario_26",
+        "r1_scenario_21"
+      ],
+      "reason": "Pre-enrolment requires a prior admission notification, which these cases lack.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Receive admission notification",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_21",
+        "r1_scenario_27"
+      ],
+      "reason": "Expert requires payment to be DIRECTLY followed by pre-enrolment; Response allowed intervening/later activities, so strengthen to ChainResponse.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "new_template": "ChainResponse",
+      "new_activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28",
+        "r1_scenario_11"
+      ],
+      "reason": "Admission notification requires a preceding evaluation phase (missing in both cases).",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28",
+        "r1_scenario_11"
+      ],
+      "reason": "Rejection notification requires a preceding evaluation phase (missing in both cases).",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28",
+        "r1_scenario_11"
+      ],
+      "reason": "Any rejection after an admission is forbidden, not just an immediately following one; NotChainResponse was too weak, so strengthen to NotResponse.",
+      "action": "change",
+      "current_template": "NotChainResponse",
+      "current_activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ],
+      "new_template": "NotResponse",
+      "new_activities": [
+        "Receive admission notification",
+        "Receive rejection notification"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Every case shown so far was rejected; no accepted end-to-end case yet exemplifies the correct flow, and several rules (e.g. certificate-upload-before-enrolment, notification-before-pre-enrolment, direct payment\u2192pre-enrolment) have only been seen violated, never confirmed in a valid trace. More rounds showing acceptable cases are needed.",
+  "behavior_sufficiently_shown": false
+}

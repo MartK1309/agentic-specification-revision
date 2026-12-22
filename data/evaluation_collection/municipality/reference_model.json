@@ -1,0 +1,124 @@
+{
+  "name": "municipality-reference",
+  "tasks": [
+    "Fill in e-form",
+    "Determine administrative expenses",
+    "Send payment request",
+    "Fill in payment information",
+    "Process payment",
+    "Produce signed excerpt",
+    "Archive",
+    "Send excerpt",
+    "Stop"
+  ],
+  "constraints": [
+    {
+      "template": "Init",
+      "parameters": [
+        [
+          "Fill in e-form"
+        ]
+      ]
+    },
+    {
+      "template": "RespondedExistence",
+      "parameters": [
+        [
+          "Fill in e-form"
+        ],
+        [
+          "Fill in payment information",
+          "Stop"
+        ]
+      ]
+    },
+    {
+      "template": "NotCoExistence",
+      "parameters": [
+        [
+          "Fill in payment information"
+        ],
+        [
+          "Stop"
+        ]
+      ]
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "Send payment request"
+        ],
+        [
+          "Fill in payment information"
+        ]
+      ]
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "Send payment request"
+        ],
+        [
+          "Stop"
+        ]
+      ]
+    },
+    {
+      "template": "Precedence",
+      "parameters": [
+        [
+          "Determine administrative expenses"
+        ],
+        [
+          "Send payment request"
+        ]
+      ]
+    },
+    {
+      "template": "Succession",
+      "parameters": [
+        [
+          "Fill in payment information"
+        ],
+        [
+          "Process payment"
+        ]
+      ]
+    },
+    {
+      "template": "Succession",
+      "parameters": [
+        [
+          "Process payment"
+        ],
+        [
+          "Produce signed excerpt"
+        ]
+      ]
+    },
+    {
+      "template": "Response",
+      "parameters": [
+        [
+          "Produce signed excerpt"
+        ],
+        [
+          "Archive"
+        ]
+      ]
+    },
+    {
+      "template": "Succession",
+      "parameters": [
+        [
+          "Produce signed excerpt"
+        ],
+        [
+          "Send excerpt"
+        ]
+      ]
+    }
+  ]
+}

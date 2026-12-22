@@ -1,0 +1,59 @@
+{
+  "round": 5,
+  "scenarios": [
+    "scenario_78",
+    "scenario_126",
+    "scenario_118",
+    "scenario_114",
+    "scenario_67",
+    "scenario_62",
+    "scenario_134",
+    "scenario_133",
+    "scenario_102"
+  ],
+  "unacceptable": 3,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_133",
+    "scenario_134",
+    "scenario_62",
+    "scenario_67"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r5_scenario_67"
+      ],
+      "reason": "The expert accepts r5_scenario_67, which archives before producing the signed excerpt (with a second Archive after). Only Precedence(Produce, Archive) forbids the early archive. Response(Produce, Archive) already ensures the excerpt is eventually archived and still forbids r4_scenario_108 (produce with no later archive), so this Precedence is too strict and must be removed.",
+      "action": "remove",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Archive)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Choice(Fill in payment information, Stop)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Produce signed excerpt, Send excerpt)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not all rules are separated from their stricter forms. Precedence(Send payment request, Stop), Precedence/Response(Fill in payment information, Process payment), and Response(Process payment, Produce signed excerpt) are only ever shown with the second activity immediately following, so they are not yet distinguished from Alternate/Chain variants. Cases with gaps or intervening activities would still add information, so further rounds are worthwhile.",
+  "contradicted_judgments": []
+}

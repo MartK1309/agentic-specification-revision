@@ -1,0 +1,40 @@
+{
+  "description": "Mixed start. Hand-picked on 2026-11-13 for methodology increment 24.0. The relaxed rules of the under-constrained start plus the three wrong rules of the over-constrained start.",
+  "label": "mixed",
+  "rules": [
+    {
+      "rule": "Existence(Fill in e-form)",
+      "type": "weaker",
+      "gold_rule": "Init(Fill in e-form)"
+    },
+    {
+      "rule": "RespondedExistence(Send payment request, Determine administrative expenses)",
+      "type": "weaker",
+      "gold_rule": "Precedence(Determine administrative expenses, Send payment request)"
+    },
+    {
+      "rule": "RespondedExistence(Produce signed excerpt, Archive)",
+      "type": "weaker",
+      "gold_rule": "Response(Produce signed excerpt, Archive)"
+    },
+    {
+      "rule": "ChainResponse(Produce signed excerpt, Archive)",
+      "type": "stricter",
+      "gold_rule": "Response(Produce signed excerpt, Archive)",
+      "template_group": "relation",
+      "contradicted_by": "Whenever a signed excerpt is produced, archiving and sending the excerpt follow later."
+    },
+    {
+      "rule": "Existence(Process payment)",
+      "type": "extra",
+      "template_group": "existence",
+      "contradicted_by": "The request then ends without payment information, payment processing or a signed excerpt, and no excerpt is sent."
+    },
+    {
+      "rule": "NotResponse(Send payment request, Determine administrative expenses)",
+      "type": "extra",
+      "template_group": "negative relation",
+      "contradicted_by": "Administrative expenses can be determined again, and payment requests can be sent again."
+    }
+  ]
+}

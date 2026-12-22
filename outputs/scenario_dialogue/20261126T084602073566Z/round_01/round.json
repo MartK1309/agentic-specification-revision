@@ -1,0 +1,168 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_12",
+    "scenario_23",
+    "scenario_2",
+    "scenario_22",
+    "scenario_24",
+    "scenario_1",
+    "scenario_17",
+    "scenario_7"
+  ],
+  "unacceptable": 7,
+  "disagreements": 4,
+  "rule_tests_shown": [
+    "scenario_22",
+    "scenario_23",
+    "scenario_24"
+  ],
+  "untested_rules_after": [
+    "Init(examine patient)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "ChainPrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_12",
+        "r1_scenario_23",
+        "r1_scenario_2",
+        "r1_scenario_22",
+        "r1_scenario_24",
+        "r1_scenario_7"
+      ],
+      "reason": "Every rejected case is criticized for not beginning with patient examination, while r1_scenario_1 (starting with examination) is accepted; the case must open with an examination.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "examine patient"
+      ],
+      "constraint": "Init(examine patient)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_12",
+        "r1_scenario_24"
+      ],
+      "reason": "r1_scenario_24 has surgery with no later rehabilitation prescription and r1_scenario_12 has rehabilitation before the surgery only; both rejected. The existing constraint only demands co-occurrence, so it must require rehabilitation after surgery.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "replaced_constraint": "RespondedExistence(perform surgery, prescribe rehabilitation)",
+      "constraint": "Response(perform surgery, prescribe rehabilitation)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_2",
+        "r1_scenario_22"
+      ],
+      "reason": "r1_scenario_2 is rejected because the second X-ray is not preceded by a repeated risk check, and r1_scenario_22 because the X-ray precedes the risk check. Only an immediate risk check before each X-ray satisfies this.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "ChainPrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "replaced_constraint": "Precedence(check X ray risk, perform X ray)",
+      "constraint": "ChainPrecedence(check X ray risk, perform X ray)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_17",
+        "r1_scenario_24",
+        "r1_scenario_12"
+      ],
+      "reason": "Surgery is rejected in r1_scenario_17, r1_scenario_24 and r1_scenario_12 for lacking a prior X-ray; surgery may only occur after an X-ray has been performed.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform surgery"
+      ],
+      "constraint": "Precedence(perform X ray, perform surgery)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_17"
+      ],
+      "reason": "r1_scenario_17 is rejected because repositioning occurs without any prior X-ray; repositioning may only occur after an X-ray has been performed.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "constraint": "Precedence(perform X ray, perform reposition)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_7",
+        "r1_scenario_1"
+      ],
+      "reason": "r1_scenario_23 is rejected for cast application with no prior X-ray and r1_scenario_1 shows cast application only after the X-ray; the existing co-occurrence constraint permits the wrong order, so it must require an X-ray beforehand.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "apply cast",
+        "perform X ray"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "perform X ray",
+        "apply cast"
+      ],
+      "replaced_constraint": "RespondedExistence(apply cast, perform X ray)",
+      "constraint": "Precedence(perform X ray, apply cast)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_7"
+      ],
+      "reason": "Both cases are rejected because a cast application has no later cast removal, while r1_scenario_1 shows cast removal after application as acceptable; applying a cast requires a subsequent removal.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "constraint": "Response(apply cast, remove cast)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "ChainPrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Behavior is not yet sufficiently shown. Although r1_scenario_1 separates the examination-first rule and the X-ray-before-reposition/cast/removal rules from stricter or weaker forms, several rules still lack a discriminating case: no accepted case contains surgery (so Precedence(X ray, surgery) and Response(surgery, rehabilitation) have only been seen violated, never satisfied), no case shows whether a risk check or a rehabilitation prescription may occur on its own, and no case shows cast removal needing a preceding cast application. Further rounds with these shapes would still add information.",
+  "contradicted_judgments": []
+}

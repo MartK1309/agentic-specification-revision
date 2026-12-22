@@ -1,0 +1,61 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_63",
+    "scenario_71",
+    "scenario_72",
+    "scenario_61",
+    "scenario_74",
+    "scenario_69",
+    "scenario_73",
+    "scenario_65",
+    "scenario_67"
+  ],
+  "unacceptable": 3,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_71",
+    "scenario_72",
+    "scenario_73",
+    "scenario_74"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_74"
+      ],
+      "reason": "r3_scenario_74 is accepted with one cast application and two removals, both covered by that prior application; AlternatePrecedence forbids the second removal. Plain Precedence matches this while still forbidding removals with no prior application (r1_scenario_16, r2_scenario_57); r2_scenario_42 stays rejected via Precedence(perform X ray, apply cast).",
+      "action": "change",
+      "current_template": "AlternatePrecedence",
+      "current_activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "new_template": "Precedence",
+      "new_activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "replaced_constraint": "AlternatePrecedence(apply cast, remove cast)",
+      "constraint": "Precedence(apply cast, remove cast)",
+      "direction": "weaker"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(apply cast, perform X ray)",
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Response(apply cast, remove cast)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, apply cast)",
+    "Precedence(apply cast, remove cast)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "All eight activities appear across the shown cases, and each rule is separated from a stricter form by a judged case: Init by rejected non-examination starts vs accepted r2_scenario_53; AlternatePrecedence(check, X ray) by r2_scenario_56 (repeat check needed) and r1_scenario_21 (separation allowed); Response(apply, remove) by r3_scenario_71; Response(surgery, rehab) by r2_scenario_59; Precedence(X ray, surgery) by r2_scenario_60; Precedence(X ray, reposition) by r3_scenario_72; Precedence(X ray, apply cast) by r3_scenario_73; and the cast-removal rule by r3_scenario_74 (multiple removals allowed) versus r2_scenario_57 (no prior application forbidden). The remaining RespondedExistence rule is not challenged and has no stricter form at issue. Further rounds would add little.",
+  "contradicted_judgments": []
+}

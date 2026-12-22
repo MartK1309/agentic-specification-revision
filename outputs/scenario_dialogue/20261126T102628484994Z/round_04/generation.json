@@ -1,0 +1,163 @@
+[
+  {
+    "request": {
+      "purpose": "Tests NotResponse(Register for selection round, Receive admission notification), the stricter form of the current NotChainResponse: a rejection round is followed by a later registration, a fresh evaluation, and then an admission, then completion.",
+      "include_activities": [
+        "Upload admission test score",
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_84",
+          "activities": [
+            "Create a candidate account",
+            "Register for selection round",
+            "Upload admission test score",
+            "Enter evaluation phase",
+            "Upload certificates",
+            "Receive rejection notification",
+            "Register for selection round",
+            "Enter evaluation phase",
+            "Receive admission notification",
+            "Pay subscription fee",
+            "Pre-enrol in the program",
+            "Enrol in the program"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests Precedence(Upload admission test score, Enter evaluation phase) against the stricter AlternatePrecedence: two evaluation phases follow only one score upload, then admission and full enrolment.",
+      "include_activities": [
+        "Upload admission test score",
+        "Receive admission notification",
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "error": "scenario generator timed out after 180s: ['docker', '--context', 'orbstack', 'run', '--rm', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-zot7brvr,destination=/app/model,readonly', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-zot7brvr,destination=/app/outputs', '--mount', 'type=tmpfs,destination=/app/pddl_output,tmpfs-size=2g', 'scenario-gen:452ac0a', '/app/model/model.json', 'diverse', '-n', '5']",
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests AlternatePrecedence(Enter evaluation phase, Receive admission notification) against the stricter ChainPrecedence form by putting an Upload certificates between the evaluation and the admission.",
+      "include_activities": [
+        "Upload admission test score",
+        "Receive admission notification",
+        "Upload certificates",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Upload certificates",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "error": "scenario generator timed out after 180s: ['docker', '--context', 'orbstack', 'run', '--rm', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-ywo09l71,destination=/app/model,readonly', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-ywo09l71,destination=/app/outputs', '--mount', 'type=tmpfs,destination=/app/pddl_output,tmpfs-size=2g', 'scenario-gen:452ac0a', '/app/model/model.json', 'diverse', '-n', '5']",
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests Precedence(Upload certificates, Enrol in the program) against the stricter ChainPrecedence form and whether certificates may be uploaded before registration, keeping a valid later enrolment.",
+      "include_activities": [
+        "Upload certificates",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "ordered_activities": [
+        "Upload certificates",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Receive admission notification",
+        "Pay subscription fee",
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "error": "scenario generator timed out after 180s: ['docker', '--context', 'orbstack', 'run', '--rm', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-a5vzxvqf,destination=/app/model,readonly', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-a5vzxvqf,destination=/app/outputs', '--mount', 'type=tmpfs,destination=/app/pddl_output,tmpfs-size=2g', 'scenario-gen:452ac0a', '/app/model/model.json', 'diverse', '-n', '5']",
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Tests the \"may occur without\" sides of Precedence(Upload admission test score, Enter evaluation phase) and Precedence(Upload certificates, Enrol in the program): a short case with both uploads but no evaluation phase and no enrolment.",
+      "include_activities": [
+        "Upload admission test score",
+        "Upload certificates"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 3,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "error": "scenario generator timed out after 180s: ['docker', '--context', 'orbstack', 'run', '--rm', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-7kktj9x_,destination=/app/model,readonly', '--mount', 'type=bind,source=/var/folders/d4/pzm646x1535cs6233wgjt8j80000gn/T/scenario-dialogue-7kktj9x_,destination=/app/outputs', '--mount', 'type=tmpfs,destination=/app/pddl_output,tmpfs-size=2g', 'scenario-gen:452ac0a', '/app/model/model.json', 'topk', '-n', '5']",
+      "requests_remaining": 0
+    }
+  }
+]

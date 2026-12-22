@@ -1,0 +1,23 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r6_scenario_149"
+      ],
+      "reason": "r6_scenario_149 rejects two registrations back-to-back before any evaluation: a registration must be evaluated before registering again. Response only forbids a trailing registration, so it is strengthened to AlternateResponse, keeping accepted alternating cases (r4_scenario_90, r5_scenario_124/126/133/128, r6_scenario_153) and still forbidding r5_scenario_125 and r6_scenario_163.",
+      "action": "change",
+      "current_template": "Response",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternateResponse",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Every rule has been exercised against a distinguishing case: Init/Existence(account) via r1_scenario_22 and r2_scenario_51; AtMost1(account) via r1_scenario_16; Precedence(score,eval) via r1_scenario_21/r2_scenario_52/r4_scenario_114; Precedence(admission,pre-enrol) via r2_scenario_55/r4_scenario_115; Precedence(pay,pre-enrol) via r3_scenario_84/r4_scenario_116; Precedence(pre-enrol,enrol) via r3_scenario_85/r4_scenario_117; NotResponse(admission,rejection) via r2_scenario_58/r4_scenario_118; AtMost1(enrol) via r2_scenario_40/r4_scenario_119; AtMost1(pre-enrol) via r2_scenario_45/r4_scenario_120; ChainResponse(pay,pre-enrol) via r2_scenario_30/r3_scenario_88/r4_scenario_121; Precedence(cert,enrol) via r3_scenario_89/r4_scenario_122; AlternatePrecedence(eval,rejection) via r3_scenario_68; AlternatePrecedence(eval,admission) via r3_scenario_63; AlternatePrecedence(register,eval) via r2_scenario_35/r3_scenario_74/r4_scenario_123; and Response/AlternateResponse(register,eval) via r5_scenario_125/r6_scenario_149/r6_scenario_163. The only residual issue is the r2_scenario_25 paradox (a lone leading evaluation accepted, while two evaluations without an intervening registration are rejected), which no available template can express and which more scenarios cannot resolve. Further generation would add little.",
+  "behavior_sufficiently_shown": true
+}

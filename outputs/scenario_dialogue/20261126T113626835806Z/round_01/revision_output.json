@@ -1,0 +1,47 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "This accepted case contains only Create a candidate account, so registration cannot be mandatory. Existence(Register for selection round) wrongly forbids it.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Register for selection round"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_29"
+      ],
+      "reason": "r1_scenario_27 is accepted with an Upload admission test score between registration and evaluation, so immediate adjacency (ChainResponse) is too strict. r1_scenario_29's explanation confirms each registration must still eventually be followed by an evaluation, so weaken to Response.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29"
+      ],
+      "reason": "This accepted two-round case registers again after an earlier Enter evaluation phase, so NotResponse(Enter evaluation, Register) is too strict and must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Enter evaluation phase",
+        "Register for selection round"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Further rounds would still add value: no accepted case places any activity between Enter evaluation phase and Receive admission notification, so AlternatePrecedence(Enter, Receive admission) is not yet separated from the stricter ChainPrecedence; and no case shows whether a registration may occur without any subsequent evaluation (boundary of the new Response constraint). The certificate/enrolment couplings are only lightly exercised too.",
+  "behavior_sufficiently_shown": false
+}

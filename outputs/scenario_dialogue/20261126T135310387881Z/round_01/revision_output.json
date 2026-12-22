@@ -1,0 +1,163 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_30",
+        "r1_scenario_28",
+        "r1_scenario_26"
+      ],
+      "reason": "These cases were rejected for beginning with a payment request, with producing a signed excerpt, or with processing payment instead of the e-form; every case must start with the e-form.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Fill in e-form"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_29",
+        "r1_scenario_16",
+        "r1_scenario_8",
+        "r1_scenario_11"
+      ],
+      "reason": "The expert states every e-form must be followed by one of two outcomes, payment information or Stop; r1_scenario_29 shows an e-form with neither, and the same gap is named in the other cases. The disjunction is expressed as a case-level choice.",
+      "action": "add",
+      "template": "Choice",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_30",
+        "r1_scenario_27"
+      ],
+      "reason": "r1_scenario_30 determines expenses only after the request was sent and r1_scenario_27 lacks expense determination before the request; the payment request therefore requires prior determination of administrative expenses.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_5"
+      ],
+      "reason": "r1_scenario_5 fills in payment information before any payment request and is rejected because that required prior request is missing.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21"
+      ],
+      "reason": "r1_scenario_21 was rejected because its Stop had no prior payment request, so Stop can occur only after a payment request has been sent.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_26",
+        "r1_scenario_16",
+        "r1_scenario_8",
+        "r1_scenario_11"
+      ],
+      "reason": "All these cases process the payment without any prior payment information and were rejected for exactly that reason.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Fill in payment information",
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_28"
+      ],
+      "reason": "In r1_scenario_28 a signed excerpt appears without prior payment processing, which the expert reports as a violation.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_11",
+        "r1_scenario_8",
+        "r1_scenario_26"
+      ],
+      "reason": "The expert names the missing signed excerpt after the payment in these cases, so each payment must eventually be followed by producing a signed excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_5"
+      ],
+      "reason": "r1_scenario_5 sends an excerpt before any signed excerpt has been produced, so sending requires a previously produced signed excerpt.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16",
+        "r1_scenario_28"
+      ],
+      "reason": "In both cases a signed excerpt is produced but no excerpt is sent afterwards, which the expert rejects; every produced signed excerpt must be followed by sending it.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21"
+      ],
+      "reason": "The expert states that the stop branch must not include payment processing, so processing payment and Stop cannot occur in the same case.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Process payment",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21",
+        "r1_scenario_29"
+      ],
+      "reason": "The feedback describes Stop as a legitimate alternative end to the e-form branch without any payment processing; requiring a payment in every case would make Stop unrealizable, so this constraint is not supported.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ]
+    }
+  ],
+  "sufficiency_reason": "No accepted case has been shown yet: all ten cases were rejected, so we still lack evidence of any valid path. The Stop branch (precedence of the payment request over Stop, and the fact that Stop excludes payment processing) and the ordering among producing, archiving and sending the excerpt have never been demonstrated by an acceptable case, and the payment branch has not been seen end to end. Further rounds are needed to confirm the resulting specification with acceptable examples and with cases that omit activities (e.g. a Stop-only branch, a case without Send excerpt).",
+  "behavior_sufficiently_shown": false
+}

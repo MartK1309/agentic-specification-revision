@@ -1,0 +1,461 @@
+[
+  {
+    "request": {
+      "purpose": "Test Precedence(Send payment request, Stop) against stricter ChainPrecedence(Send payment request, Stop): force a repeated Fill in e-form between the payment request and Stop, so Stop is not immediately preceded by the request.",
+      "include_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Stop"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in e-form",
+        "Stop"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_125",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_126",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in e-form",
+            "Stop",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_127",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in e-form",
+            "Archive",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_128",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_129",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Archive",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Precedence(Send payment request, Stop) against stricter AlternatePrecedence(Send payment request, Stop): force Stop to occur twice without a new Send payment request between them.",
+      "include_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Stop"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Stop",
+        "Stop"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_130",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_131",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Stop",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_132",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Archive",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_133",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Archive",
+            "Stop",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_134",
+          "activities": [
+            "Fill in e-form",
+            "Archive",
+            "Send payment request",
+            "Stop",
+            "Stop"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test Response(Produce signed excerpt, Archive) against stricter AlternateResponse(Produce signed excerpt, Archive): produce two signed excerpts before a single later Archive, which Response allows but AlternateResponse would forbid.",
+      "include_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_75",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_135",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_136",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_79",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_77",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": true
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore two complete excerpt cycles: each Produce signed excerpt followed by its own Archive and Send excerpt, checking Response and Precedence under repetition.",
+      "include_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Fill in payment information",
+        "Process payment",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt",
+        "Produce signed excerpt",
+        "Archive",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_137",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_138",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_139",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_140",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Process payment",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_141",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt",
+            "Produce signed excerpt",
+            "Archive",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(Produce signed excerpt, Archive) against stricter CoExistence(Produce signed excerpt, Archive): show an Archive with no Produce signed excerpt in the Stop branch, which CoExistence would forbid.",
+      "include_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Archive",
+        "Stop"
+      ],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Send payment request",
+        "Archive",
+        "Stop"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_142",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Archive",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_132",
+          "activities": [
+            "Fill in e-form",
+            "Send payment request",
+            "Stop",
+            "Archive",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_143",
+          "activities": [
+            "Fill in e-form",
+            "Archive",
+            "Send payment request",
+            "Archive",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_144",
+          "activities": [
+            "Fill in e-form",
+            "Archive",
+            "Send payment request",
+            "Stop",
+            "Archive",
+            "Stop"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

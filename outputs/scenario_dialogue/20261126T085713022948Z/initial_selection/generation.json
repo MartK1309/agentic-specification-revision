@@ -1,0 +1,300 @@
+[
+  {
+    "request": {
+      "purpose": "Baseline treatment path exercising examine patient before perform X ray (NotResponse(perform X ray, examine patient) permits examine only beforehand, while a stricter NotCoexistence form would forbid the pairing) together with Precedence(check X ray risk, perform X ray) and RespondedExistence(apply cast, perform X ray).",
+      "include_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform reposition",
+        "remove cast"
+      ],
+      "ordered_activities": [
+        "examine patient",
+        "check X ray risk",
+        "perform X ray",
+        "apply cast",
+        "remove cast"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "examine patient",
+            "remove cast",
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "apply cast",
+            "remove cast"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule Precedence(check X ray risk, perform X ray) against its stricter form AlternatePrecedence(check X ray risk, perform X ray): show a second perform X ray after only one check X ray risk, which the current Precedence allows but AlternatePrecedence would forbid.",
+      "include_activities": [],
+      "ordered_activities": [
+        "check X ray risk",
+        "perform X ray",
+        "perform X ray"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_2",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform X ray",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform X ray",
+            "perform reposition"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "prescribe rehabilitation",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_6",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform X ray"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "perform surgery"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule AlternatePrecedence(perform X ray, perform reposition) with repeated reposition: does each perform reposition require a fresh perform X ray between repositions (stricter than plain Precedence, which would allow perform X ray, perform reposition, perform reposition)?",
+      "include_activities": [],
+      "ordered_activities": [
+        "perform X ray",
+        "perform reposition",
+        "perform reposition"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_7",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform X ray",
+            "perform reposition"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform X ray",
+            "perform reposition",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform X ray",
+            "perform reposition",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "perform X ray",
+            "prescribe rehabilitation",
+            "perform reposition"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_11",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform reposition",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "perform reposition"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "perform surgery"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test rule RespondedExistence(perform surgery, prescribe rehabilitation) against stricter forms: rehabilitation before surgery and rehabilitation without surgery are allowed now, whereas Response(perform surgery, prescribe rehabilitation) would require rehabilitation after surgery and ChainResponse would require it immediately after.",
+      "include_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "ordered_activities": [
+        "prescribe rehabilitation",
+        "perform surgery"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_12",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform surgery",
+            "prescribe rehabilitation",
+            "perform surgery"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Expose remove cast without apply cast (and cast handling generally): no rule ties remove cast to apply cast or to conditioning, so a stricter template such as Precedence(apply cast, remove cast) would forbid these short cases.",
+      "include_activities": [
+        "remove cast"
+      ],
+      "ordered_activities": [],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_13",
+          "activities": [
+            "remove cast",
+            "check X ray risk",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "remove cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "check X ray risk",
+            "remove cast",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_16",
+          "activities": [
+            "check X ray risk",
+            "remove cast",
+            "perform X ray",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "check X ray risk",
+            "remove cast",
+            "perform X ray",
+            "perform reposition"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_1",
+        "r1_scenario_5"
+      ],
+      "reason": "These cases were rejected because the e-form was missing or not the first activity; every case must start with Fill in e-form.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Fill in e-form"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_8"
+      ],
+      "reason": "Expert says excerpts were produced without archiving following them; mere existence of Archive (which scenario_3 satisfies) is too weak, so archiving must follow each produced excerpt.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_8"
+      ],
+      "reason": "Expert notes the excerpt follow-ups are incomplete and no sending follows; each produced excerpt must also be followed by Send excerpt.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "Produce signed excerpt",
+        "Send excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_7",
+        "r1_scenario_4",
+        "r1_scenario_2",
+        "r1_scenario_1"
+      ],
+      "reason": "Payment requests were sent before administrative expenses were determined; the required order is reversed, so expenses must precede every payment request.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Determine administrative expenses",
+        "Send payment request"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_5"
+      ],
+      "reason": "Payment information was provided before any payment request; a payment request must precede payment information.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Send payment request",
+        "Fill in payment information"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_8"
+      ],
+      "reason": "Signed excerpts were produced without prior payment processing; payment must be processed before producing an excerpt.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Process payment",
+        "Produce signed excerpt"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1",
+        "r1_scenario_5"
+      ],
+      "reason": "Expert states that stopping and providing payment information cannot both occur.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_3",
+        "r1_scenario_7",
+        "r1_scenario_4",
+        "r1_scenario_2",
+        "r1_scenario_8"
+      ],
+      "reason": "All these rejected cases have neither payment information nor a stop after the e-form; at least one of them must occur in a case.",
+      "action": "add",
+      "template": "Choice",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All eight scenarios shown were rejected and only illustrate violations. No acceptable case has confirmed that the newly required ordering (e-form first, expenses before payment request, request before payment info, payment processing before excerpt, archive plus send after each excerpt, payment-info/stop exclusivity) is jointly satisfiable in a valid case, so further rounds showing accepted cases are still needed.",
+  "behavior_sufficiently_shown": false
+}

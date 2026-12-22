@@ -1,0 +1,10 @@
+{
+  "explanation": "Selected to separate rules whose stricter forms have not yet been distinguished by expert feedback. scenario_64 is the minimal case: registration, then admission-test-score upload, then evaluation \u2014 it separates ChainPrecedence(Register, Enter evaluation) (and ChainPrecedence(Upload score, Enter evaluation)) from the current looser AlternatePrecedence/Precedence. scenario_54 has a single score upload followed by two evaluation phases, each preceded by a new registration \u2014 it tests whether every evaluation needs a fresh score (AlternatePrecedence/ChainPrecedence on the score rule) and whether a new registration is required per evaluation. scenario_58 adds a registration that is never followed by an evaluation, testing whether registration without evaluation is allowed, plus a second evaluation not preceded by a new score. scenario_59 is the full accepted happy path but with the certificate upload between pre-enrolment and enrolment, separating ChainPrecedence(Pre-enrol, Enrol) from the current Precedence. scenario_69 shows repeated admissions each after its own evaluation, plus a repeated score upload and repeated registration, so the expert's judgment shows whether repetitions of notifications/registrations are acceptable or need AtMost1 rules. Shortfall: no case with a payment not followed by pre-enrolment could be generated (ChainResponse blocks it), no repeated-rejection case was generated, and the request for a full rejection-then-retry case failed because the request budget was exhausted. No specification change is proposed in this step.",
+  "scenario_ids": [
+    "scenario_59",
+    "scenario_64",
+    "scenario_54",
+    "scenario_58",
+    "scenario_69"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_11",
+    "scenario_23",
+    "scenario_17",
+    "scenario_22",
+    "scenario_24",
+    "scenario_1",
+    "scenario_14",
+    "scenario_6"
+  ],
+  "unacceptable": 8,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_22",
+    "scenario_23",
+    "scenario_24"
+  ],
+  "untested_rules_after": [
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Init(examine patient)",
+    "Precedence(perform X ray, apply cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, perform surgery)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_1",
+        "r1_scenario_22"
+      ],
+      "reason": "Expert states a risk check must precede each X-ray; the repeated X-ray in r1_scenario_1 is accepted by plain Precedence. AlternatePrecedence requires a fresh risk check since the previous X-ray, so the old form is replaced rather than supplemented.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "replaced_constraint": "Precedence(check X ray risk, perform X ray)",
+      "constraint": "AlternatePrecedence(check X ray risk, perform X ray)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_11",
+        "r1_scenario_17",
+        "r1_scenario_22",
+        "r1_scenario_24",
+        "r1_scenario_1",
+        "r1_scenario_6"
+      ],
+      "reason": "Every rejected case is faulted for not beginning with patient examination (r1_scenario_17 even has no examination at all), so each case must start with examine patient.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "examine patient"
+      ],
+      "constraint": "Init(examine patient)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6",
+        "r1_scenario_23"
+      ],
+      "reason": "Expert: a cast is applied before any X-ray but cast application requires a prior X-ray, so the X-ray must have occurred before apply cast.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "apply cast"
+      ],
+      "constraint": "Precedence(perform X ray, apply cast)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_14"
+      ],
+      "reason": "Expert rejects repositioning before any X-ray, so perform reposition can only occur after an X-ray has occurred.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform reposition"
+      ],
+      "constraint": "Precedence(perform X ray, perform reposition)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_24"
+      ],
+      "reason": "Expert rejects surgery occurring without a prior X-ray, so perform surgery can only occur after an X-ray has occurred.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform surgery"
+      ],
+      "constraint": "Precedence(perform X ray, perform surgery)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_11",
+        "r1_scenario_24"
+      ],
+      "reason": "Expert requires every surgery to be followed later by a rehabilitation prescription; the current RespondedExistence only needs a rehabilitation somewhere, so it is strengthened to Response on the same activities.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "replaced_constraint": "RespondedExistence(perform surgery, prescribe rehabilitation)",
+      "constraint": "Response(perform surgery, prescribe rehabilitation)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23",
+        "r1_scenario_14"
+      ],
+      "reason": "Expert requires that an applied cast is removed later, so every apply cast must be followed by remove cast.",
+      "action": "add",
+      "template": "Response",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "constraint": "Response(apply cast, remove cast)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_14"
+      ],
+      "reason": "Expert rejects cast removal before any cast application, so remove cast can only occur after apply cast has occurred.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ],
+      "constraint": "Precedence(apply cast, remove cast)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "RespondedExistence(apply cast, perform X ray)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Init(examine patient)",
+    "Precedence(perform X ray, apply cast)",
+    "Precedence(perform X ray, perform reposition)",
+    "Precedence(perform X ray, perform surgery)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Not yet. No acceptable case has been shown, and several new rules are not yet separated from their stricter forms: AlternatePrecedence(check X ray risk, perform X ray) has not been distinguished from ChainPrecedence by a case where other activities sit between the risk check and the X-ray; Response(apply cast, remove cast) has not been distinguished from AlternateResponse/ChainResponse by a case with interleaved activities or multiple cast cycles; and the relative order of X-ray, reposition, cast application and surgery, plus the rehabilitation-after-surgery path, has not been exercised in any permissible trace. Further scenarios are needed.",
+  "contradicted_judgments": []
+}

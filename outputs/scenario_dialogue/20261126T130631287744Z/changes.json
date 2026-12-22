@@ -1,0 +1,163 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_25"
+    ],
+    "reason": "Accepted case inserts an admission-test-score upload between registration and evaluation, so requiring the evaluation to follow registration immediately is too strict. Response keeps the eventual-follow requirement, and the existing AlternatePrecedence(Register, Enter) still forbids back-to-back evaluations (scenario 13).",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "ChainResponse(Register for selection round, Enter evaluation phase)",
+    "constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_27"
+    ],
+    "reason": "Accepted case repeats 'Register for selection round' after an 'Enter evaluation phase'. NotResponse forbids exactly that ordering, so it must be removed; the repeated round is still evaluated via Response and bounded by AlternatePrecedence.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Enter evaluation phase",
+      "Register for selection round"
+    ],
+    "constraint": "NotResponse(Enter evaluation phase, Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_26"
+    ],
+    "reason": "Accepted case consists only of 'Create a candidate account' and stops there, so registration cannot be mandatory. Removing Existence allows this valid stopping point without affecting any rejected case (all rejected cases still contain a registration).",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Register for selection round"
+    ],
+    "constraint": "Existence(Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_53"
+    ],
+    "reason": "Accepted case 53 re-registers after an evaluation and then ends; requiring every registration to be eventually followed by an evaluation wrongly forbids that trailing registration, so Response must be removed rather than kept.",
+    "action": "remove",
+    "template": "Response",
+    "activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_33"
+    ],
+    "reason": "Rejected case 33 registers twice back-to-back with no evaluation in between; every registration must be followed by an evaluation before registering again, so an immediate consecutive registration must be forbidden.",
+    "action": "add",
+    "template": "NotChainResponse",
+    "activities": [
+      "Register for selection round",
+      "Register for selection round"
+    ],
+    "constraint": "NotChainResponse(Register for selection round, Register for selection round)",
+    "rejection": "the same activity twice cannot be checked",
+    "status": "rejected"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_59"
+    ],
+    "reason": "r3_scenario_59 is rejected: a registration goes straight to an admission notification without an intervening evaluation. No accepted case has Register directly before an admission notification (all go Register -> Enter evaluation), so accepted behavior is preserved.",
+    "action": "add",
+    "template": "NotChainResponse",
+    "activities": [
+      "Register for selection round",
+      "Receive admission notification"
+    ],
+    "constraint": "NotChainResponse(Register for selection round, Receive admission notification)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_59"
+    ],
+    "reason": "Same defect applied symmetrically to rejection: a notification must not immediately follow a registration with no evaluation between. No accepted case has Register directly before a rejection (r2_scenario_38 has an evaluation between), so all accepted cases are preserved.",
+    "action": "add",
+    "template": "NotChainResponse",
+    "activities": [
+      "Register for selection round",
+      "Receive rejection notification"
+    ],
+    "constraint": "NotChainResponse(Register for selection round, Receive rejection notification)",
+    "status": "applied"
+  },
+  {
+    "round": 4,
+    "feedback_ids": [
+      "r4_scenario_80",
+      "r4_scenario_82",
+      "r4_scenario_83",
+      "r2_scenario_33",
+      "r2_scenario_48"
+    ],
+    "reason": "Latest round rejects any register lacking its own later evaluation (80,82,83) and accepts only fully evaluated ones (77,78,79,81); r2 also rejected (33,48) unevaluated consecutive registers. AlternateResponse encodes this and forbids the now-allowed 33,48,80, superseding the earlier accepted trailing register (53).",
+    "action": "add",
+    "template": "AlternateResponse",
+    "activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "status": "applied"
+  },
+  {
+    "round": 5,
+    "feedback_ids": [
+      "r5_scenario_32"
+    ],
+    "reason": "r5_scenario_32 accepts admission right after a registration because a later Enter evaluation phase exists. The real defect of r3_scenario_59 and r4_scenario_82 (registration with no later evaluation) stays forbidden by AlternateResponse(Register, Enter evaluation phase), so this adjacency rule is too strict.",
+    "action": "remove",
+    "template": "NotChainResponse",
+    "activities": [
+      "Register for selection round",
+      "Receive admission notification"
+    ],
+    "constraint": "NotChainResponse(Register for selection round, Receive admission notification)",
+    "status": "applied"
+  },
+  {
+    "round": 5,
+    "feedback_ids": [
+      "r5_scenario_85"
+    ],
+    "reason": "r5_scenario_85 is accepted although rejection immediately follows a registration, since a later Enter evaluation phase exists. r4_scenario_83 (registration followed by rejection with no later evaluation) stays forbidden by AlternateResponse(Register for selection round, Enter evaluation phase).",
+    "action": "remove",
+    "template": "NotChainResponse",
+    "activities": [
+      "Register for selection round",
+      "Receive rejection notification"
+    ],
+    "constraint": "NotChainResponse(Register for selection round, Receive rejection notification)",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "description": "Over-constrained start. Hand-picked on 2026-11-13 for methodology increment 24.0. The reference with one rule replaced by a stricter form and two wrong rules added, one from each of the relation, existence and negative relation template groups. A sentence in documentation.txt contradicts each wrong rule.",
+  "label": "over-constrained",
+  "rules": [
+    {
+      "rule": "Init(Create a candidate account)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "AtMost1(Create a candidate account)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Create a candidate account, Register for selection round)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Upload admission test score, Enter evaluation phase)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "NotResponse(Receive admission notification, Receive rejection notification)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Receive admission notification, Pre-enrol in the program)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Pay subscription fee, Pre-enrol in the program)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "AtMost1(Pre-enrol in the program)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Pre-enrol in the program, Enrol in the program)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "Precedence(Upload certificates, Enrol in the program)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "AtMost1(Enrol in the program)",
+      "type": "unchanged"
+    },
+    {
+      "rule": "ChainResponse(Register for selection round, Enter evaluation phase)",
+      "type": "stricter",
+      "gold_rule": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+      "template_group": "relation",
+      "contradicted_by": "Entering the evaluation phase requires that the admission test score has already been uploaded."
+    },
+    {
+      "rule": "Existence(Register for selection round)",
+      "type": "extra",
+      "template_group": "existence",
+      "contradicted_by": "Some candidates create an account and never register for a selection round or upload a test score."
+    },
+    {
+      "rule": "NotResponse(Enter evaluation phase, Register for selection round)",
+      "type": "extra",
+      "template_group": "negative relation",
+      "contradicted_by": "A candidate can take part in several selection rounds, so registering, uploading the admission test score, entering the evaluation phase, and receiving an admission or rejection notification can each happen more than once."
+    }
+  ]
+}

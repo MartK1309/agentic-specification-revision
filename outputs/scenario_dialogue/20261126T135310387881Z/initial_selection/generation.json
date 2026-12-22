@@ -1,0 +1,371 @@
+[
+  {
+    "request": {
+      "purpose": "First review of the payment branch and excerpt dispatch: show a full flow containing Fill in e-form, Fill in payment information, Process payment and Send excerpt so the expert can judge their order and whether Send excerpt must come after the payment/production steps.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Fill in e-form",
+        "Fill in payment information",
+        "Process payment",
+        "Send excerpt"
+      ],
+      "minimum_events": null,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Send excerpt",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Send excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Fill in payment information",
+            "Process payment",
+            "Send excerpt"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "Fill in e-form",
+            "Fill in payment information",
+            "Process payment",
+            "Send excerpt",
+            "Determine administrative expenses",
+            "Send payment request"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Produce signed excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(Send payment request, Determine administrative expenses) against its stricter form CoExistence: show cases where Determine administrative expenses occurs but Send payment request never occurs, which CoExistence would forbid.",
+      "include_activities": [
+        "Determine administrative expenses"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 2,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_6",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Determine administrative expenses"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "Process payment",
+            "Determine administrative expenses",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "Determine administrative expenses",
+            "Fill in e-form",
+            "Process payment"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Produce signed excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(Produce signed excerpt, Archive) and ChainResponse(Produce signed excerpt, Archive) against their stricter form CoExistence: show cases where Archive occurs but Produce signed excerpt never occurs, which CoExistence would forbid.",
+      "include_activities": [
+        "Archive"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 2,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_13",
+          "activities": [
+            "Fill in e-form",
+            "Archive",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "Process payment",
+            "Archive",
+            "Fill in e-form"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "Archive",
+            "Fill in e-form",
+            "Process payment"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Produce signed excerpt",
+        "Stop"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test the Archive rules against the stricter form Precedence(Produce signed excerpt, Archive): show cases where Archive occurs before Produce signed excerpt (with Archive again right after it), which Precedence would forbid but the current RespondedExistence/ChainResponse allow.",
+      "include_activities": [],
+      "ordered_activities": [
+        "Archive",
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "minimum_events": 5,
+      "planner": "topq",
+      "plan_count": 5,
+      "bound": 2.0
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_16",
+          "activities": [
+            "Fill in e-form",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "Process payment",
+            "Fill in e-form",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_18",
+          "activities": [
+            "Fill in e-form",
+            "Archive",
+            "Process payment",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_19",
+          "activities": [
+            "Process payment",
+            "Archive",
+            "Fill in e-form",
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_20",
+          "activities": [
+            "Fill in e-form",
+            "Archive",
+            "Produce signed excerpt",
+            "Archive",
+            "Process payment"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "Stop"
+      ],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Explore the position of Stop, which no rule currently mentions: show cases where the payment procedure is stopped, so the expert can say whether Stop replaces or merely follows the payment activities.",
+      "include_activities": [
+        "Stop"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 3,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_21",
+          "activities": [
+            "Fill in e-form",
+            "Fill in e-form",
+            "Fill in e-form",
+            "Process payment",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_22",
+          "activities": [
+            "Process payment",
+            "Process payment",
+            "Process payment",
+            "Fill in e-form",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_23",
+          "activities": [
+            "Stop",
+            "Stop",
+            "Stop",
+            "Fill in e-form",
+            "Process payment"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_24",
+          "activities": [
+            "Determine administrative expenses",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in e-form",
+            "Process payment",
+            "Stop"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_25",
+          "activities": [
+            "Determine administrative expenses",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in e-form",
+            "Process payment",
+            "Stop",
+            "Archive"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

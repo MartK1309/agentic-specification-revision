@@ -1,0 +1,47 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_32"
+      ],
+      "reason": "Accepted case with only 'Create a candidate account' shows a case can legitimately stop after account creation; the existence requirement wrongly forbids it.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Register for selection round"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_31",
+        "r1_scenario_33"
+      ],
+      "reason": "Accepted case 31 has a score upload between registration and evaluation, so evaluation need not immediately follow; it must only eventually follow (33: 'each registration has its evaluation'). Weakening chain to response.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_33"
+      ],
+      "reason": "Accepted case 33 has a second registration after a prior evaluation; the not-response ban wrongly forbids re-registering. AlternatePrecedence(Register, Enter evaluation) still prevents two evaluations without a fresh registration (case 19 rejected).",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Enter evaluation phase",
+        "Register for selection round"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Most rules are separated by shown cases (e.g., 17 for Init, 18 for AtMost1 Create, 6/33 for Precedence vs ChainPrecedence, 19 for AlternatePrecedence vs Precedence, 20 for Precedence(Upload,Eval), 21/22 for the two AlternatePrecedences on notifications, 23 for NotResponse, 7 separating NotResponse from NotCoExistence, 3/16 for admission\u2192pre-enrol not being a chain, 25 for ChainResponse(Pay,Pre-enrol), 26 for Precedence(Pay,Pre-enrol), 27/30/29/28 for the enrolment/quantity rules, 31 separating Response(Register,Eval) from ChainResponse). However, some behaviors remain unshown: whether a registration with no evaluation is allowed (to justify keeping Response(Register,Eval) rather than dropping it), and whether repeated full admission/rejection cycles or certificate uploads without enrolment are permitted. Further rounds would still add informative cases.",
+  "behavior_sufficiently_shown": false
+}

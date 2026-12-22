@@ -1,0 +1,98 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_29",
+        "r1_scenario_30",
+        "r1_scenario_28",
+        "r1_scenario_26",
+        "r1_scenario_16",
+        "r1_scenario_4",
+        "r1_scenario_21",
+        "r1_scenario_6",
+        "r1_scenario_11"
+      ],
+      "reason": "Every rejected case is faulted for not beginning with a patient examination (e.g. 29, 30, 4, 26). The process must start with examine patient.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "examine patient"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_4"
+      ],
+      "reason": "The expert states a risk check is needed before each additional X-ray; one check before three X-rays is insufficient. AlternatePrecedence enforces a fresh check before every X-ray.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "check X ray risk",
+        "perform X ray"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_11"
+      ],
+      "reason": "Scenario 11 shows rehabilitation prescribed before surgery is unacceptable; rehab must follow the surgery. Response requires every surgery to be eventually followed by rehab, unlike mere co-occurrence.",
+      "action": "change",
+      "current_template": "RespondedExistence",
+      "current_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "perform surgery",
+        "prescribe rehabilitation"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_21"
+      ],
+      "reason": "Both cases fail because the surgery has no prior X-ray and the X-ray comes later. Surgery must be preceded by an X-ray.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "perform X ray",
+        "perform surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_21"
+      ],
+      "reason": "The case removes a cast with no prior cast application. A cast can only be removed if it was applied earlier.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_6"
+      ],
+      "reason": "The applied cast is never removed by the end of the case. Whenever a cast is applied, a cast removal must also occur.",
+      "action": "add",
+      "template": "RespondedExistence",
+      "activities": [
+        "apply cast",
+        "remove cast"
+      ]
+    }
+  ],
+  "sufficiency_reason": "All ten cases shown so far were rejected, so only negative examples have been seen. The revised rules (start with examination, per-X-ray risk check, surgery after X-ray followed by rehab, cast application/removal pairing) have not yet been validated against any case the expert would accept. We still need to see well-formed positive cases (proper examination-led flows, well-ordered surgery and cast lifecycles) to confirm the stricter forms are not over-constraining, so further rounds would add value.",
+  "behavior_sufficiently_shown": false
+}

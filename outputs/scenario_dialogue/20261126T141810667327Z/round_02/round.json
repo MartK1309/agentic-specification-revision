@@ -1,0 +1,42 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_63",
+    "scenario_53",
+    "scenario_58",
+    "scenario_43",
+    "scenario_48",
+    "scenario_64",
+    "scenario_65",
+    "scenario_38"
+  ],
+  "unacceptable": 3,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_63",
+    "scenario_64",
+    "scenario_65"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Fill in e-form)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Response(Fill in payment information, Process payment)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Response(Produce signed excerpt, Archive)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No edit is justified by the latest feedback. The accepted cases r2_scenario_53, r2_scenario_58, r2_scenario_43, r2_scenario_48 and r2_scenario_38 all satisfy the current specification, while the rejected cases r2_scenario_63, r2_scenario_64 and r2_scenario_65 are already forbidden by Choice(Fill in payment information, Stop), Precedence(Send payment request, Stop), and Response(Produce signed excerpt, Archive) respectively. However, the behavior is not sufficiently shown yet: Response(Produce signed excerpt, Archive) has not been separated from its stricter AlternateResponse form. A future scenario should show two Produce signed excerpt events with no Archive between them, or otherwise show whether an earlier produced excerpt must be archived before another excerpt is produced.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,33 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_46",
+    "scenario_51",
+    "scenario_41",
+    "scenario_56",
+    "scenario_60",
+    "scenario_36"
+  ],
+  "unacceptable": 1,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_60"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "AlternatePrecedence(check X ray risk, perform X ray)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Precedence(perform X ray, perform surgery)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform reposition)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "All round-2 judgments are consistent with the current constraints (the five acceptable cases are permitted; r2_scenario_60, which the expert rejects, is already forbidden by Precedence(perform X ray, perform reposition)), so no edit is justified. However, behavior is not yet fully shown: the two Response rules (apply cast\u2192remove cast, perform surgery\u2192prescribe rehabilitation) have been separated from ChainResponse (r2_scenario_51) but never from AlternateResponse, since no accepted case contains two applications before a single follow-up (apply, apply, remove or surgery, surgery, rehab). Interleavings such as repositioning or further actions after a cast is applied are also unexplored and could show whether these rules must be tightened.",
+  "contradicted_judgments": []
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_32"
+    ],
+    "reason": "Accepted case with only 'Create a candidate account' shows a case can legitimately stop after account creation; the existence requirement wrongly forbids it.",
+    "action": "remove",
+    "template": "Existence",
+    "activities": [
+      "Register for selection round"
+    ],
+    "constraint": "Existence(Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_31",
+      "r1_scenario_33"
+    ],
+    "reason": "Accepted case 31 has a score upload between registration and evaluation, so evaluation need not immediately follow; it must only eventually follow (33: 'each registration has its evaluation'). Weakening chain to response.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "ChainResponse(Register for selection round, Enter evaluation phase)",
+    "constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_33"
+    ],
+    "reason": "Accepted case 33 has a second registration after a prior evaluation; the not-response ban wrongly forbids re-registering. AlternatePrecedence(Register, Enter evaluation) still prevents two evaluations without a fresh registration (case 19 rejected).",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "Enter evaluation phase",
+      "Register for selection round"
+    ],
+    "constraint": "NotResponse(Enter evaluation phase, Register for selection round)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_54",
+      "r2_scenario_39",
+      "r2_scenario_58"
+    ],
+    "reason": "r2_scenario_54 is rejected because a second registration occurs before any evaluation, yet Response permits it; r2_scenario_39 confirms interleaved register/eval pairs are acceptable, and r2_scenario_58 shows every registration needs a later evaluation. AlternateResponse forbids an extra registration before the pending evaluation while allowing other activities in between.",
+    "action": "change",
+    "current_template": "Response",
+    "current_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "new_template": "AlternateResponse",
+    "new_activities": [
+      "Register for selection round",
+      "Enter evaluation phase"
+    ],
+    "replaced_constraint": "Response(Register for selection round, Enter evaluation phase)",
+    "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)",
+    "direction": "stricter",
+    "status": "applied"
+  }
+]

@@ -1,0 +1,624 @@
+{
+  "stop_reason": "maximum_rounds",
+  "completed_rounds": 10,
+  "rounds": [
+    {
+      "round": 1,
+      "scenarios": [
+        "scenario_18",
+        "scenario_13",
+        "scenario_24",
+        "scenario_25",
+        "scenario_17",
+        "scenario_11",
+        "scenario_23",
+        "scenario_22",
+        "scenario_2",
+        "scenario_14",
+        "scenario_19",
+        "scenario_21",
+        "scenario_20",
+        "scenario_15",
+        "scenario_5",
+        "scenario_16",
+        "scenario_9",
+        "scenario_12"
+      ],
+      "unacceptable": 10,
+      "disagreements": 3,
+      "rule_tests_shown": [
+        "scenario_13",
+        "scenario_14",
+        "scenario_15",
+        "scenario_16",
+        "scenario_17",
+        "scenario_18",
+        "scenario_19",
+        "scenario_20",
+        "scenario_21",
+        "scenario_22",
+        "scenario_23",
+        "scenario_24",
+        "scenario_25"
+      ],
+      "untested_rules_after": [
+        "Choice(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Stop)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r1_scenario_24"
+          ],
+          "reason": "The expert accepted a case ending with Stop that never runs Process payment, so Process payment is not universally required (the Stop branch legitimately omits it). Removing this Existence constraint stops forbidding that accepted path.",
+          "action": "remove",
+          "template": "Existence",
+          "activities": [
+            "Process payment"
+          ],
+          "constraint": "Existence(Process payment)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_25"
+          ],
+          "reason": "The expert accepted a case where Determine administrative expenses repeats after Send payment request, explicitly allowing the repetition. This NotResponse ordering prohibition is therefore too strict and must be removed.",
+          "action": "remove",
+          "template": "NotResponse",
+          "activities": [
+            "Send payment request",
+            "Determine administrative expenses"
+          ],
+          "constraint": "NotResponse(Send payment request, Determine administrative expenses)"
+        },
+        {
+          "feedback_ids": [
+            "r1_scenario_23"
+          ],
+          "reason": "The expert accepted Produce signed excerpt followed by Send excerpt and only later Archive, noting archiving after production is fine and no archive/send order is required. Weakening the immediate-follow requirement to eventual-follow keeps Archive required per production (scenario 21 stays rejected) without forcing it right after.",
+          "action": "change",
+          "current_template": "ChainResponse",
+          "current_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "new_template": "Response",
+          "new_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "replaced_constraint": "ChainResponse(Produce signed excerpt, Archive)",
+          "constraint": "Response(Produce signed excerpt, Archive)",
+          "direction": "weaker"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "Most rules are separated from stricter forms by the rejected/accepted pairs, but several precedence rules (Determine\u2192Send request, Send request\u2192Stop, Send request\u2192Fill info, Produce\u2192Send) have not been probed with intervening activities, and no rejected case tests a scenario with neither Stop nor payment information. These behaviors are still worth showing, so I cannot yet say the behavior is fully exemplified.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 2,
+      "scenarios": [
+        "scenario_40",
+        "scenario_32",
+        "scenario_37",
+        "scenario_29",
+        "scenario_30",
+        "scenario_41",
+        "scenario_42",
+        "scenario_26"
+      ],
+      "unacceptable": 2,
+      "disagreements": 1,
+      "rule_tests_shown": [
+        "scenario_40",
+        "scenario_41",
+        "scenario_42"
+      ],
+      "untested_rules_after": [
+        "RespondedExistence(Produce signed excerpt, Archive)"
+      ],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r2_scenario_42"
+          ],
+          "reason": "r2_scenario_42 is judged acceptable yet puts Archive before Produce signed excerpt; current Response(Produce, Archive) forbids that. Since r1_scenario_21 still requires an archive whenever an excerpt is produced, weaken only the ordering to RespondedExistence (archive must occur if production occurs, but may precede it) rather than removing the requirement.",
+          "action": "change",
+          "current_template": "Response",
+          "current_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "new_template": "RespondedExistence",
+          "new_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "replaced_constraint": "Response(Produce signed excerpt, Archive)",
+          "constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+          "direction": "weaker"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "RespondedExistence(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": false,
+      "sufficiency_reason": "Most rules are separated from stricter forms by shown cases (26 for Fill->Process response/precedence, 29 for Send->Stop precedence vs chain, 12 for Process->Produce and Produce->Send precedence vs chain, 42 now for RespondedExistence vs Response on Produce->Archive). However, r2_scenario_41's remark that a payment request came after the procedure was stopped hints that activity may not continue after Stop, and no shown case exercises anything after Stop (only Stop,Stop in 29). Whether a gap between Determine and Send payment request is ever legal is also untested. These could still distinguish Precedence from ChainPrecedence / reveal a post-Stop restriction, so the behavior is not yet fully shown.",
+      "contradicted_judgments": []
+    },
+    {
+      "round": 3,
+      "scenarios": [
+        "scenario_44",
+        "scenario_51",
+        "scenario_33",
+        "scenario_64",
+        "scenario_59",
+        "scenario_47"
+      ],
+      "unacceptable": 2,
+      "disagreements": 1,
+      "rule_tests_shown": [
+        "scenario_64"
+      ],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [
+        {
+          "feedback_ids": [
+            "r3_scenario_44",
+            "r3_scenario_64"
+          ],
+          "reason": "r3_scenario_44 and r3_scenario_64 are rejected because archiving never follows the produced excerpt, so RespondedExistence (archive may be only before production) is too weak. Response requires archiving after each produced excerpt while keeping archive optional when no excerpt is produced (r3_scenario_47, r2_scenario_29).",
+          "action": "change",
+          "current_template": "RespondedExistence",
+          "current_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "new_template": "Response",
+          "new_activities": [
+            "Produce signed excerpt",
+            "Archive"
+          ],
+          "replaced_constraint": "RespondedExistence(Produce signed excerpt, Archive)",
+          "constraint": "Response(Produce signed excerpt, Archive)",
+          "direction": "stricter"
+        }
+      ],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Each rule has been probed against stricter forms by accepted and rejected cases: start (r1_scenario_13 rejected, r3_scenario_59 accepted with mid-case repeat); payment-information/Stop choice and exclusivity (r2_scenario_40, r1_scenario_14 rejected; r2_scenario_29, r3_scenario_47 accepted); each precedence (r1_scenario_15, r1_scenario_16, r2_scenario_41, r1_scenario_18, r1_scenario_20, r1_scenario_22 rejected; r1_scenario_5, r1_scenario_9, r2_scenario_37, r2_scenario_32 separate them from alternate/chain forms); each response rule (r1_scenario_17, r1_scenario_19, r1_scenario_21 rejected; r2_scenario_26, r1_scenario_9, r2_scenario_37 rule out alternate/chain forms); excerpt/archive relation (r3_scenario_44, r3_scenario_64 rejected vs r3_scenario_33, r3_scenario_51 accepted). Repetition of every activity has been shown acceptable and no activity remains untested.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "scenarios": [
+        "scenario_74",
+        "scenario_78",
+        "scenario_1",
+        "scenario_69",
+        "scenario_65"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Every rule in the current specification is separated from its stricter/weaker forms by a shown case: Init (valid starts vs r1_scenario_13), Choice/NotCoExistence stop\u2011 and info\u2011branches (r2_scenario_29, r1_scenario_11, r4_scenario_78 vs r1_scenario_14), the three Precedence rules (r1_scenario_15, r2_scenario_41, r1_scenario_16), and the Response/Precedence chains including archive (r1_scenario_17\u2013r1_scenario_22, r3_scenario_44/64, r4_scenario_74). All activities appear across accepted cases and repetitions/orderings are covered. The latest r4 cases need no change, and the r2_scenario_42 contradiction is a genuine conflict with the later r3_scenario_44/64 rejections that is correctly resolved in favor of the more recent, consistent feedback.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "scenarios": [
+        "scenario_80",
+        "scenario_81",
+        "scenario_87",
+        "scenario_82",
+        "scenario_92"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Round 5 scenarios r5_scenario_80, r5_scenario_81, r5_scenario_87, r5_scenario_82 and r5_scenario_92 are all judged acceptable and are already permitted: the Stop path has a prior Send payment request and no payment information, repeated Determine administrative expenses / Send payment request / Stop and an early Archive are not restricted, and the doubled payment cycle satisfies every Response and Precedence rule. No addition, removal or change is therefore justified. Note that r2_scenario_42 is listed as an acceptable case now forbidden, but its own explanation states the archive-after-production requirement is broken, and it is structurally identical to r3_scenario_44 and r3_scenario_64 (no Archive after Produce signed excerpt), which the expert rejected; weakening Response(Produce signed excerpt, Archive) would re-allow those rejected cases, so the specification is kept unchanged and that contradictory label should be treated as an error. Behavior is sufficiently shown: each of the thirteen rules has at least one shown case that separates it from a stricter form (e.g. r2_scenario_40 for Choice, r1_scenario_14 for NotCoExistence, r1_scenario_17 for Response(Fill in payment information, Process payment), r1_scenario_21/r3_scenario_44 for Response(Produce signed excerpt, Send excerpt/Archive), and the rejections of r1_scenario_13/15/16/18/19/20/22 for Init and the remaining Precedence rules), and repetitions plus the optional Stop path have been explored, so further rounds would add little.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "scenarios": [
+        "scenario_100",
+        "scenario_70",
+        "scenario_104",
+        "scenario_103",
+        "scenario_35"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "All latest cases (r6_100, 70, 104, 103, 35) are already permitted by the current specification, so no edit is warranted. The flagged r2_scenario_42 is a mislabeled case: its own explanation declares the archive-before-produce order broken, and it structurally matches the explicitly rejected r3_scenario_44 and r3_scenario_64. Keeping Response(Produce signed excerpt, Archive) correctly honors the later r3 feedback (confirmed by r2_74 and r6_104), so I leave the spec unchanged. Each of the 13 rules is separated from its stricter form by a shown case (Init r1_13, Choice r2_40, NotCoExistence r1_14, Precedence Send/Fill r1_15, Precedence Send/Stop r2_41, Precedence Determine/Send r1_16, Response Fill/Process r1_17, Precedence Fill/Process r1_18, Response Process/Produce r1_19, Precedence Process/Produce r1_20, Response Produce/Send r1_21, Precedence Produce/Send r1_22, Response Produce/Archive r3_44 & r3_64 with r5_87 covering the archive-optional side), so the behavior is sufficiently demonstrated.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "scenarios": [
+        "scenario_115",
+        "scenario_111",
+        "scenario_38",
+        "scenario_114",
+        "scenario_117"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Yes. The many shown cases exercise every current rule and distinguish it from plausible stricter forms: Init/Choice/NotCoExistence are separated by r2_40, r1_14 and r2_29; the Precedence rules by r1_15, r1_16, r2_41 and r1_22; and the Response rules by r1_17, r1_19, r1_21 and r3_64. For Produce signed excerpt -> Archive, r2_37 also shows that Archive need only follow later, not immediately or alternately. I leave the specification unchanged: the latest r7 feedback is consistent with it, and the only flagged contradiction, r2_42, has an explanatory text saying the archive-after-production order is broken, which agrees with rejected r3_44/r3_64. Weakening Response(Produce signed excerpt, Archive) would therefore wrongly admit those rejected cases.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "scenarios": [
+        "scenario_122",
+        "scenario_121",
+        "scenario_120"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Round-8 cases (r8_scenario_122, r8_scenario_121, r8_scenario_120) are all already permitted by the current specification (none listed as forbidden); they only demonstrate allowed repetitions (e-forms, payment requests, Process payment) and a trailing payment request, so no change is warranted. The flagged contradiction for r2_scenario_42 is not a reason to weaken the model: its own explanation says archiving must follow a produced excerpt and 'that required ordering is broken,' i.e., it is a rejection in substance, and it is contradicted by r3_scenario_44 and r3_scenario_64 (explicitly rejected for no archiving after production) and by r1_scenario_21. Weakening Response(Produce signed excerpt, Archive) would re-permit r3_scenario_44/64, and no simple template accepts r2_scenario_42 while still rejecting r3_scenario_44. Every rule is separated from its stricter forms by shown cases (Init/Choice/NotCoExistence by r1_scenario_13, r2_scenario_40, r1_scenario_14; Precedence(Send,FillInfo) vs ChainPrecedence by r7_scenario_114; Precedence(Send,Stop) vs ChainPrecedence by r6_scenario_103; Precedence(Determine,Send) vs ChainPrecedence by r8_scenario_122; Response(FillInfo,Process) vs Alternate/ChainResponse by r4_scenario_1; Precedence(FillInfo,Process) vs ChainPrecedence by r8_scenario_121; Process/Produce Response vs stricter by r1_scenario_9 and ChainPrecedence by r2_scenario_37; Produce/Send by r7_scenario_38 and r3_scenario_33; Produce/Archive vs stricter by r2_scenario_37). All nine activities appear across shown cases. No behavior remains worth showing, so further rounds would add little.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "scenarios": [
+        "scenario_34",
+        "scenario_102",
+        "scenario_123",
+        "scenario_127",
+        "scenario_132"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "Round 9 cases (34, 102, 123, 127, 132) are all acceptable and already permitted by the current spec, so no edit is justified there. The single flagged contradiction (r2_scenario_42) is internally inconsistent: its judgment says acceptable but its explanation says the required \"archive after produce\" ordering is broken, which the spec already enforces. The later round-3 feedback (r3_scenario_44, r3_scenario_64) explicitly rejects produced-excerpt-without-later-archive, so weakening Response(Produce signed excerpt, Archive) would re-break those. I therefore keep the spec unchanged. Every rule is separated from its stricter form by at least one shown case (e.g. r1_scenario_13, r2_scenario_40, r1_scenario_14, r1_scenario_16, r1_scenario_15, r2_scenario_41, r1_scenario_17, r1_scenario_18, r1_scenario_19, r1_scenario_20, r1_scenario_21/22, r3_scenario_44/64), and repeated/short/stop paths have been explored over nine rounds, so no behavior worth showing remains.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "scenarios": [
+        "scenario_134",
+        "scenario_109",
+        "scenario_137",
+        "scenario_141",
+        "scenario_53"
+      ],
+      "unacceptable": 0,
+      "disagreements": 0,
+      "rule_tests_shown": [],
+      "untested_rules_after": [],
+      "too_large_rules_after": [],
+      "applied_changes": [],
+      "rejected_changes": [],
+      "model_after": [
+        "Init(Fill in e-form)",
+        "Choice(Fill in payment information, Stop)",
+        "NotCoExistence(Fill in payment information, Stop)",
+        "Precedence(Send payment request, Fill in payment information)",
+        "Precedence(Send payment request, Stop)",
+        "Precedence(Determine administrative expenses, Send payment request)",
+        "Response(Fill in payment information, Process payment)",
+        "Precedence(Fill in payment information, Process payment)",
+        "Response(Process payment, Produce signed excerpt)",
+        "Precedence(Process payment, Produce signed excerpt)",
+        "Response(Produce signed excerpt, Send excerpt)",
+        "Precedence(Produce signed excerpt, Send excerpt)",
+        "Response(Produce signed excerpt, Archive)"
+      ],
+      "behavior_sufficiently_shown": true,
+      "sufficiency_reason": "No change is justified this round. All five r10 cases are acceptable and are already permitted by the current specification (they only add allowed repetitions/extra occurrences: re-determining expenses, early/trailing Archive, extra payment requests). The one flagged contradiction, r2_scenario_42, is internally inconsistent: its explanation literally states a violation ('archiving must follow later... required ordering is broken') while being labeled acceptable. Weakening Response(Produce signed excerpt, Archive) to satisfy that lone label would directly violate the clearly reasoned rejections r3_scenario_44 and r3_scenario_64 and would contradict every accepted case from rounds 4-10, all of which archive after producing the excerpt. The label, not the constraint, is the anomaly, so the specification is left unchanged. Behavior is sufficiently shown: each of the 13 rules has a shown case separating it from a stricter form (Init r1_13; Choice r2_40; NotCoExistence r1_14; Send-prec-Fill r1_15; Send-prec-Stop r2_41; Determine-prec-Send r1_16; Response/Prec Fill->Process r1_17/18; Process->Produce r1_19/20; Produce->Send r1_21/22; Produce->Archive r3_44/64), so further rounds would add little.",
+      "contradicted_judgments": [
+        {
+          "feedback_id": "r2_scenario_42",
+          "activities": [
+            "Fill in e-form",
+            "Determine administrative expenses",
+            "Send payment request",
+            "Fill in payment information",
+            "Process payment",
+            "Archive",
+            "Produce signed excerpt",
+            "Send excerpt"
+          ],
+          "judgment": "acceptable",
+          "problem": "the current specification forbids this case"
+        }
+      ]
+    }
+  ],
+  "distinct_scenarios_shown": 65,
+  "runtime_seconds": 3175.7,
+  "usage_totals": {
+    "input_tokens": 450030,
+    "output_tokens": 310897,
+    "requests": 44
+  },
+  "tokens_spent": 738599,
+  "token_limit": 2000000,
+  "estimated_dollars_at_peak_rates": 0.5081
+}

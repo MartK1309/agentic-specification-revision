@@ -1,0 +1,40 @@
+{
+  "description": "Mixed start. Hand-picked on 2026-11-13 for methodology increment 24.0. The relaxed rules of the under-constrained start plus the three wrong rules of the over-constrained start.",
+  "label": "mixed",
+  "rules": [
+    {
+      "rule": "RespondedExistence(program admission, counseling)",
+      "type": "weaker",
+      "gold_rule": "Response(program admission, counseling)"
+    },
+    {
+      "rule": "RespondedExistence(start surgery, antibiotic prophylaxis)",
+      "type": "weaker",
+      "gold_rule": "Precedence(antibiotic prophylaxis, start surgery)"
+    },
+    {
+      "rule": "RespondedExistence(end surgery, multimodal analgesia)",
+      "type": "weaker",
+      "gold_rule": "Response(end surgery, multimodal analgesia)"
+    },
+    {
+      "rule": "ChainResponse(end surgery, early mobilization)",
+      "type": "stricter",
+      "gold_rule": "Response(end surgery, early mobilization)",
+      "template_group": "relation",
+      "contradicted_by": "The steps after the start of surgery and after the end of surgery can also occur in any order and can be repeated, and surgery can be started and ended more than once."
+    },
+    {
+      "rule": "AtMost1(program admission)",
+      "type": "extra",
+      "template_group": "existence",
+      "contradicted_by": "Program admission and counseling can be repeated."
+    },
+    {
+      "rule": "NotResponse(end surgery, start surgery)",
+      "type": "extra",
+      "template_group": "negative relation",
+      "contradicted_by": "The steps after the start of surgery and after the end of surgery can also occur in any order and can be repeated, and surgery can be started and ended more than once."
+    }
+  ]
+}

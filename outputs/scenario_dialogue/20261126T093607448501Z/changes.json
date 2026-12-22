@@ -1,0 +1,390 @@
+[
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_22",
+      "r1_scenario_26",
+      "r1_scenario_1"
+    ],
+    "reason": "Expert states every program admission must be followed LATER by counseling; mere co-occurrence (RespondedExistence) is too weak, so strengthen to Response.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "program admission",
+      "counseling"
+    ],
+    "replaced_constraint": "RespondedExistence(program admission, counseling)",
+    "constraint": "Response(program admission, counseling)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_25",
+      "r1_scenario_27",
+      "r1_scenario_24",
+      "r1_scenario_11"
+    ],
+    "reason": "Expert requires multimodal analgesia to occur AFTER end surgery (in r1_11/27 it occurs before and is still rejected), so RespondedExistence is too weak; strengthen to Response.",
+    "action": "change",
+    "current_template": "RespondedExistence",
+    "current_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "multimodal analgesia"
+    ],
+    "replaced_constraint": "RespondedExistence(end surgery, multimodal analgesia)",
+    "constraint": "Response(end surgery, multimodal analgesia)",
+    "direction": "stricter",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_18",
+      "r1_scenario_1"
+    ],
+    "reason": "Expert says the pathway should begin with program admission; r1_18 starts with bowel preparation and r1_1 starts with counseling, both rejected.",
+    "action": "add",
+    "template": "Init",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "Init(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23",
+      "r1_scenario_27",
+      "r1_scenario_21",
+      "r1_scenario_6"
+    ],
+    "reason": "Start surgery must be preceded by counseling; these cases start surgery without prior counseling and are rejected.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "counseling",
+      "start surgery"
+    ],
+    "constraint": "Precedence(counseling, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23",
+      "r1_scenario_27",
+      "r1_scenario_21",
+      "r1_scenario_6"
+    ],
+    "reason": "Start surgery must be preceded by carbohydrate loading; these cases lack it before start surgery and are rejected.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "carbohydrate loading",
+      "start surgery"
+    ],
+    "constraint": "Precedence(carbohydrate loading, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23",
+      "r1_scenario_27",
+      "r1_scenario_21",
+      "r1_scenario_6"
+    ],
+    "reason": "Start surgery must be preceded by thromboprophylaxis; these cases lack it before start surgery and are rejected.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "thromboprophylaxis",
+      "start surgery"
+    ],
+    "constraint": "Precedence(thromboprophylaxis, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_21",
+      "r1_scenario_6",
+      "r1_scenario_23",
+      "r1_scenario_27"
+    ],
+    "reason": "Antibiotic prophylaxis must occur before start surgery; r1_21 has it after the start and the others lack a prior one, all rejected.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "antibiotic prophylaxis",
+      "start surgery"
+    ],
+    "constraint": "Precedence(antibiotic prophylaxis, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23",
+      "r1_scenario_18",
+      "r1_scenario_21",
+      "r1_scenario_6"
+    ],
+    "reason": "Every start surgery must be followed by normovolemia; r1_18/23/6 omit it and r1_21 places it before the start, all rejected.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "normovolemia"
+    ],
+    "constraint": "Response(start surgery, normovolemia)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23",
+      "r1_scenario_18",
+      "r1_scenario_21",
+      "r1_scenario_6"
+    ],
+    "reason": "Every start surgery must be followed by ponv; r1_18/23/6 omit it and r1_21 places it before the start, all rejected.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "ponv"
+    ],
+    "constraint": "Response(start surgery, ponv)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_23",
+      "r1_scenario_18",
+      "r1_scenario_21",
+      "r1_scenario_6"
+    ],
+    "reason": "Every start surgery must be followed by laparoscopy; r1_18/23/6 omit it and r1_21 places it before the start, all rejected.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "start surgery",
+      "laparoscopy"
+    ],
+    "constraint": "Response(start surgery, laparoscopy)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_25",
+      "r1_scenario_27",
+      "r1_scenario_24",
+      "r1_scenario_11"
+    ],
+    "reason": "Every end surgery must be followed by nasogastric tube removal; all these rejected end-surgery cases omit it.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "nasogastric tube removal"
+    ],
+    "constraint": "Response(end surgery, nasogastric tube removal)",
+    "status": "applied"
+  },
+  {
+    "round": 1,
+    "feedback_ids": [
+      "r1_scenario_25",
+      "r1_scenario_27",
+      "r1_scenario_24",
+      "r1_scenario_11"
+    ],
+    "reason": "Every end surgery must be followed by early catheter removal; all these rejected end-surgery cases omit it.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "end surgery",
+      "early catheter removal"
+    ],
+    "constraint": "Response(end surgery, early catheter removal)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_39"
+    ],
+    "reason": "Expert accepted r2_scenario_39 with two program admissions, explicitly stating that repeated admission and counseling without an operation is allowed. The at-most-once rule therefore wrongly forbids an accepted case and must be removed.",
+    "action": "remove",
+    "template": "AtMost1",
+    "activities": [
+      "program admission"
+    ],
+    "constraint": "AtMost1(program admission)",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_38"
+    ],
+    "reason": "Expert accepted r2_scenario_38 where end surgery is followed only LATER (not immediately) by early mobilization among the four required follow-ups. The immediate-succession rule is too strict; weaken to Response while keeping the requirement that early mobilization eventually follows each end surgery.",
+    "action": "change",
+    "current_template": "ChainResponse",
+    "current_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "new_template": "Response",
+    "new_activities": [
+      "end surgery",
+      "early mobilization"
+    ],
+    "replaced_constraint": "ChainResponse(end surgery, early mobilization)",
+    "constraint": "Response(end surgery, early mobilization)",
+    "direction": "weaker",
+    "status": "applied"
+  },
+  {
+    "round": 2,
+    "feedback_ids": [
+      "r2_scenario_40",
+      "r2_scenario_47",
+      "r2_scenario_34",
+      "r2_scenario_36",
+      "r2_scenario_32",
+      "r2_scenario_30"
+    ],
+    "reason": "Every rejected case (30, 32, 34, 36, 40, 47) is rejected because a final laparoscopy has no subsequent end surgery; the expert states every laparoscopy must be followed by end surgery. No current constraint enforces this, so the case is still allowed and a response requirement is needed.",
+    "action": "add",
+    "template": "Response",
+    "activities": [
+      "laparoscopy",
+      "end surgery"
+    ],
+    "constraint": "Response(laparoscopy, end surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 3,
+    "feedback_ids": [
+      "r3_scenario_67"
+    ],
+    "reason": "Expert accepted r3_scenario_67 where an end surgery occurs before a later start surgery, stating the first end's position is not barred. This NotResponse rule wrongly forbids that accepted case; no rejected case relies on it (they all violate independent Response/Precedence rules), so it must be removed.",
+    "action": "remove",
+    "template": "NotResponse",
+    "activities": [
+      "end surgery",
+      "start surgery"
+    ],
+    "constraint": "NotResponse(end surgery, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 5,
+    "feedback_ids": [
+      "r5_scenario_102"
+    ],
+    "reason": "r5_scenario_102 is rejected because end surgery occurs with no start surgery at all; the expert allows non-operative courses to stop at admission/counseling/preparation. The existence form (not Precedence) is used so that the accepted end-before-start case r3_scenario_67 stays admissible.",
+    "action": "add",
+    "template": "RespondedExistence",
+    "activities": [
+      "end surgery",
+      "start surgery"
+    ],
+    "constraint": "RespondedExistence(end surgery, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 6,
+    "feedback_ids": [
+      "r6_scenario_142",
+      "r2_scenario_38"
+    ],
+    "reason": "Latest round accepts r6_scenario_142 (end surgery, no start surgery), as it did r2_scenario_38 earlier. The round-5 RespondedExistence(end surgery, start surgery) now forbids these accepted end-only courses, so it is too strict and must go. (This conflicts with the round-5 rejection of the identical r5_scenario_102; the latest verdict wins.)",
+    "action": "remove",
+    "template": "RespondedExistence",
+    "activities": [
+      "end surgery",
+      "start surgery"
+    ],
+    "constraint": "RespondedExistence(end surgery, start surgery)",
+    "status": "applied"
+  },
+  {
+    "round": 7,
+    "feedback_ids": [
+      "r7_scenario_163"
+    ],
+    "reason": "r7_scenario_163 is rejected because gut stimulation appears before end surgery and never after it. Every accepted case that contains gut stimulation (r4_scenario_89) has it after end surgery, while accepted operative cases may omit it entirely (r3_52, r5_92, r6_122, r7_143), so a Response rule is too strong: gut stimulation may occur only once an end surgery has occurred.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "end surgery",
+      "gut stimulation"
+    ],
+    "constraint": "Precedence(end surgery, gut stimulation)",
+    "status": "applied"
+  },
+  {
+    "round": 7,
+    "feedback_ids": [
+      "r7_scenario_163"
+    ],
+    "reason": "Same rejection: audit occurs before end surgery with no later occurrence. r4_scenario_89 (accepted) has audit after end surgery, and accepted cases may omit audit, so an ordering requirement rather than a mandatory-occurrence rule is justified.",
+    "action": "add",
+    "template": "Precedence",
+    "activities": [
+      "end surgery",
+      "audit"
+    ],
+    "constraint": "Precedence(end surgery, audit)",
+    "status": "applied"
+  },
+  {
+    "round": 8,
+    "feedback_ids": [
+      "r8_scenario_185"
+    ],
+    "reason": "r8_scenario_185 is accepted although gut stimulation precedes the only end surgery (no start surgery). Precedence(end, gut) wrongfully forbids it. No single (end, gut) ordering fits all accepted cases (r4_89 requires end-before-gut, r8_185 gut-before-end), so it must be removed.",
+    "action": "remove",
+    "template": "Precedence",
+    "activities": [
+      "end surgery",
+      "gut stimulation"
+    ],
+    "constraint": "Precedence(end surgery, gut stimulation)",
+    "status": "applied"
+  },
+  {
+    "round": 8,
+    "feedback_ids": [
+      "r8_scenario_186"
+    ],
+    "reason": "r8_scenario_186 is accepted although audit precedes the only end surgery (no start surgery). Precedence(end, audit) wrongfully forbids it. Accepted cases also place audit after end (r4_89), so no single (end, audit) ordering holds for all accepted cases and the constraint must go.",
+    "action": "remove",
+    "template": "Precedence",
+    "activities": [
+      "end surgery",
+      "audit"
+    ],
+    "constraint": "Precedence(end surgery, audit)",
+    "status": "applied"
+  }
+]

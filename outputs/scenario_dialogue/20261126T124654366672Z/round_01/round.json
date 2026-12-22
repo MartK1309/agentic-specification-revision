@@ -1,0 +1,215 @@
+{
+  "round": 1,
+  "scenarios": [
+    "scenario_23",
+    "scenario_25",
+    "scenario_27",
+    "scenario_24",
+    "scenario_22",
+    "scenario_16",
+    "scenario_2",
+    "scenario_19",
+    "scenario_9",
+    "scenario_26",
+    "scenario_1"
+  ],
+  "unacceptable": 11,
+  "disagreements": 5,
+  "rule_tests_shown": [
+    "scenario_22",
+    "scenario_23",
+    "scenario_24",
+    "scenario_25",
+    "scenario_26",
+    "scenario_27"
+  ],
+  "untested_rules_after": [
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Response(Pre-enrol in the program, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_22",
+        "r1_scenario_25",
+        "r1_scenario_26",
+        "r1_scenario_27",
+        "r1_scenario_19",
+        "r1_scenario_1",
+        "r1_scenario_16"
+      ],
+      "reason": "Every rejected case is faulted for not starting with account creation ('does not start with account creation', 'the account is not created first'), so account creation must be the initial activity of each case.",
+      "action": "add",
+      "template": "Init",
+      "activities": [
+        "Create a candidate account"
+      ],
+      "constraint": "Init(Create a candidate account)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_25",
+        "r1_scenario_27",
+        "r1_scenario_16",
+        "r1_scenario_19",
+        "r1_scenario_1"
+      ],
+      "reason": "Pre-enrolment is rejected repeatedly for lacking a prior fee payment ('pre-enrolment lacks a prior fee payment'), so the subscription fee must be paid before pre-enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pay subscription fee",
+        "Pre-enrol in the program"
+      ],
+      "constraint": "Precedence(Pay subscription fee, Pre-enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_25",
+        "r1_scenario_27",
+        "r1_scenario_26"
+      ],
+      "reason": "Enrolment is rejected for having 'no prior uploaded certificates', so certificates must be uploaded before enrolment.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Upload certificates",
+        "Enrol in the program"
+      ],
+      "constraint": "Precedence(Upload certificates, Enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_26"
+      ],
+      "reason": "Enrolment occurs before pre-enrolment in both rejected cases ('enrolment also comes before the required pre-enrolment'); the existing Response rule allows this order, so a precedence rule is required.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Pre-enrol in the program",
+        "Enrol in the program"
+      ],
+      "constraint": "Precedence(Pre-enrol in the program, Enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_27",
+        "r1_scenario_26",
+        "r1_scenario_19",
+        "r1_scenario_1"
+      ],
+      "reason": "Admission notifications are rejected for having 'no preceding evaluation phase', so an evaluation phase must occur before the admission notification.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive admission notification"
+      ],
+      "constraint": "Precedence(Enter evaluation phase, Receive admission notification)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_1"
+      ],
+      "reason": "The leading rejection notification is rejected because 'that notification has no preceding evaluation', so rejection also requires a prior evaluation phase.",
+      "action": "add",
+      "template": "Precedence",
+      "activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "constraint": "Precedence(Enter evaluation phase, Receive rejection notification)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16"
+      ],
+      "reason": "Explicit rejection reason: 'pre-enrolment occurs twice although it is allowed only once'.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Pre-enrol in the program"
+      ],
+      "constraint": "AtMost1(Pre-enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_16"
+      ],
+      "reason": "Explicit rejection reason: 'enrolment also occurs twice'.",
+      "action": "add",
+      "template": "AtMost1",
+      "activities": [
+        "Enrol in the program"
+      ],
+      "constraint": "AtMost1(Enrol in the program)"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_9",
+        "r1_scenario_23"
+      ],
+      "reason": "Rejected because a second evaluation phase follows without a new registration since the previous evaluation; plain Precedence allows this, so it is tightened to require a fresh registration before each evaluation.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "replaced_constraint": "Precedence(Register for selection round, Enter evaluation phase)",
+      "constraint": "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+      "direction": "stricter"
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_2"
+      ],
+      "reason": "Rejected because 'the first registration is not followed by an evaluation phase before the next registration', so each registration must be followed by an evaluation before another registration occurs.",
+      "action": "add",
+      "template": "AlternateResponse",
+      "activities": [
+        "Register for selection round",
+        "Enter evaluation phase"
+      ],
+      "constraint": "AlternateResponse(Register for selection round, Enter evaluation phase)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Precedence(Create a candidate account, Register for selection round)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Enrol in the program)",
+    "Response(Pre-enrol in the program, Enrol in the program)",
+    "Init(Create a candidate account)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Enter evaluation phase, Receive admission notification)",
+    "Precedence(Enter evaluation phase, Receive rejection notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "No acceptable scenario has been confirmed yet \u2014 all eleven round-1 cases were rejected, so each rule is only supported by negative evidence. Untested behaviour remains: whether fee payment must lead to pre-enrolment, whether certificate upload may precede admission notification, whether rejection and admission exclude each other, and whether a registration without any evaluation is legal (which the new AlternateResponse forbids). Further scenarios are needed.",
+  "contradicted_judgments": []
+}

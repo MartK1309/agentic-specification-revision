@@ -1,0 +1,46 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_24"
+      ],
+      "reason": "The expert accepted a case ending with Stop that never runs Process payment, so Process payment is not universally required (the Stop branch legitimately omits it). Removing this Existence constraint stops forbidding that accepted path.",
+      "action": "remove",
+      "template": "Existence",
+      "activities": [
+        "Process payment"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_25"
+      ],
+      "reason": "The expert accepted a case where Determine administrative expenses repeats after Send payment request, explicitly allowing the repetition. This NotResponse ordering prohibition is therefore too strict and must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "Send payment request",
+        "Determine administrative expenses"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_23"
+      ],
+      "reason": "The expert accepted Produce signed excerpt followed by Send excerpt and only later Archive, noting archiving after production is fine and no archive/send order is required. Weakening the immediate-follow requirement to eventual-follow keeps Archive required per production (scenario 21 stays rejected) without forcing it right after.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Most rules are separated from stricter forms by the rejected/accepted pairs, but several precedence rules (Determine\u2192Send request, Send request\u2192Stop, Send request\u2192Fill info, Produce\u2192Send) have not been probed with intervening activities, and no rejected case tests a scenario with neither Stop nor payment information. These behaviors are still worth showing, so I cannot yet say the behavior is fully exemplified.",
+  "behavior_sufficiently_shown": false
+}

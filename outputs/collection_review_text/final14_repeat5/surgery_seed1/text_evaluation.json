@@ -1,0 +1,5926 @@
+{
+  "run_config": {
+    "stage": "reasoning",
+    "model": "ocg/deepseek-v4.1-flash",
+    "inference_provider": "9router",
+    "base_url": "<inference-endpoint>",
+    "grounding_methods": [
+      "none",
+      "prompt_injection"
+    ],
+    "temperature": null,
+    "reasoning_effort": "high",
+    "thinking": true,
+    "repeat": 5,
+    "stability_checkpoints": [
+      5
+    ],
+    "task_set": "full",
+    "gradable_only": false,
+    "limit": null,
+    "task_count": 127,
+    "max_traces": 20,
+    "max_events": 60,
+    "domain_context_path": "data/evaluation_collection/surgery/documentation.txt",
+    "prompt_revision": 14,
+    "defer_guidance": false,
+    "show_traces": true,
+    "show_measures": false,
+    "show_scenarios": false,
+    "git_commit": "3f6fe54-dirty",
+    "generated_at": "2026-11-16T10:01:30+00:00"
+  },
+  "inputs": {
+    "process": "surgery",
+    "seed": 1,
+    "exploratory": false,
+    "input_hashes": {
+      "reference_model.json": "ad92f587fca1fafd2603bd14b008f3ffd8c4786cbf81b4e7a2aac4292f14727a",
+      "documentation.txt": "09e4a95118c638b2308cf10f89c56cc4e704eb7ac025708427efed0e1a4ef803",
+      "labels.json": "d3628d9ae9853e26bff1a35b458aeb56cc29f1862041ec8cdab163d6539bb05e",
+      "near_miss_seed1.json": "4287dc67a905127e782e827198128f8be4ca29d55b267073383c3baf17b15dbe",
+      "noisy_log_seed1.xes": "8a78e6677528b581cf97cfe13c4b0a08d9307bdea76fee61f68b05a1ea909d54",
+      "near_miss_seed2.json": "d9e38c2338b3fd36b3ffa7c51b0c4f853b435f1c85c1825b435dfab68a42ec0e",
+      "noisy_log_seed2.xes": "6d6006db95f2fdf613721fe4bf48ba9771a9e5e3e143cae46deba5c8500d386f",
+      "near_miss_seed3.json": "1e83f2a509cafbc8ac524795957735a5b377a40bdfaf747bed53f3b374711987",
+      "noisy_log_seed3.xes": "a021653482eb0b96a70d05429e8589b737a2356476cf9af1593f9692b295b2f8"
+    },
+    "selection_sha256": "9fccd3100504ee19efa960a7e5b5b64e130925f3b93235d4089f8bcd19b01d50",
+    "settings": {
+      "config": {
+        "stage": "reasoning",
+        "model": "ocg/deepseek-v4.1-flash",
+        "inference_provider": "9router",
+        "base_url": "<inference-endpoint>",
+        "grounding_methods": [
+          "none",
+          "prompt_injection"
+        ],
+        "temperature": null,
+        "reasoning_effort": "high",
+        "thinking": true,
+        "repeat": 3,
+        "stability_checkpoints": [
+          3
+        ],
+        "task_set": "full",
+        "gradable_only": false,
+        "limit": null,
+        "task_count": 127,
+        "max_traces": 20,
+        "max_events": 60,
+        "domain_context_path": "data/evaluation_collection/surgery/documentation.txt",
+        "prompt_revision": 14,
+        "defer_guidance": false,
+        "show_traces": true,
+        "show_measures": false,
+        "show_scenarios": false,
+        "git_commit": "3f6fe54-dirty"
+      },
+      "stub": false,
+      "evaluation_policy": "text",
+      "policy_version": 1,
+      "include_unresolved": true
+    }
+  },
+  "repeats_completed": 5,
+  "estimated_dollars": 6.5646,
+  "answer_counts": {
+    "none": {
+      "keep": 635
+    },
+    "prompt_injection": {
+      "remove": 111,
+      "keep": 424,
+      "stricter": 88,
+      "relax": 12
+    }
+  },
+  "evaluation_policy": {
+    "evaluation_policy": "text",
+    "policy_version": 1,
+    "include_unresolved": true
+  },
+  "summary": {
+    "none": {
+      "primary": {
+        "rows": 61,
+        "calls": 305,
+        "failed_calls": 0,
+        "action_agreement": 0.8524590163934426,
+        "exact_agreement": 0.8524590163934426,
+        "flag_rate": 0.9770491803278688,
+        "keep_baseline": {
+          "action_agreement": 0.8524590163934426,
+          "exact_agreement": 0.8524590163934426
+        },
+        "by_document_action": {
+          "keep": {
+            "rows": 52,
+            "calls": 260,
+            "failed_calls": 0,
+            "action_agreement": 1.0,
+            "exact_agreement": 1.0,
+            "flag_rate": 0.9730769230769231,
+            "keep_baseline": {
+              "action_agreement": 1.0,
+              "exact_agreement": 1.0
+            }
+          },
+          "strengthen": {
+            "rows": 9,
+            "calls": 45,
+            "failed_calls": 0,
+            "action_agreement": 0.0,
+            "exact_agreement": 0.0,
+            "flag_rate": 1.0,
+            "keep_baseline": {
+              "action_agreement": 0.0,
+              "exact_agreement": 0.0
+            }
+          }
+        },
+        "by_document_status": {
+          "explicit": {
+            "rows": 14,
+            "calls": 70,
+            "failed_calls": 0,
+            "action_agreement": 0.6428571428571429,
+            "exact_agreement": 0.6428571428571429,
+            "flag_rate": 0.9285714285714286,
+            "keep_baseline": {
+              "action_agreement": 0.6428571428571429,
+              "exact_agreement": 0.6428571428571429
+            }
+          },
+          "implied": {
+            "rows": 47,
+            "calls": 235,
+            "failed_calls": 0,
+            "action_agreement": 0.9148936170212766,
+            "exact_agreement": 0.9148936170212766,
+            "flag_rate": 0.9914893617021276,
+            "keep_baseline": {
+              "action_agreement": 0.9148936170212766,
+              "exact_agreement": 0.9148936170212766
+            }
+          }
+        },
+        "answers_by_document_action": {
+          "keep": {
+            "keep": 260
+          },
+          "strengthen": {
+            "keep": 45
+          }
+        }
+      },
+      "unresolved": {
+        "rows": 66,
+        "calls": 330,
+        "failed_calls": 0,
+        "flag_rate": 0.9696969696969697,
+        "keep_baseline": {
+          "flag_rate": 0.0
+        },
+        "answers": {
+          "keep": 330
+        }
+      }
+    },
+    "prompt_injection": {
+      "primary": {
+        "rows": 61,
+        "calls": 305,
+        "failed_calls": 0,
+        "action_agreement": 0.898360655737705,
+        "exact_agreement": 0.898360655737705,
+        "flag_rate": 0.04262295081967213,
+        "keep_baseline": {
+          "action_agreement": 0.8524590163934426,
+          "exact_agreement": 0.8524590163934426
+        },
+        "by_document_action": {
+          "keep": {
+            "rows": 52,
+            "calls": 260,
+            "failed_calls": 0,
+            "action_agreement": 0.8807692307692307,
+            "exact_agreement": 0.8807692307692307,
+            "flag_rate": 0.05,
+            "keep_baseline": {
+              "action_agreement": 1.0,
+              "exact_agreement": 1.0
+            }
+          },
+          "strengthen": {
+            "rows": 9,
+            "calls": 45,
+            "failed_calls": 0,
+            "action_agreement": 1.0,
+            "exact_agreement": 1.0,
+            "flag_rate": 0.0,
+            "keep_baseline": {
+              "action_agreement": 0.0,
+              "exact_agreement": 0.0
+            }
+          }
+        },
+        "by_document_status": {
+          "explicit": {
+            "rows": 14,
+            "calls": 70,
+            "failed_calls": 0,
+            "action_agreement": 1.0,
+            "exact_agreement": 1.0,
+            "flag_rate": 0.0,
+            "keep_baseline": {
+              "action_agreement": 0.6428571428571429,
+              "exact_agreement": 0.6428571428571429
+            }
+          },
+          "implied": {
+            "rows": 47,
+            "calls": 235,
+            "failed_calls": 0,
+            "action_agreement": 0.8680851063829788,
+            "exact_agreement": 0.8680851063829788,
+            "flag_rate": 0.05531914893617021,
+            "keep_baseline": {
+              "action_agreement": 0.9148936170212766,
+              "exact_agreement": 0.9148936170212766
+            }
+          }
+        },
+        "answers_by_document_action": {
+          "keep": {
+            "keep": 229,
+            "stricter": 31
+          },
+          "strengthen": {
+            "stricter": 45
+          }
+        }
+      },
+      "unresolved": {
+        "rows": 66,
+        "calls": 330,
+        "failed_calls": 0,
+        "flag_rate": 0.4484848484848485,
+        "keep_baseline": {
+          "flag_rate": 0.0
+        },
+        "answers": {
+          "remove": 111,
+          "keep": 195,
+          "stricter": 12,
+          "relax": 12
+        }
+      }
+    }
+  },
+  "units": [
+    {
+      "unit_id": "Responded Existence(start surgery, abdominal drainage)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, abdominal drainage)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, abdominal drainage)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, abdominal drainage)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "remove",
+        "remove",
+        "keep",
+        "stricter",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, end surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, end surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, end surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, end surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, carbohydrate loading)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, carbohydrate loading)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, carbohydrate loading)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, carbohydrate loading)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "stricter"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(audit, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(audit, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(audit, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(audit, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "stricter",
+        "keep",
+        "stricter",
+        "stricter",
+        "keep"
+      ],
+      "action_hits": 2,
+      "exact_hits": 2,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(end surgery, early mobilization)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, early mobilization)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(end surgery, early mobilization)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, early mobilization)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, gut stimulation)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, gut stimulation)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(laparoscopy, gut stimulation)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, gut stimulation)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "remove",
+        "keep",
+        "remove",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, thromboprophylaxis)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, thromboprophylaxis)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, thromboprophylaxis)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, thromboprophylaxis)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(early catheter removal, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(early catheter removal, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "remove",
+        "keep",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(bowel preparation, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(bowel preparation, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(bowel preparation, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(bowel preparation, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, normovolemia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, normovolemia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "remove",
+        "remove",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, normovolemia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, normovolemia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "keep",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, fasting)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, fasting)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, fasting)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, fasting)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(program admission, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(program admission, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(program admission, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(program admission, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(gut stimulation, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(gut stimulation, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, bowel preparation)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, bowel preparation)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, bowel preparation)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, bowel preparation)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, audit)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, audit)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, audit)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, audit)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "stricter",
+        "keep",
+        "remove",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(normovolemia, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(normovolemia, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(nasogastric tube removal, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(nasogastric tube removal, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(nasogastric tube removal, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(nasogastric tube removal, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 2,
+      "exact_hits": 2,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(normothermia, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(normothermia, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "remove",
+        "keep",
+        "keep",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(early catheter removal, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(early catheter removal, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(early catheter removal, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(early catheter removal, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 2,
+      "exact_hits": 2,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, carbohydrate loading)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, carbohydrate loading)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, carbohydrate loading)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, carbohydrate loading)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, end surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, end surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, normothermia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, normothermia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "remove",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(program admission, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(program admission, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(carbohydrate loading, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(carbohydrate loading, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(carbohydrate loading, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(carbohydrate loading, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "AtMost1(start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "AtMost1(start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "relax",
+        "relax",
+        "relax",
+        "relax",
+        "relax"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(ponv, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(ponv, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(carbohydrate loading, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(carbohydrate loading, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "remove",
+        "remove",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(preanesthesia, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(preanesthesia, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(preanesthesia, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(preanesthesia, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(thromboprophylaxis, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(thromboprophylaxis, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(thromboprophylaxis, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(thromboprophylaxis, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(counseling, program admission)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(program admission, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(counseling, program admission)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(program admission, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Response(start surgery, gut stimulation)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(start surgery, gut stimulation)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(start surgery, gut stimulation)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(start surgery, gut stimulation)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "relax",
+        "keep",
+        "remove",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(normothermia, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(normothermia, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(normothermia, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(normothermia, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "stricter",
+        "keep",
+        "keep",
+        "stricter"
+      ],
+      "action_hits": 3,
+      "exact_hits": 3,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(normovolemia, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(normovolemia, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(normovolemia, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(normovolemia, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 1,
+      "exact_hits": 1,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, ponv)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, ponv)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "remove",
+        "remove",
+        "remove",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(end surgery, audit)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, audit)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(end surgery, audit)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, audit)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "remove",
+        "keep",
+        "relax",
+        "relax",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, gut stimulation)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, gut stimulation)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, gut stimulation)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, gut stimulation)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, normothermia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, normothermia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, normothermia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, normothermia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, end surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, end surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, end surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, end surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, fasting)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, fasting)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(laparoscopy, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(laparoscopy, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "remove",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, nasogastric tube removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, nasogastric tube removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(abdominal drainage, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(abdominal drainage, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "remove",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(bowel preparation, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(bowel preparation, start surgery)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(bowel preparation, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(bowel preparation, start surgery)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "relax",
+        "remove",
+        "relax",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, preanesthesia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, preanesthesia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(multimodal analgesia, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(multimodal analgesia, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "remove",
+        "keep",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Response(laparoscopy, multimodal analgesia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, multimodal analgesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, multimodal analgesia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, multimodal analgesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(counseling, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(counseling, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "remove",
+        "keep",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, program admission)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, program admission)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, nasogastric tube removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, nasogastric tube removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, nasogastric tube removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, nasogastric tube removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(end surgery, gut stimulation)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, gut stimulation)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(end surgery, gut stimulation)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, gut stimulation)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "remove",
+        "keep",
+        "keep",
+        "relax",
+        "relax"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, nasogastric tube removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, nasogastric tube removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, nasogastric tube removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, nasogastric tube removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, bowel preparation)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, bowel preparation)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, bowel preparation)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, bowel preparation)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, preanesthesia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(preanesthesia, start surgery)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, preanesthesia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(preanesthesia, start surgery)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "remove",
+        "remove",
+        "stricter",
+        "remove",
+        "stricter"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, audit)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, audit)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, audit)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, audit)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(abdominal drainage, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(abdominal drainage, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, antibiotic prophylaxis)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, antibiotic prophylaxis)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "stricter",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, antibiotic prophylaxis)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, antibiotic prophylaxis)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "stricter"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(antibiotic prophylaxis, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(antibiotic prophylaxis, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(antibiotic prophylaxis, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(antibiotic prophylaxis, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, early catheter removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, early catheter removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, early catheter removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, early catheter removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(fasting, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(fasting, start surgery)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(fasting, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(fasting, start surgery)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Init(program admission)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Init(program admission)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Init(program admission)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Init(program admission)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(early mobilization, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(early mobilization, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(early mobilization, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(early mobilization, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, normovolemia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, normovolemia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, normovolemia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, normovolemia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Chain Response(fasting, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(fasting, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "remove",
+        "remove",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, normothermia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, normothermia)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, normothermia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, normothermia)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "stricter",
+        "stricter",
+        "keep",
+        "stricter",
+        "stricter"
+      ]
+    },
+    {
+      "unit_id": "Response(end surgery, nasogastric tube removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, nasogastric tube removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(end surgery, nasogastric tube removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, nasogastric tube removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(ponv, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(ponv, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(laparoscopy, early mobilization)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, early mobilization)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, early mobilization)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, early mobilization)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(end surgery, ponv)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(end surgery, ponv)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "stricter",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Existence(counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Existence(counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Existence(counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Existence(counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, gut stimulation)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, gut stimulation)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, ponv)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, ponv)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, ponv)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, ponv)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, carbohydrate loading)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(carbohydrate loading, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, carbohydrate loading)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(carbohydrate loading, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Not Chain Response(bowel preparation, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(bowel preparation, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "remove",
+        "keep",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Response(end surgery, multimodal analgesia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, multimodal analgesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(end surgery, multimodal analgesia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, multimodal analgesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(counseling, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Precedence(counseling, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Precedence(program admission, laparoscopy)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, laparoscopy)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, laparoscopy)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, laparoscopy)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(nasogastric tube removal, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(nasogastric tube removal, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(early catheter removal, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(early catheter removal, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "remove",
+        "remove",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Precedence(program admission, preanesthesia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, preanesthesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, preanesthesia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, preanesthesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(audit, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(audit, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "remove",
+        "remove",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, multimodal analgesia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, multimodal analgesia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "remove",
+        "keep",
+        "remove",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(start surgery, early mobilization)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(start surgery, early mobilization)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(start surgery, early mobilization)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(start surgery, early mobilization)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, early mobilization)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, early mobilization)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, early mobilization)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, early mobilization)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(ponv, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(ponv, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(ponv, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(ponv, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "stricter",
+        "keep",
+        "stricter",
+        "stricter",
+        "keep"
+      ],
+      "action_hits": 2,
+      "exact_hits": 2,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, abdominal drainage)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, abdominal drainage)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, abdominal drainage)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, abdominal drainage)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, antibiotic prophylaxis)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, antibiotic prophylaxis)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, antibiotic prophylaxis)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, antibiotic prophylaxis)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, audit)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, audit)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(carbohydrate loading, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(carbohydrate loading, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "remove",
+        "remove",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, ponv)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, ponv)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, ponv)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, ponv)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Precedence(program admission, normovolemia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, normovolemia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, normovolemia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, normovolemia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, end surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, end surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, end surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, end surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(gut stimulation, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(gut stimulation, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(gut stimulation, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(gut stimulation, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "stricter",
+        "stricter",
+        "keep",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 1,
+      "exact_hits": 1,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(preanesthesia, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(preanesthesia, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "remove",
+        "remove",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Response(laparoscopy, audit)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, audit)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(laparoscopy, audit)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, audit)"
+      ],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "remove",
+        "remove",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(multimodal analgesia, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(multimodal analgesia, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(multimodal analgesia, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(multimodal analgesia, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "stricter",
+        "keep",
+        "stricter",
+        "stricter",
+        "keep"
+      ],
+      "action_hits": 2,
+      "exact_hits": 2,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(abdominal drainage, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(abdominal drainage, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(abdominal drainage, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(abdominal drainage, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "stricter",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 4,
+      "exact_hits": 4,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, early catheter removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, early catheter removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, multimodal analgesia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, multimodal analgesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, multimodal analgesia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, multimodal analgesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Precedence(program admission, multimodal analgesia)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, multimodal analgesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, multimodal analgesia)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, multimodal analgesia)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(end surgery, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(end surgery, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "remove",
+        "remove",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Response(start surgery, early catheter removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(start surgery, early catheter removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(start surgery, early catheter removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(start surgery, early catheter removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, laparoscopy)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, laparoscopy)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 0,
+      "exact_hits": 0,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Responded Existence(start surgery, laparoscopy)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "strengthen",
+      "document_targets": [
+        "Response(start surgery, laparoscopy)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter",
+        "stricter"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": false,
+      "keep_baseline_exact": false
+    },
+    {
+      "unit_id": "Precedence(antibiotic prophylaxis, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(antibiotic prophylaxis, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(antibiotic prophylaxis, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(antibiotic prophylaxis, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, early catheter removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, early catheter removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(program admission, early catheter removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(program admission, early catheter removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Response(thromboprophylaxis, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(thromboprophylaxis, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "remove",
+        "remove",
+        "keep",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Precedence(thromboprophylaxis, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(thromboprophylaxis, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Precedence(thromboprophylaxis, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Precedence(thromboprophylaxis, start surgery)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, laparoscopy)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, laparoscopy)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "remove",
+        "remove",
+        "remove",
+        "remove",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(early mobilization, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(early mobilization, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "remove",
+        "keep",
+        "remove",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, abdominal drainage)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, abdominal drainage)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "remove"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, abdominal drainage)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, abdominal drainage)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "remove",
+        "remove",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Response(end surgery, early catheter removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, early catheter removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(end surgery, early catheter removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "explicit",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(end surgery, early catheter removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(fasting, counseling)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(fasting, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Responded Existence(fasting, counseling)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Responded Existence(fasting, counseling)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 1,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, nasogastric tube removal)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, nasogastric tube removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Response(laparoscopy, nasogastric tube removal)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "implied",
+      "document_action": "keep",
+      "document_targets": [
+        "Response(laparoscopy, nasogastric tube removal)"
+      ],
+      "determinate": true,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 0,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ],
+      "action_hits": 5,
+      "exact_hits": 5,
+      "keep_baseline_action": true,
+      "keep_baseline_exact": true
+    },
+    {
+      "unit_id": "Not Chain Precedence(nasogastric tube removal, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(nasogastric tube removal, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "remove",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, thromboprophylaxis)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, thromboprophylaxis)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 3,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, thromboprophylaxis)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, thromboprophylaxis)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(antibiotic prophylaxis, start surgery)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(antibiotic prophylaxis, start surgery)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "remove",
+        "remove",
+        "remove",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, early mobilization)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 5,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Response(start surgery, early mobilization)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "remove",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, early mobilization)",
+      "method": "none",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 4,
+      "answers": [
+        "keep",
+        "keep",
+        "keep",
+        "keep",
+        "keep"
+      ]
+    },
+    {
+      "unit_id": "Not Chain Precedence(start surgery, early mobilization)",
+      "method": "prompt_injection",
+      "process": "surgery",
+      "document_status": "flag",
+      "document_action": null,
+      "document_targets": [],
+      "determinate": false,
+      "calls": 5,
+      "failed_calls": 0,
+      "flagged_calls": 2,
+      "answers": [
+        "keep",
+        "remove",
+        "keep",
+        "keep",
+        "remove"
+      ]
+    }
+  ],
+  "repeat_sources": [
+    {
+      "combined_repeat": 0,
+      "source": "outputs/collection_review_text/final14/surgery_seed1/repeat_0.json",
+      "sha256": "7120dcfeae6448f3b4a9b3c8e6b8fcfe3411c8c7e548b113b50d2054b0605eb9"
+    },
+    {
+      "combined_repeat": 1,
+      "source": "outputs/collection_review_text/final14/surgery_seed1/repeat_1.json",
+      "sha256": "1f6a4c13503008edf9a334f8da3dc0715142d82505734c8e7d454c59c5cb2624"
+    },
+    {
+      "combined_repeat": 2,
+      "source": "outputs/collection_review_text/final14/surgery_seed1/repeat_2.json",
+      "sha256": "61e842d4c81b4cb5d50f592835eba3799f775b326054220e8696f04c929bed55"
+    },
+    {
+      "combined_repeat": 3,
+      "source": "outputs/collection_review_text/final14_topup2/surgery_seed1/repeat_0.json",
+      "sha256": "350aa8439fb52299cde3474bb89ba7b32be7fe1acca4c3ce5f5f9bbcbeb64641"
+    },
+    {
+      "combined_repeat": 4,
+      "source": "outputs/collection_review_text/final14_topup2/surgery_seed1/repeat_1.json",
+      "sha256": "16c71b9a39ccb131e413656712e8fa355c3a1ad13a0cce0495fc457f74b330df"
+    }
+  ],
+  "combination_note": "Offline combination of three original and two top-up repeats. Source inputs retained unchanged. Surgery pilot excluded.",
+  "rescore": {
+    "date": "2026-12-11",
+    "note": "Rescored offline from the saved repeats against the signed documentation labels. No model was called. Run inputs and prompts are unchanged.",
+    "labels": {
+      "path": "data/evaluation_collection/surgery/labels.json",
+      "sha256": "d447278b6f09d825e09e437cef644cbc1d4f899b8f849ad94432b2453f2eb6eb"
+    },
+    "near_misses": {
+      "path": "data/evaluation_collection/surgery/near_misses.json",
+      "sha256": "4287dc67a905127e782e827198128f8be4ca29d55b267073383c3baf17b15dbe"
+    }
+  }
+}

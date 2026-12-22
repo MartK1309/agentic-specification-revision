@@ -1,0 +1,51 @@
+{
+  "round": 9,
+  "scenarios": [
+    "scenario_119",
+    "scenario_88",
+    "scenario_116",
+    "scenario_118",
+    "scenario_120"
+  ],
+  "unacceptable": 0,
+  "disagreements": 0,
+  "rule_tests_shown": [],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "Precedence(Create a candidate account, Register for selection round)",
+    "AlternatePrecedence(Register for selection round, Enter evaluation phase)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "AtMost1(Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AtMost1(Enrol in the program)",
+    "AlternateResponse(Register for selection round, Enter evaluation phase)"
+  ],
+  "behavior_sufficiently_shown": true,
+  "sufficiency_reason": "No changes are warranted: all five latest scenarios (119, 88, 116, 118, 120) are acceptable and none is forbidden by the current specification, so there is no rejected behavior to newly constrain nor accepted behavior to relax. The single flagged contradiction (r2_scenario_53) is a stale consequence of the round-4 supersession \u2014 the expert rejected 80, 82 and 83, which are trailing registrations lacking a later evaluation (the same shape as 53), and rounds 5-9 consistently reinforce that AlternateResponse(Register, Enter evaluation) rule. Weakening it would re-admit the rejected cases, so it is correctly kept. On sufficiency: each rule is separated from its stricter form by a shown case \u2014 Init/AtMost1(Create) by r1_scenario_11/12; Precedence(Create,Register) throughout accepted cases; AlternatePrecedence(Register,Enter) by r1_scenario_13 (vs Precedence); Precedence(Upload score,Enter) by r1_scenario_14; AlternatePrecedence(Enter, admission/rejection) by r1_scenario_15/16; NotResponse by r1_scenario_17 vs r8_scenario_113; Precedence(Receive admission,Pre-enrol) by r1_scenario_18 and r1_scenario_6 (vs ChainPrecedence); ChainResponse(Pay,Pre-enrol) by r1_scenario_19; Precedence(Pay,Pre-enrol) by r1_scenario_20; AtMost1(Pre-enrol/Enrol) by r1_scenario_21/24; Precedence(Pre-enrol,Enrol) by r1_scenario_22; Precedence(Upload certificates,Enrol) by r1_scenario_23 (repeats allowed per r1_scenario_8); and AlternateResponse(Register,Enter) by r2_scenario_33/48 and r4_scenario_80/82/83 (rejected) versus r5_scenario_32 and r9_scenario_119/120 (later evaluation suffices, distinguishing it from ChainResponse/AlternatePrecedence). Every rule has been probed against its stricter forms, judgments across rounds 4-9 are stable, and further rounds would add little.",
+  "contradicted_judgments": [
+    {
+      "feedback_id": "r2_scenario_53",
+      "activities": [
+        "Create a candidate account",
+        "Upload admission test score",
+        "Register for selection round",
+        "Enter evaluation phase",
+        "Register for selection round"
+      ],
+      "judgment": "acceptable",
+      "problem": "the current specification forbids this case"
+    }
+  ]
+}

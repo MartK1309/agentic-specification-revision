@@ -1,0 +1,47 @@
+{
+  "round": 2,
+  "scenarios": [
+    "scenario_47",
+    "scenario_35",
+    "scenario_44",
+    "scenario_50",
+    "scenario_48",
+    "scenario_45",
+    "scenario_46",
+    "scenario_39",
+    "scenario_31",
+    "scenario_43",
+    "scenario_49",
+    "scenario_27",
+    "scenario_23"
+  ],
+  "unacceptable": 8,
+  "disagreements": 0,
+  "rule_tests_shown": [
+    "scenario_43",
+    "scenario_44",
+    "scenario_45",
+    "scenario_46",
+    "scenario_47",
+    "scenario_48",
+    "scenario_49",
+    "scenario_50"
+  ],
+  "untested_rules_after": [],
+  "too_large_rules_after": [],
+  "applied_changes": [],
+  "rejected_changes": [],
+  "model_after": [
+    "Init(examine patient)",
+    "Precedence(perform X ray, apply cast)",
+    "Response(apply cast, remove cast)",
+    "Precedence(apply cast, remove cast)",
+    "Response(perform surgery, prescribe rehabilitation)",
+    "Precedence(perform X ray, perform surgery)",
+    "Precedence(perform X ray, perform reposition)",
+    "AlternatePrecedence(check X ray risk, perform X ray)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The specification already classifies every latest feedback item correctly: all eight rejected cases are forbidden and all five accepted cases are permitted, with the accepts (39, 31, 35, 27) confirming the weaker Response/Precedence forms. No change is justified. However, the behavior is not fully shown: for check X ray risk \u2192 perform X ray, no accepted case places any activity between the risk check and the X-ray, so AlternatePrecedence cannot be separated from the stricter ChainPrecedence; and for Precedence(apply cast, remove cast) there is no accepted case with repeated removals lacking an intervening apply, so it is not separated from AlternatePrecedence. These untested distinctions make a further round worthwhile.",
+  "contradicted_judgments": []
+}

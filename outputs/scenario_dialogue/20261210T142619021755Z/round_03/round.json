@@ -1,0 +1,69 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_68",
+    "scenario_80",
+    "scenario_81",
+    "scenario_65",
+    "scenario_83",
+    "scenario_78",
+    "scenario_82",
+    "scenario_71",
+    "scenario_74"
+  ],
+  "unacceptable": 5,
+  "disagreements": 1,
+  "rule_tests_shown": [
+    "scenario_80",
+    "scenario_81",
+    "scenario_82",
+    "scenario_83"
+  ],
+  "untested_rules_after": [
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_65"
+      ],
+      "reason": "The expert rejects two rejection notifications with no evaluation between them, stating each rejection needs an evaluation since the previous rejection. Plain Precedence lets one evaluation justify repeated rejections, so the weaker form must be replaced by the alternating form; the accepted case r2_scenario_34 (single rejection after one evaluation) remains valid.",
+      "action": "change",
+      "current_template": "Precedence",
+      "current_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "new_template": "AlternatePrecedence",
+      "new_activities": [
+        "Enter evaluation phase",
+        "Receive rejection notification"
+      ],
+      "replaced_constraint": "Precedence(Enter evaluation phase, Receive rejection notification)",
+      "constraint": "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)",
+      "direction": "stricter"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Create a candidate account)",
+    "Init(Create a candidate account)",
+    "AtMost1(Create a candidate account)",
+    "NotResponse(Receive admission notification, Receive rejection notification)",
+    "ChainResponse(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Pay subscription fee, Pre-enrol in the program)",
+    "Precedence(Receive admission notification, Pre-enrol in the program)",
+    "Precedence(Pre-enrol in the program, Enrol in the program)",
+    "Precedence(Upload admission test score, Enter evaluation phase)",
+    "Precedence(Upload certificates, Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive admission notification)",
+    "AtMost1(Pre-enrol in the program)",
+    "AtMost1(Enter evaluation phase)",
+    "AtMost1(Enrol in the program)",
+    "AlternatePrecedence(Enter evaluation phase, Receive rejection notification)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "Most rules now have a distinguishing case (e.g., Init vs Existence by r2_scenario_54, NotResponse by r3_scenario_80, ChainResponse by r2_scenario_59, AlternatePrecedence(admission) by r2_scenario_29, AtMost1 variants by r2_scenario_55/44 and r3_scenario_83/82). But the expert's explanations for the repeated-evaluation rejections (r2_scenario_49, r3_scenario_82) say a new registration permits a fresh evaluation, while r3_scenario_82 has none and r2_scenario_34 shows registration is not required before a first evaluation. No shown case tests a second evaluation preceded by a new registration, so AtMost1(Enter evaluation phase) may be too strict and further rounds would add value.",
+  "contradicted_judgments": []
+}

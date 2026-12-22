@@ -1,0 +1,46 @@
+{
+  "changes": [
+    {
+      "feedback_ids": [
+        "r1_scenario_31"
+      ],
+      "reason": "Scenario 31 has two program admissions and is judged acceptable, with the expert stating repeated admission is allowed. AtMost1(program admission) forbids this, so it must be removed.",
+      "action": "remove",
+      "template": "AtMost1",
+      "activities": [
+        "program admission"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_32"
+      ],
+      "reason": "Scenario 32 contains an end surgery followed later by a start surgery and is judged acceptable. NotResponse(end surgery, start surgery) forbids this, so it must be removed.",
+      "action": "remove",
+      "template": "NotResponse",
+      "activities": [
+        "end surgery",
+        "start surgery"
+      ]
+    },
+    {
+      "feedback_ids": [
+        "r1_scenario_30"
+      ],
+      "reason": "Scenario 30 has end surgery followed immediately by multimodal analgesia with early mobilization only later, and is accepted. So end surgery->early mobilization is an eventual response, not an immediate chain.",
+      "action": "change",
+      "current_template": "ChainResponse",
+      "current_activities": [
+        "end surgery",
+        "early mobilization"
+      ],
+      "new_template": "Response",
+      "new_activities": [
+        "end surgery",
+        "early mobilization"
+      ]
+    }
+  ],
+  "sufficiency_reason": "Most ordering rules are now well separated from their stricter forms (Init/Response/Precedence each confirmed by rejected counter-cases, and the ChainResponse being relaxed to Response by scenario 30). However, several pre-operative activities (preanesthesia, fasting, bowel preparation) and intra-operative items (abdominal drainage, normothermia) have barely appeared in surgery cases, so it is still worth showing whether they must precede/follow start or end surgery before concluding the behavior is fully captured.",
+  "behavior_sufficiently_shown": false
+}

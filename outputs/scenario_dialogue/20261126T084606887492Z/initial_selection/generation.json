@@ -1,0 +1,357 @@
+[
+  {
+    "request": {
+      "purpose": "Test Precedence(check X ray risk, perform X ray) against stricter AlternatePrecedence: a second perform X ray after only one check X ray risk, which Precedence permits but AlternatePrecedence forbids.",
+      "include_activities": [],
+      "ordered_activities": [
+        "check X ray risk",
+        "perform X ray",
+        "perform X ray"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_1",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_2",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "perform X ray",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_3",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "prescribe rehabilitation",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_4",
+          "activities": [
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "perform X ray"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_5",
+          "activities": [
+            "check X ray risk",
+            "apply cast",
+            "perform X ray",
+            "perform X ray"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "examine patient",
+        "perform reposition",
+        "remove cast",
+        "perform surgery"
+      ],
+      "requests_remaining": 4
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(apply cast, perform X ray) against stricter Response: perform X ray before apply cast and no X ray afterward, which RespondedExistence permits but Response(apply cast, perform X ray) forbids.",
+      "include_activities": [],
+      "ordered_activities": [
+        "perform X ray",
+        "apply cast"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_6",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "apply cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_7",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "apply cast",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_8",
+          "activities": [
+            "check X ray risk",
+            "perform X ray",
+            "prescribe rehabilitation",
+            "apply cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_9",
+          "activities": [
+            "check X ray risk",
+            "apply cast",
+            "perform X ray",
+            "apply cast"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_10",
+          "activities": [
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform X ray",
+            "apply cast"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "examine patient",
+        "perform reposition",
+        "remove cast",
+        "perform surgery"
+      ],
+      "requests_remaining": 3
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(perform surgery, prescribe rehabilitation) against stricter Response: prescribe rehabilitation before perform surgery, which RespondedExistence permits but Response(perform surgery, prescribe rehabilitation) forbids.",
+      "include_activities": [],
+      "ordered_activities": [
+        "prescribe rehabilitation",
+        "perform surgery"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_11",
+          "activities": [
+            "prescribe rehabilitation",
+            "perform surgery"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_12",
+          "activities": [
+            "prescribe rehabilitation",
+            "check X ray risk",
+            "perform surgery"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_13",
+          "activities": [
+            "prescribe rehabilitation",
+            "perform surgery",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_14",
+          "activities": [
+            "check X ray risk",
+            "prescribe rehabilitation",
+            "perform surgery"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_15",
+          "activities": [
+            "perform surgery",
+            "prescribe rehabilitation",
+            "perform surgery"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [
+        "examine patient",
+        "perform reposition",
+        "remove cast"
+      ],
+      "requests_remaining": 2
+    }
+  },
+  {
+    "request": {
+      "purpose": "Cover activities not yet shown (examine patient, perform reposition, remove cast) together with the surgery\u2013rehabilitation path, and explore different orderings and possible repetitions.",
+      "include_activities": [
+        "examine patient",
+        "perform reposition",
+        "remove cast",
+        "perform surgery",
+        "prescribe rehabilitation"
+      ],
+      "ordered_activities": [],
+      "minimum_events": 5,
+      "planner": "diverse",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_16",
+          "activities": [
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "examine patient",
+            "perform reposition",
+            "remove cast",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_17",
+          "activities": [
+            "perform reposition",
+            "perform reposition",
+            "perform reposition",
+            "perform reposition",
+            "perform reposition",
+            "examine patient",
+            "remove cast",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_18",
+          "activities": [
+            "remove cast",
+            "remove cast",
+            "remove cast",
+            "remove cast",
+            "remove cast",
+            "examine patient",
+            "perform reposition",
+            "perform surgery",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 1
+    }
+  },
+  {
+    "request": {
+      "purpose": "Test RespondedExistence(perform surgery, prescribe rehabilitation) against stricter ChainResponse: prescribe rehabilitation after perform surgery but with examine patient in between, which RespondedExistence permits but ChainResponse(perform surgery, prescribe rehabilitation) forbids.",
+      "include_activities": [],
+      "ordered_activities": [
+        "perform surgery",
+        "examine patient",
+        "prescribe rehabilitation"
+      ],
+      "minimum_events": null,
+      "planner": "topk",
+      "plan_count": 5,
+      "bound": null
+    },
+    "result": {
+      "scenarios": [
+        {
+          "id": "scenario_19",
+          "activities": [
+            "perform surgery",
+            "examine patient",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_20",
+          "activities": [
+            "perform surgery",
+            "examine patient",
+            "check X ray risk",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_21",
+          "activities": [
+            "perform surgery",
+            "examine patient",
+            "prescribe rehabilitation",
+            "check X ray risk"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_22",
+          "activities": [
+            "perform surgery",
+            "check X ray risk",
+            "examine patient",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        },
+        {
+          "id": "scenario_23",
+          "activities": [
+            "perform surgery",
+            "prescribe rehabilitation",
+            "examine patient",
+            "prescribe rehabilitation"
+          ],
+          "already_judged": false
+        }
+      ],
+      "activities_not_yet_generated": [],
+      "requests_remaining": 0
+    }
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "round": 3,
+  "scenarios": [
+    "scenario_71",
+    "scenario_58",
+    "scenario_69",
+    "scenario_77",
+    "scenario_74",
+    "scenario_78",
+    "scenario_52",
+    "scenario_75",
+    "scenario_45",
+    "scenario_50",
+    "scenario_76",
+    "scenario_73",
+    "scenario_79",
+    "scenario_72",
+    "scenario_68",
+    "scenario_63",
+    "scenario_70"
+  ],
+  "unacceptable": 11,
+  "disagreements": 3,
+  "rule_tests_shown": [
+    "scenario_68",
+    "scenario_69",
+    "scenario_70",
+    "scenario_71",
+    "scenario_72",
+    "scenario_73",
+    "scenario_74",
+    "scenario_75",
+    "scenario_76",
+    "scenario_77",
+    "scenario_78",
+    "scenario_79"
+  ],
+  "untested_rules_after": [
+    "Precedence(Send payment request, Stop)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)"
+  ],
+  "too_large_rules_after": [],
+  "applied_changes": [
+    {
+      "feedback_ids": [
+        "r3_scenario_76"
+      ],
+      "reason": "r3_scenario_76 is acceptable: an earlier optional Archive before the signed excerpt is produced is allowed. Precedence(Produce signed excerpt, Archive) wrongly forbids this. The required later archiving is already covered by Response(Produce signed excerpt, Archive).",
+      "action": "remove",
+      "template": "Precedence",
+      "activities": [
+        "Produce signed excerpt",
+        "Archive"
+      ],
+      "constraint": "Precedence(Produce signed excerpt, Archive)"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_79",
+        "r2_scenario_33",
+        "r1_scenario_15"
+      ],
+      "reason": "r3_scenario_79 is acceptable even though a repeated Fill in e-form is not followed by Fill in payment information; the expert allows filling the e-form again. The earlier requirement that an e-form has a payment-side follow-up is better expressed as a choice between payment information and Stop.",
+      "action": "remove",
+      "template": "Response",
+      "activities": [
+        "Fill in e-form",
+        "Fill in payment information"
+      ],
+      "constraint": "Response(Fill in e-form, Fill in payment information)"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_79",
+        "r2_scenario_33",
+        "r1_scenario_15"
+      ],
+      "reason": "r2_scenario_33 and r1_scenario_15 were rejected because after the e-form there was neither payment information nor a stop. r3_scenario_79 shows repeated e-forms need not each be followed by payment information. Choice ensures at least one payment-side follow-up (payment information or Stop) occurs, which Init ties to after the first e-form.",
+      "action": "add",
+      "template": "Choice",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ],
+      "constraint": "Choice(Fill in payment information, Stop)"
+    },
+    {
+      "feedback_ids": [
+        "r3_scenario_63",
+        "r3_scenario_77"
+      ],
+      "reason": "r3_scenario_63 and r3_scenario_77 are rejected; the expert states stopping and payment information are mutually exclusive, and a stopped request must not continue with payment information, processing, excerpt production, or sending. This mutual exclusion, with existing precedences, forbids those later steps.",
+      "action": "add",
+      "template": "NotCoExistence",
+      "activities": [
+        "Fill in payment information",
+        "Stop"
+      ],
+      "constraint": "NotCoExistence(Fill in payment information, Stop)"
+    }
+  ],
+  "rejected_changes": [],
+  "model_after": [
+    "Existence(Fill in e-form)",
+    "Init(Fill in e-form)",
+    "Precedence(Determine administrative expenses, Send payment request)",
+    "Precedence(Send payment request, Fill in payment information)",
+    "Response(Fill in payment information, Process payment)",
+    "Response(Process payment, Produce signed excerpt)",
+    "Precedence(Process payment, Produce signed excerpt)",
+    "Response(Produce signed excerpt, Archive)",
+    "Response(Produce signed excerpt, Send excerpt)",
+    "Precedence(Produce signed excerpt, Send excerpt)",
+    "Precedence(Send payment request, Stop)",
+    "Precedence(Fill in payment information, Process payment)",
+    "Choice(Fill in payment information, Stop)",
+    "NotCoExistence(Fill in payment information, Stop)"
+  ],
+  "behavior_sufficiently_shown": false,
+  "sufficiency_reason": "The new Choice(Fill in payment information, Stop) and NotCoExistence(Fill in payment information, Stop) constraints have not been validated by an accepted case where Stop is the payment-side outcome. We should test a valid stop-only case (e-form, determine expenses, send request, stop) to confirm the expert accepts Stop as the alternative to payment information and that no later payment or excerpt steps are expected.",
+  "contradicted_judgments": []
+}

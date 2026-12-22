@@ -1,0 +1,10 @@
+{
+  "explanation": "Selected five new, unjudged cases that separate the remaining lenient/strict rule alternatives. scenario_160: one payment-information entry reused by three payment processings, with an Archive in between \u2014 the exact case allowed by Precedence(Fill in payment information, Process payment) but forbidden by its AlternatePrecedence and ChainPrecedence forms. scenario_103: two information entries feeding a single processing plus Send excerpt before the final Archive (tests Precedence vs AlternatePrecedence and confirms no hidden Archive/Send order). scenario_161: two back-to-back payment requests after one expense determination \u2014 separates the RespondedExistence + NotResponse pair from AlternatePrecedence(Determine administrative expenses, Send payment request). scenario_91: a second payment-information entry after processing that does get its own later processing, and one produced excerpt serving two processings \u2014 contrasts with rejected r4_scenario_115 and r2_scenario_64 and tests Response(Process payment, Produce signed excerpt) per occurrence. scenario_163: a second payment request sent after the information was filled in, so a later processing re-uses earlier information, with Send before Archive at the end. Not probed: Precedence(Send payment request, Stop), because Existence(Process payment) + Precedence(Fill in payment information, Process payment) + NotCoExistence(Stop, Fill in payment information) make Stop unreachable in any complete case, so no scenario can exhibit its stricter forms at all; this is reported as a coverage shortfall for the expert to address.",
+  "scenario_ids": [
+    "scenario_160",
+    "scenario_103",
+    "scenario_161",
+    "scenario_91",
+    "scenario_163"
+  ]
+}
